@@ -2,8 +2,8 @@
 const page = (id) => document.getElementById(id);
 const project = "https://github.com/misaka16180/kedu-desktop";
 const website = new URL("./", location.href).href;
-const release = project + "/releases/tag/v8.9.0-rc.3";
-const base = project + "/releases/download/v8.9.0-rc.3/";
+const release = project + "/releases/tag/v8.9.0-rc.4";
+const base = project + "/releases/download/v8.9.0-rc.4/";
 const help = project + "/blob/main/docs/windows.md";
 const link = (url, text, cls = "") =>
   '<a target="_blank" rel="noopener" class="' + cls + '" href="' + url + '">' + text + "</a>";
@@ -11,6 +11,11 @@ const shotSize = {
   "release-assets.png": [1182, 292],
   "release-check.png": [1356, 258],
   "overview.png": [1336, 886],
+  "resume.png": [1336, 886],
+  "first-rule.png": [1336, 886],
+  "bridge-guide.png": [1336, 886],
+  "bridge-activate.png": [1336, 886],
+  "bridge-verified.png": [1336, 886],
   "quit-confirm.png": [520, 213],
 };
 const shot = (file, alt, caption, cls = "") =>
@@ -204,7 +209,7 @@ const missing = faq(
     link(help, "查看还原和误报说明 ↗") +
     "</p>",
 );
-const packageName = (build) => "Kedu-8.9.0-rc.3-" + (build ? "Source" : "Windows-x64") + ".zip";
+const packageName = (build) => "Kedu-8.9.0-rc.4-" + (build ? "Source" : "Windows-x64") + ".zip";
 function steps(build) {
   const file = packageName(build);
   const mirror = build
@@ -225,7 +230,7 @@ function steps(build) {
         '" rel="sponsored noopener noreferrer" target="_blank">夸克网盘 ↗</a></div>' +
         '<p class="funding" id="funding">在夸克打开<strong>「' +
         folder +
-        '」</strong>，下载里面的 ZIP。<br>通过夸克转存，我可能获得推广收益。<button type="button" data-support hidden>作者有话说</button></p>' +
+        '」</strong>，选择带 <strong>rc.4</strong> 的 ZIP。若网盘暂未同步，请用 GitHub。<br>通过夸克转存，我可能获得推广收益。<button type="button" data-support hidden>作者有话说</button></p>' +
         "<p>从" +
         link(release, "GitHub 发布页") +
         "手动找文件时，展开 <strong>Assets</strong>，认准 <strong>" +
@@ -233,7 +238,7 @@ function steps(build) {
           ? "Source.zip</strong> 结尾的附件。请跳过自动生成的「Source code」。"
           : "Windows-x64.zip</strong> 结尾的附件。") +
         "</p>" +
-        shot("release-assets.png", "GitHub 发布附件列表", "GitHub 发布页实拍") +
+        shot("release-assets.png", "GitHub 发布附件列表", "旧版发布页实拍 · 本次请选 rc.4") +
         warning,
     ],
     [
@@ -250,14 +255,8 @@ function steps(build) {
           shot(
             "release-check.png",
             "Windows 包校验结果",
-            "Windows 包实测截图 · 源码包会显示 Source.zip",
+            "旧版 Windows 包实测 · 核对时以当前版本为准",
           ),
-        ) +
-        faq(
-          "手册和文件名的版本号不同，下载错了吗？",
-          "<p>首次发布的两个 <strong>RC3</strong> 压缩包中，《使用说明》开头误写成了 RC1。请核对<strong>原始 ZIP</strong>。若校验一致，无需重新下载。" +
-            link(project + "/blob/main/Codex%20Bridge/使用说明.md", "查看更正后的手册 ↗") +
-            "</p>",
         ) +
         faq(
           "如何用 PowerShell 手动核对？",
@@ -315,9 +314,10 @@ function steps(build) {
         '先登录 <strong>Codex</strong>，再进入 <strong>KEDU</strong> 文件夹，双击 <strong class="filename">' +
           appIcon +
           " KEDU.exe</strong>。",
-        "在<strong>「用量总览」</strong>查看套餐和额度，进入<strong>「会话」</strong>找一段已有对话。",
+        "首页是<strong>「续跑中心」</strong>。首次使用默认关闭，点<strong>「设置自动续跑」</strong>，选好要继续的主会话。",
       ) +
-        shot("overview.png", "刻度用量总览", "示例数据 · 实际额度以账号返回值为准", "tall") +
+        '<div class="flow-jump"><a class="download" href="#resume-1">现在设置续跑 →</a><a href="#bridge-1">还要收发子代理消息？</a></div>' +
+        shot("resume.png", "刻度续跑中心", "已开启规则的示例 · 当前有一条任务等待核验", "tall") +
         "<p>还没准备好连接本机账号？" +
         link(website + "try.html", "用示例数据体验 ↗") +
         "</p>" +
@@ -339,7 +339,7 @@ function steps(build) {
       "收起窗口、恢复与退出",
       "<p>点窗口右上角的 <strong>×</strong>，刻度会收进<strong>系统托盘</strong>，就在屏幕右下角的时钟旁。</p>" +
         trayPicture() +
-        '<p class="guide-tip"><strong>退出工作台后，排班仍会运行。</strong><br>请先保存草稿。要暂停投递，在<strong>「用量总览」</strong>点<strong>「暂停排班」</strong>并确认。此操作对本机所有账号生效，已入队的消息不受影响。</p>' +
+        '<p class="guide-tip"><strong>退出工作台后，排班仍会运行。</strong><br>请先保存草稿。要暂停投递，在<strong>「续跑中心」</strong>点<strong>「暂停排班」</strong>并确认。此操作对本机所有账号生效，已入队的消息不受影响。</p>' +
         faq(
           "系统托盘里找不到刻度怎么办？",
           "<p>系统托盘里有<strong>上箭头 ∧</strong> 时，点它展开隐藏图标。" +
@@ -357,19 +357,110 @@ function steps(build) {
         ) +
         faq(
           "旧版退出时提示「无法打开刻度」",
-          "<p>RC3 已修复退出时的误报。检查<strong>桌面快捷方式</strong>是否仍指向旧目录。打开工作台时若遇到错误，请按启动提示排查。</p>",
+          "<p>新版已修复退出时的误报。检查<strong>桌面快捷方式</strong>是否仍指向旧目录。打开工作台时若遇到错误，请按启动提示排查。</p>",
         ),
+    ],
+  ];
+}
+function resumeSteps() {
+  return [
+    [
+      "准备", "只让选中的会话继续",
+      "<p>例如今晚在剪片，担心额度半夜用完。可以只给这条主会话开续跑，其他会话保持原样。</p>" +
+      actions(
+        "打开并登录 <strong>Codex</strong>，确认这条会话已存在。还没有刻度？先看<a href='#win-1'>下载安装</a>。",
+        "在刻度的<strong>「续跑中心」</strong>点<strong>「设置自动续跑」</strong>。也可到「自动续跑」打开快速设置。",
+      ) +
+      '<div class="flow-jump">' + link(website + "try.html#setup", "在空白示例里试一次 ↗", "download") + '</div>' +
+      '<p class="guide-tip"><strong>只用自动续跑，无需另装插件。</strong>收发子代理消息，或想随 Codex 加载消息桥时，再看<a href="#bridge-1">插件指南</a>。</p>' +
+      faq("已经设置过全局规则？", "<p>点「自动续跑」查看已保存范围。只希望某一条继续时，保持总开关开启，关闭两项全局触发条件，再给目标主会话单独开启条件。也要检查其他单独规则。保存前会列出受影响的安排。</p>"),
+    ],
+    [
+      "选会话", "先核对标题和会话 ID",
+      actions(
+        "首次设置选择<strong>「只保护一条已有主会话」</strong>。点「选择已有会话」，可搜索标题、ID 或会话链接。",
+        "选择目标，核对名称和 <strong>ID</strong>。如果有同名会话，用完整 ID 区分。",
+        "想让当前账号符合条件的新旧主会话都参与，才选<strong>「全部符合条件的主会话」</strong>。",
+      ) +
+      shot("first-rule.png", "单会话快速设置", "示例 · 当前选择只生成草稿", "tall") +
+      "<p>子代理和 Goal 不参加自动续跑。只想定时发一条消息，用「新建排班」。</p>",
+    ],
+    [
+      "选条件", "什么时候发「继续」",
+      actions(
+        "<strong>额度恢复</strong>　按账号实际提供的窗口核验。门槛为 5% 时，剩余 5% 仍会等，超过 5% 才满足这一项。只提供周额度就只核对周额度。",
+        "<strong>网络中断</strong>　需确认当前轮次已失败，至少等 90 秒。客户端还在重连、会话已有新进展或用户主动取消时，不会重复发。",
+        "点<strong>「生成单会话草稿」</strong>。下方可修改唤醒消息、门槛和随机等待。默认消息是<strong>「继续」</strong>。",
+      ) +
+      '<p class="guide-tip">想知道还能用多久？在<strong>「额度预测」</strong>看趋势。实际投递前会重新核验，预测值不触发发送。</p>' +
+      faq("使用 CC Switch 或其他渠道", "<p>可识别的 CC Switch 官方保护会取更严格的门槛。第三方的限额需有可信的恢复时间。余额不足、权限受限和媒体不兼容请先处理原因。</p>") +
+      faq("担心会话只排队没启动", "<p>到全局规则的「入队后如何唤醒」选择<strong>排队 20 秒仍未启动时打开</strong>。满足核验条件时最多打开原会话一次，Codex 可能切到前台。</p>"),
+    ],
+    [
+      "保存", "确认生效，再离开电脑",
+      actions(
+        "点<strong>「核对并保存」</strong>，查看保存后范围、消息、触发条件及受影响的任务。确认无误后点<strong>「确认保存」</strong>。",
+        "回<strong>「续跑中心」</strong>，确认显示<strong>正在监听会话中断</strong>和预期范围。后台暂停或未运行时，先恢复排班或启动后台。",
+        "保持电脑唤醒、Codex 可用，刻度可以<a href='#win-5'>收进系统托盘</a>。自动续跑会提交新消息，可能消耗额度并执行工具。",
+      ) +
+      '<p class="guide-tip"><strong>开规则前就中断了？</strong>在「自动续跑 → 已中断」选中原会话。若显示可接管，点<strong>「接管这一次中断」</strong>并确认。条件已满足时可能立即投递。</p>' +
+      shot("resume.png", "续跑中心和运行状态", "示例 · 倒计时是下次核验时间", "tall"),
+    ],
+    [
+      "查结果", "它真的开始工作了吗？",
+      actions(
+        "<strong>等待条件</strong>　点倒计时或打开「任务记录」，查看原因和下次核验。时间到了会先检查条件。",
+        "<strong>已入队或待确认</strong>　点「查原回执」。若消息仍在排队，可以打开原会话。不要再发一条。",
+        "<strong>已启动</strong>　已找到对应的新轮次。<strong>已核实执行</strong>表示已观察到回复或工具操作。<strong>轮次结束</strong>后还要回原会话核对交付结果。",
+      ) +
+      '<div class="flow-jump">' + link(website + "try.html#jobs", "查看示例任务记录 ↗", "download") + '<a href="#bridge-1">配置子代理收件 →</a></div>' +
+      faq("怎样临时暂停？", "<p>「续跑中心 → 暂停排班」对本机所有账号生效，已入队的消息不受影响。退出工作台不会停止独立排班。每次中断只安排一次自动投递，同会话 30 分钟最多一次，本机 24 小时最多 12 次。</p>"),
+    ],
+  ];
+}
+function bridgeSteps() {
+  return [
+    [
+      "准备", "工作台提示未安装，要怎么选？",
+      "<p>只想<strong>自动续跑、定时留言、预测额度或给主会话发消息</strong>，可以点「暂不安装」。让 Codex 加载消息桥或让子代理收件时才需要 Bridge。</p>" +
+      actions(
+        "先把工作台放到固定位置。文件名带 <strong>rc.4</strong> 的免安装版和源码构建结果都含插件。已有可用接入时无需重复安装。",
+        "点<strong>「续跑中心 → 配置 Bridge 插件」</strong>。若显示「未安装」，选<strong>「自动准备插件」</strong>，核对工作台与 Codex 配置目录后确认。",
+      ) + shot("bridge-guide.png", "工作台检测到插件未安装", "准备只添加本机插件源，下一步由你启用", "tall") +
+      '<div class="flow-jump">' + link(website + "try.html#settings", "在线演练插件配置 ↗", "download") + '</div>' +
+      faq("我想手动安装", "<p>双击 <strong>codex-plugin → Bridge.cmd</strong>，选 <strong>1</strong> 准备插件，再到 Codex 手动安装。若使用单独下载的插件，先按提示选择同版 KEDU.exe。"+ link(project + "/releases", "查看历次发布 ↗") + "</p>"),
+    ],
+    [
+      "启用", "任选一种方式手动启用",
+      '<p><strong>在 Codex 里</strong>　打开「插件」，在「刻度 KEDU · 本机」找到<strong>「刻度 · Codex Bridge」</strong>，选择安装。若已安装但停用，请在「已安装」中打开开关。</p>' +
+      '<p><strong>在刻度里</strong>　如果看不到本机插件源，点<strong>「手动安装并启用」</strong>，看清提示再确认。也可在 Bridge.cmd 里选 <strong>4</strong> 并输入 <strong>Y</strong>。</p>' +
+      shot("bridge-activate.png", "选择启用方式", "完成一种即可，不用两边都装", "tall") +
+      '<p class="guide-tip">插件加载后，可能恢复已启用的排班和接入。暂不希望投递时，请先暂停排班、停用相关入口。</p>' +
+      faq("要随 Codex 启动工作台吗？", "<p>在刻度的<strong>「设置 → 窗口与托盘」</strong>开启「随 Bridge 插件启动」。下次 Codex 加载插件时，刻度会在系统托盘待命。不会设置 Windows 开机启动。</p>"),
+    ],
+    [
+      "检查", "确认消息桥可用",
+      actions(
+        "回到刻度，点<strong>「重新检测」</strong>或<strong>「运行自检」</strong>。也可以在 Bridge.cmd 输入 <strong>2</strong>。自检使用空白配置，不发测试消息。",
+        "在 Codex 当前会话的工具列表中查看 <strong>bridge_status</strong>。若未加载，保存手头工作后重新打开 Codex。",
+        "在刻度的<strong>「子代理」</strong>选择已有主会话，再选直属子代理。消息进入信箱后，还需代理加载工具并主动领取。",
+      ) + shot("bridge-verified.png", "刻度自检通过", "已核对本机注册和 4 个工具。外部接入需单独授权", "tall") +
+      '<div class="flow-jump">' + link(website + "try.html#agents", "体验子代理信箱 ↗", "download") + link(project + "/blob/main/docs/bridge.md", "外部程序接入说明 ↗") + '</div>' +
+      faq("要换目录或卸载？", "<p>移动前在原目录运行本版 Bridge.cmd，输入 <strong>3</strong>，再输入 <strong>Y</strong>。保留工作台数据和排班。"+ link(project + "/tree/main/codex-plugin", "完整插件说明 ↗") + "</p>"),
     ],
   ];
 }
 const dlg = page("guide-shot");
 function show(event) {
-  const parsed = /^#(win|build)-([1-5])$/.exec(location.hash);
-  const kind = parsed ? parsed[1] : "win",
-    pos = parsed ? Number(parsed[2]) - 1 : 0;
-  const stages = steps(kind === "build");
+  const parsed = /^#(win|build|resume|bridge)-([1-5])$/.exec(location.hash);
+  const kind = parsed ? parsed[1] : "win";
+  const stages = kind === "resume" ? resumeSteps() : kind === "bridge" ? bridgeSteps() : steps(kind === "build");
+  const pos = parsed ? Math.min(stages.length, Number(parsed[2])) - 1 : 0;
+  page("steps").dataset.size = String(stages.length);
+  page("steps").nextElementSibling.href = project + (kind === "bridge" ? "/tree/main/codex-plugin" :
+    kind === "resume" ? "/blob/main/Codex%20Bridge/使用说明.md" : "/blob/main/docs/windows.md");
   const address = (i) => "#" + kind + "-" + (i + 1);
-  for (const k of ["win", "build"]) page(k).setAttribute("aria-current", String(kind === k));
+  for (const k of ["win", "build", "resume", "bridge"]) page(k).setAttribute("aria-current", String(kind === k));
   page("steps").innerHTML = stages
     .map(
       (s, i) =>
@@ -385,7 +476,7 @@ function show(event) {
     )
     .join("");
   page("counter").textContent =
-    (kind === "build" ? "本机构建" : "Windows 免安装包") +
+    ({win:"Windows 免安装包", build:"本机构建", resume:"自动续跑", bridge:"Bridge 插件"})[kind] +
     "　/　" +
     (pos + 1) +
     " / " +
@@ -411,11 +502,15 @@ function show(event) {
       });
     else box.innerHTML = link(website + "#verify", "前往官网核对文件 ↗", "download");
   }
-  if (pos === 4) setupTray();
+  if (pos === 4 && ["win", "build"].includes(kind)) setupTray();
   page("prev").hidden = pos === 0;
   page("prev").href = address(Math.max(pos - 1, 0));
-  page("next").href = pos < 4 ? address(pos + 1) : "try.html";
-  page("next").textContent = pos < 4 ? "下一步 · " + stages[pos + 1][0] + " →" : "体验工作台 ↗";
+  const more = pos + 1 < stages.length;
+  const installed = kind === "win" || kind === "build";
+  next.href = more ? address(pos + 1) : installed ? "#resume-1" :
+    kind === "resume" ? "try.html#setup" : "try.html#agents";
+  next.textContent = more ? "下一步 · " + stages[pos + 1][0] + " →" :
+    installed ? "设置自动续跑 →" : kind === "resume" ? "试着配置 ↗" : "体验子代理 ↗";
   if (dlg.open) dlg.close();
   document.title = stages[pos][1] + " · 刻度 Windows 指南";
   if (parsed) page("title").focus({ preventScroll: true });

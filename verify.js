@@ -128,7 +128,7 @@
           );
         return show(
           "校验一致 · " + match,
-          "解压后双击 Bridge.cmd，选择已有的 KEDU.exe。",
+          "双击 Bridge.cmd，选同版 KEDU.exe。输入 1 准备，再到 Codex 手动安装。",
           guide,
           "查看插件安装说明",
           "match",

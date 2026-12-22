@@ -1380,10 +1380,10 @@ footer {
     transform: translateX(2px);
   }
   .intro .copy,
-  .intro .preview {
+  .intro #kedu-scenario {
     animation: enter 0.38s cubic-bezier(0.22, 0.7, 0.25, 1) both;
   }
-  .intro .preview {
+  .intro #kedu-scenario {
     animation-delay: 0.05s;
   }
   @keyframes enter {
@@ -1446,4 +1446,21 @@ footer {
   .copy-break {
     display: none;
   }
+}
+
+.firstSteps {
+  display: grid;
+  grid-template-columns: 1.06fr .94fr;
+  gap: 8%;
+  align-items: center;
+}
+.firstSteps p { max-width: 34em; line-height: 1.85; color: var(--kd-body); margin: 16px 0 0; }
+.firstSteps p.micro { font-size: 13px; color: var(--kd-sub); }
+.firstSteps .actions { margin: 22px 0; }
+.firstSteps .preview { align-self: center; min-width: 0; }
+.firstSteps .text-link { padding-inline: 8px; }
+@media(max-width: 960px) { .firstSteps { gap: 4%; grid-template-columns: 1fr 1.1fr; } }
+@media(max-width: 770px) {
+  .firstSteps { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .firstSteps .preview, .intro #kedu-scenario { width: 100%; max-width: 570px; justify-self: center; }
 }
