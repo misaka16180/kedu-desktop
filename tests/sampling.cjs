@@ -1,0 +1,23 @@
+require("./harness.cjs")(async ({p, go, wait, shot, assert}) => {
+  await go("usage");
+  const select = p.getByLabel("后台采样间隔");
+  assert.equal(await select.inputValue(), "5");
+  await shot("sampling");
+  await select.selectOption("2");
+  assert(await select.isDisabled());
+  await wait(800);
+  assert.equal(await select.inputValue(), "2");
+  await p.evaluate(() => window.failSave = true);
+  await select.selectOption("1");
+  await p.getByText(/未能保存后台采样间隔/).first().waitFor();
+  assert.equal(await select.inputValue(), "2");
+  await p.evaluate(() => window.failSave = false);
+  await select.selectOption("0");
+  await p.getByText("仅在前台更新").waitFor();
+  await go("home");
+  await go("usage");
+  assert.equal(await select.inputValue(), "0");
+  assert.deepEqual(await p.evaluate(() => calls.filter(r => r.op==="sampleInterval").map(r=>r.data.minutes)),[2,1,0]);
+  assert(!await p.evaluate(() => calls.some(r => ["save","send","configure","adopt","receipt","radar"].includes(r.op))));
+  console.log("PASS settings, local pending state, rollback, disabled, persisted across navigation, no delivery");
+});

@@ -1,0 +1,127 @@
+.feedStrip {
+  background: var(--faint);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  font-size: 13px;
+}
+.feedMark,
+.feedIntro > svg {
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--greenbg);
+  color: var(--positive);
+}
+.feedMark {
+  display: grid;
+  place-items: center;
+}
+.feedMark svg {
+  width: 18px;
+  height: 18px;
+}
+.feedMark.caution {
+  background: var(--amberbg);
+  color: var(--alert);
+}
+.feedText {
+  display: grid;
+  gap: 3px;
+  flex: 1 1 240px;
+  overflow-wrap: anywhere;
+}
+.feedText strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.feedText .badge {
+  font-size: 11px;
+  font-weight: 500;
+}
+.feedButtons {
+  margin-left: auto;
+}
+.feedDialog,
+.feedDialog p {
+  font-size: 13px;
+}
+.feedDialog p {
+  margin: 5px 0 0;
+  line-height: 1.7;
+}
+.feedDialog small,
+.feedText small {
+  line-height: 1.65;
+}
+.feedDialog .tabs {
+  width: 100%;
+}
+.feedDialog .tabs button {
+  flex: 1;
+}
+.feedDialog .fileNotice {
+  color: var(--muted);
+}
+.feedField {
+  display: grid;
+  gap: 6px;
+}
+.feedField input {
+  width: 100%;
+  font-family: inherit;
+}
+.feedIntro {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.feedIntro strong,
+.feedSummary strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.feedIntro p,
+.feedDialog .fileNotice small {
+  color: var(--muted);
+}
+.feedSummary {
+  background: var(--faint);
+  border-radius: 10px;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+.feedSummary .row > span:not(.badge) {
+  overflow-wrap: anywhere;
+}
+.feedDivider,
+.feedBtns {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.feedBtns {
+  justify-content: flex-end;
+}
+.quotaHead .feedShortcut {
+  margin-right: 10px;
+}
+.quotaHead .feedShortcut ~ .jump {
+  margin-left: 0;
+}
+@container quota (width<550px) {
+  .quotaHead .feedShortcut {
+    display: none;
+  }
+  .quotaHead .feedShortcut ~ .jump {
+    margin-left: auto;
+  }
+}

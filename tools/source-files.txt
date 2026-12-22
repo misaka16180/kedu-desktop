@@ -1,0 +1,181 @@
+.gitattributes
+.gitignore
+CONTRIBUTING.md
+Codex Bridge/Bridge.pyw
+Codex Bridge/Launch.cmd
+Codex Bridge/desktop/Shell.cs
+Codex Bridge/engine/Lucide-LICENSE.txt
+Codex Bridge/engine/bridge_core.py
+Codex Bridge/engine/child_requests.py
+Codex Bridge/engine/control_room.py
+Codex Bridge/engine/conversations.py
+Codex Bridge/engine/delivery.py
+Codex Bridge/engine/direct_mail.py
+Codex Bridge/engine/doorbell.py
+Codex Bridge/engine/mcp.py
+Codex Bridge/engine/messages.py
+Codex Bridge/engine/planner/ccfeed.py
+Codex Bridge/engine/planner/diagnostics.py
+Codex Bridge/engine/planner/live.py
+Codex Bridge/engine/planner/monitor.py
+Codex Bridge/engine/planner/outcomes.py
+Codex Bridge/engine/planner/policy.py
+Codex Bridge/engine/planner/radar.json
+Codex Bridge/engine/planner/radar.py
+Codex Bridge/engine/planner/sampler.py
+Codex Bridge/engine/planner/schedule.py
+Codex Bridge/engine/planner/signals.py
+Codex Bridge/engine/planner/telemetry.py
+Codex Bridge/engine/planner/tokens.py
+Codex Bridge/engine/planner/usage.py
+Codex Bridge/engine/planner/windows_quota.py
+Codex Bridge/engine/planner/worker.py
+Codex Bridge/engine/planner/workspace.py
+Codex Bridge/engine/planner_trigger.py
+Codex Bridge/engine/reception.py
+Codex Bridge/engine/runtime.py
+Codex Bridge/engine/send.py
+Codex Bridge/engine/subscription_document.py
+Codex Bridge/engine/subscription_feed.py
+Codex Bridge/engine/subscription_http.py
+Codex Bridge/engine/ui/app.js
+Codex Bridge/engine/ui/icons.js
+Codex Bridge/engine/ui/index.html
+Codex Bridge/engine/ui/style.css
+Codex Bridge/launch.py
+Codex Bridge/workbench/index.html
+Codex Bridge/workbench/mark.svg
+Codex Bridge/使用说明.md
+LICENSE
+README.md
+SECURITY.md
+THIRD_PARTY_NOTICES.md
+build.cjs
+docs/bridge.md
+docs/conversations.png
+docs/estimates.md
+docs/overview.png
+docs/portable.md
+docs/rules.png
+licenses/WebView2-LICENSE.txt
+licenses/WebView2-NOTICE.txt
+licenses/lucide-react.txt
+licenses/react-dom.txt
+licenses/react.txt
+licenses/scheduler.txt
+package-lock.json
+package.json
+src/allowance.jsx
+src/base.css
+src/benchmarkPanel.jsx
+src/benchmarks.js
+src/board.jsx
+src/comms.jsx
+src/core.jsx
+src/dashboard.css
+src/distribution.jsx
+src/inspection.css
+src/inspection.js
+src/instrument.jsx
+src/kedu.css
+src/ledger.js
+src/main.jsx
+src/membership.jsx
+src/outlook.js
+src/portion.css
+src/portion.jsx
+src/pricelist.js
+src/pulse.jsx
+src/radar.jsx
+src/realtime.css
+src/realtime.jsx
+src/rules.jsx
+src/screens.css
+src/shares.js
+src/subscriptionFeed.css
+src/subscriptionFeed.jsx
+src/sync.js
+src/telemetry.js
+src/usage.jsx
+src/valuation.js
+tests/account86.cjs
+tests/backend.py
+tests/backfill86.cjs
+tests/benchmark-sample.cjs
+tests/bridgeUI.cjs
+tests/check87.py
+tests/compare86.cjs
+tests/experience84.cjs
+tests/flow.cjs
+tests/harness.cjs
+tests/hover84.cjs
+tests/icon.cjs
+tests/importUI.cjs
+tests/imports.cjs
+tests/kedu.cjs
+tests/layout85.cjs
+tests/layouts83.cjs
+tests/memberUI.cjs
+tests/membership.cjs
+tests/midnight85.cjs
+tests/mock.js
+tests/native.py
+tests/native_quiet.py
+tests/origin.cjs
+tests/outlook84.cjs
+tests/overview83.cjs
+tests/periodUI87.cjs
+tests/portion85.cjs
+tests/predict.py
+tests/public.cjs
+tests/publicUI.cjs
+tests/real_paths.py
+tests/realtime.cjs
+tests/rolling83.cjs
+tests/sample83.cjs
+tests/sampling.cjs
+tests/scenario87.cjs
+tests/shares85.cjs
+tests/sizing.cjs
+tests/sourceUI.cjs
+tests/spacing.py
+tests/sync.cjs
+tests/telemetry.cjs
+tests/test_adopt.py
+tests/test_channels.py
+tests/test_diagnostics.py
+tests/test_distribution.py
+tests/test_history86.py
+tests/test_ledger.py
+tests/test_membership.py
+tests/test_outlook.py
+tests/test_plans87.py
+tests/test_policy.py
+tests/test_public.py
+tests/test_realtime.py
+tests/test_release.py
+tests/test_renewal87.py
+tests/test_routes.py
+tests/test_sampler.py
+tests/test_subscription_feed.py
+tests/test_threshold.py
+tests/test_tokens.py
+tests/test_usage.py
+tests/test_v7.py
+tests/test_wake.py
+tests/transition87.cjs
+tests/tray_meter.py
+tests/window86.cjs
+tests/window_data.py
+tests/worker_v7.py
+tools/Portable.cs
+tools/build_desktop.py
+tools/check_source.py
+tools/demo.cjs
+tools/offline.cjs
+tools/portable.py
+tools/portable_check.py
+tools/run.cjs
+tools/source-files.txt
+tools/test-ui.cjs
+tools/test.cjs

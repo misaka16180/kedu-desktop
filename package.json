@@ -1,0 +1,31 @@
+{
+  "name": "kedu-desktop",
+  "version": "8.9.0-rc.1",
+  "private": true,
+  "license": "MIT",
+  "description": "Windows desktop for local Codex usage, quotas and resumable conversations",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.cjs && node tests/icon.cjs && npm run build:desktop",
+    "build:desktop": "python -I -B -X utf8 tools/build_desktop.py",
+    "test": "node tools/test.cjs",
+    "test:ui": "node tools/test-ui.cjs",
+    "test:native": "python -I -B -X utf8 tests/native_quiet.py",
+    "demo": "node tools/demo.cjs",
+    "check:release": "python -I -B -X utf8 tools/check_source.py",
+    "package:demo": "node build.cjs && node tools/offline.cjs",
+    "package:win": "npm run build && python -I -B -X utf8 tools/portable.py",
+    "build:web": "node build.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "0.562.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  }
+}

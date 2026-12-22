@@ -1,0 +1,1820 @@
+/* Each panel responds to its usable width, including when the rail collapses. */
+.usageHome,
+.desklet,
+.realtime,
+.logbook {
+  container-type: inline-size;
+}
+.usageHome,
+.desklet {
+  gap: 12px;
+}
+.usageHome {
+  --gridGap: clamp(12px, 1vw, 18px);
+}
+.summaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.89fr) minmax(320px, 1fr);
+  gap: var(--gridGap);
+  align-items: stretch;
+}
+.liveSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gridGap);
+}
+.usageHome .lineBar {
+  gap: 7px 14px;
+}
+.usageHome .range .tabs button {
+  min-height: 26px;
+  padding-inline: 12px;
+}
+.usageHome .sourceInfo {
+  margin-left: auto;
+}
+.usageHome .watchTile,
+.desklet .watchTile {
+  gap: 7px;
+  padding: 11px 15px;
+  flex: 1;
+}
+.usageHome .nextRow,
+.desklet .nextRow {
+  min-height: 46px;
+  padding: 6px 10px;
+}
+.usageHome .nextRow small,
+.desklet .nextRow small {
+  margin-top: 0;
+}
+:is(.usageHome, .desklet) .queueNums button {
+  flex-direction: row;
+  gap: 5px;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+:is(.usageHome, .desklet) .queueNums b {
+  font-size: 16px;
+}
+:is(.usageHome, .desklet) .actions .btn {
+  min-height: 32px;
+}
+:is(.usageHome, .desklet) .watchTile .cap h3 {
+  font-size: 14px;
+}
+.usageHome .rank > button {
+  padding: 8px 4px;
+}
+:is(.allowance, .smallSignal, .miniTotals) {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.allowance {
+  container: quota / inline-size;
+}
+.quotaHead {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 20px 0;
+  flex-wrap: wrap;
+}
+.quotaHead h3,
+.signalTitle,
+.barControls h3,
+.scopeBar h3 {
+  font-size: 14px;
+  font-weight: 620;
+  margin: 0;
+}
+.quotaHead .jump {
+  margin-left: auto;
+}
+.planLink {
+  font-size: 12px;
+  gap: 7px;
+  padding: 3px 7px 3px 9px;
+}
+.planLink svg {
+  width: 12px;
+  height: 12px;
+}
+.planLink b {
+  font-weight: 600;
+}
+.planLink span {
+  color: var(--ink);
+  opacity: 0.84;
+}
+.quotaPeriod {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.14fr 1.25fr 1fr 14px;
+  gap: 0;
+  justify-content: stretch;
+  align-items: stretch;
+  border-radius: 8px;
+  text-align: left;
+  padding: 15px 17px 17px 20px;
+}
+.quotaPeriod.withGate {
+  grid-template-columns: 1.13fr 1.15fr 1.14fr 1fr 14px;
+}
+.quotaPeriod + .quotaPeriod {
+  border-top: 1px solid var(--line);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.quotaPeriod:hover {
+  background: var(--faint);
+}
+.periodChevron {
+  width: 14px;
+  height: 14px;
+  align-self: center;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+.quotaPeriod:hover .periodChevron {
+  color: var(--blue);
+  transform: translateX(3px);
+}
+.quotaItem {
+  display: grid;
+  gap: 2px;
+  grid-template-rows: auto minmax(34px, auto) auto;
+  align-items: center;
+  justify-items: start;
+  align-content: start;
+  padding-right: 10px;
+}
+.quotaItem + .quotaItem {
+  padding-left: clamp(12px, 3cqw, 44px);
+  border-left: 1px solid var(--line);
+}
+.quotaItem strong {
+  font-weight: 610;
+  font-size: clamp(18px, 2.05cqw, 25px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.quotaItem .wordValue {
+  font-size: clamp(16px, 1.9cqw, 21px);
+}
+.quotaLabel,
+.quotaItem small,
+.noMeter,
+.lastQuota {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.quotaItem small {
+  font-size: clamp(11.5px, 1.2cqw, 13px);
+}
+.balance strong {
+  font-size: 29px;
+  letter-spacing: -0.025em;
+  color: var(--blue);
+}
+.qTrack {
+  width: 85%;
+  height: 6px;
+  background: var(--line);
+  position: relative;
+  border-radius: 10px;
+  align-self: center;
+}
+.qTrack i,
+.qTrack em {
+  position: absolute;
+  background: var(--blue);
+  height: 100%;
+  border-radius: 10px;
+}
+.qTrack i {
+  left: 0;
+  transition: width 0.38s ease-out;
+}
+.qTrack em {
+  height: 12px;
+  top: -3px;
+  width: 2px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.low .balance strong,
+.low .thresholdTime strong,
+.lastQuota {
+  color: var(--alert);
+}
+.low .qTrack i {
+  background: var(--alert);
+}
+.noMeter {
+  padding: 14px 20px 18px;
+  align-items: start;
+  justify-content: start;
+}
+.quotaPeriods:has(.quotaPeriod + .quotaPeriod) .quotaPeriod {
+  padding-block: 10px 12px;
+}
+.quotaPeriods:has(.quotaPeriod + .quotaPeriod) .quotaItem {
+  grid-template-rows: auto minmax(29px, auto) auto;
+}
+.quotaPeriods:has(.quotaPeriod + .quotaPeriod) .balance strong {
+  font-size: 25px;
+}
+@container quota (width<830px) {
+  .quotaHead {
+    padding: 10px 14px 0;
+    gap: 6px;
+  }
+  .quotaPeriod {
+    padding: 11px 12px 12px 14px;
+  }
+  .quotaItem + .quotaItem {
+    padding-left: 1.9cqw;
+  }
+  .quotaItem strong {
+    font-size: 17px;
+  }
+  .quotaItem small {
+    font-size: 11px;
+  }
+  .quotaItem.balance strong {
+    font-size: 24px;
+  }
+  .quotaPeriod.withGate {
+    grid-template-columns: 0.92fr 1.22fr 1.13fr 1.02fr 14px;
+  }
+}
+@container quota (width<710px) {
+  .quotaHead .fill {
+    display: none;
+  }
+  .quotaPeriod .periodChevron {
+    display: none;
+  }
+  .quotaPeriod {
+    grid-template-columns: 0.93fr 1.26fr 1.1fr;
+  }
+  .quotaPeriod.withGate {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 13px;
+  }
+  .quotaPeriod.withGate .quotaItem:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .quotaPeriod .quotaItem + .quotaItem {
+    padding-left: 14px;
+  }
+}
+@container quota (width<520px) {
+  .quotaHead {
+    gap: 6px;
+    font-size: 12px;
+    padding: 10px 12px 0;
+  }
+  .quotaHead h3 {
+    font-size: 13px;
+  }
+  .quotaHead .planLink {
+    gap: 4px;
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  .quotaHead .jump {
+    font-size: 11px;
+  }
+  .quotaPeriod,
+  .quotaPeriod.withGate {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 0;
+    padding: 11px 12px 13px;
+  }
+  .quotaPeriod .quotaItem,
+  .quotaPeriods:has(.quotaPeriod + .quotaPeriod) .quotaItem {
+    grid-template-rows: auto minmax(23px, auto) auto;
+    gap: 1px;
+    padding-right: 6px;
+  }
+  .quotaItem + .quotaItem:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .quotaItem .wordValue {
+    font-size: 15px;
+  }
+  .quotaItem.balance strong,
+  .quotaPeriods:has(.quotaPeriod + .quotaPeriod) .balance strong {
+    font-size: 20px;
+  }
+  .quotaItem .quotaLabel {
+    font-size: 11.5px;
+  }
+  .qTrack {
+    width: 83%;
+    height: 5px;
+  }
+  .quotaPeriod:not(.withGate) .resetTime {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .quotaPeriod:not(.withGate) .resetTime strong {
+    font-size: 13px;
+  }
+  .quotaPeriod:not(.withGate) .resetTime small {
+    margin-left: auto;
+  }
+}
+@container quota (width<356px) {
+  .planLink span {
+    display: none;
+  }
+  .quotaHead .jump svg {
+    display: none;
+  }
+}
+.miniTotals {
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 0.96fr 1.2fr 14px;
+  gap: 1px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.miniTotals b {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+.miniTotals:hover {
+  background: var(--hover);
+}
+.miniTotals > span + span {
+  border-left: 1px solid var(--line);
+}
+.desklet {
+  gap: 9px;
+}
+.desklet .sourceInfo {
+  justify-content: center;
+}
+@container (width<890px) {
+  .summaryGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .liveSide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .usageHome .range .tabs button {
+    padding-inline: 8px;
+  }
+}
+@container (width<640px) {
+  .liveSide {
+    display: flex;
+  }
+  .usageHome .range .tabs {
+    flex-wrap: wrap;
+  }
+  .usageHome .sourceInfo {
+    margin-left: 0;
+  }
+}
+
+/* Live rate uses real event edges. A moving time axis costs no additional reads. */
+.signalPanel {
+  --trace: var(--positive);
+  position: relative;
+}
+.smallSignal {
+  padding: 12px 15px 13px;
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+}
+.signalHead,
+.rateValue,
+.signalTitle,
+.scopeBar,
+.rateHeadline,
+.splitInfo,
+.selectedTime,
+.breakdownToggle {
+  display: flex;
+  align-items: center;
+}
+.signalHead {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.signalTitle {
+  gap: 7px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+button.signalTitle:hover {
+  color: var(--blue);
+}
+.signalTitle svg,
+.selectedTime svg,
+.breakdownToggle svg {
+  width: 14px;
+  height: 14px;
+}
+.signalTitle svg {
+  color: var(--muted);
+}
+.signalDot {
+  width: 7px;
+  height: 7px;
+  background: var(--trace);
+  border-radius: 50%;
+  margin: 0 2px;
+}
+.signalHead select,
+.barControls select {
+  width: auto;
+  min-height: 25px;
+  padding: 2px 4px 2px 8px;
+  background: var(--faint);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  border-radius: 6px;
+}
+.signalHead select {
+  margin-left: auto;
+}
+.quietSignal .signalDot {
+  background: var(--alert);
+}
+.rateHeadline {
+  gap: 5px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.rateValue {
+  gap: 6px;
+  align-items: baseline;
+}
+.rateValue b {
+  font-size: 23px;
+  font-weight: 625;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.23;
+}
+.rateValue span,
+.rateWhen,
+.ratePeak {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.rateWhen {
+  white-space: nowrap;
+}
+.rateTrace {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  height: clamp(104px, 14vh, 210px);
+  padding: 7px 6px 21px 0;
+}
+.compactTrace {
+  display: block;
+  height: clamp(79px, 9vh, 126px);
+  padding: 7px 4px 21px 2px;
+}
+.pulseScale,
+.barScale {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1;
+  margin-block: -4px;
+  white-space: nowrap;
+}
+.pulseField {
+  position: relative;
+  color: var(--trace);
+  height: 100%;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.pulseField > svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+.pulseField path {
+  vector-effect: non-scaling-stroke;
+}
+.traceLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guideGrid,
+.traceCross {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+  opacity: 0.75;
+}
+.traceCross {
+  stroke: var(--muted);
+  stroke-dasharray: 3 2;
+  opacity: 1;
+}
+.traceEnd,
+.tracePick {
+  position: absolute;
+  pointer-events: none;
+  color: var(--trace);
+  height: 7px;
+  width: 7px;
+  background: currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--paper);
+}
+.traceEnd {
+  left: 100%;
+}
+.signalPanel:not(.quietSignal) .traceEnd:after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: pingLive 2.4s ease-out infinite;
+}
+@keyframes pingLive {
+  from {
+    opacity: 0.7;
+    transform: scale(0.6);
+  }
+  65%,
+  to {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.tracePick {
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.pulseTimes {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  color: var(--muted);
+  font-size: 11px;
+  pointer-events: none;
+}
+.traceEmpty,
+.noBars,
+.chartWait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+.traceEmpty,
+.noBars {
+  margin: auto;
+  width: max-content;
+  height: fit-content;
+  background: var(--paper);
+  padding: 0 8px;
+}
+.smallSignal > .tabs {
+  align-self: stretch;
+  display: flex;
+  padding: 2px;
+}
+.smallSignal > .tabs button {
+  flex: 1;
+  min-height: 23px;
+  padding: 3px;
+}
+.wideSignal {
+  border-bottom: 1px solid var(--line);
+  padding: 0 19px 14px;
+}
+.wideSignal .signalBody {
+  display: grid;
+  grid-template-columns: minmax(152px, 18%) 1fr;
+  gap: 20px;
+  padding-top: 11px;
+}
+.wideSignal .rateHeadline {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+.wideSignal .rateValue {
+  flex-wrap: wrap;
+  gap: 1px 6px;
+}
+.wideSignal .rateValue b {
+  font-size: clamp(23px, 2.1vw, 31px);
+}
+.wideSignal .rateHeadline small {
+  font-size: 12px;
+}
+.wideSignal .rateWhen {
+  color: var(--ink);
+}
+.wideSignal .signalHead .tabs {
+  padding: 2px;
+}
+.wideSignal .signalHead .tabs button {
+  padding: 3px 10px;
+}
+@container (width<725px) {
+  .wideSignal .signalBody {
+    display: block;
+  }
+  .wideSignal .rateHeadline {
+    align-items: baseline;
+    justify-content: space-between;
+    flex-direction: row;
+    margin-bottom: 6px;
+  }
+  .wideSignal .signalHead .tabs button {
+    padding: 3px 7px;
+  }
+  .rateTrace:not(.compactTrace) {
+    gap: 7px;
+  }
+  .ratePeak {
+    display: none;
+  }
+}
+@container (width<536px) {
+  .wideSignal {
+    padding: 0 12px 11px;
+  }
+  .wideSignal .signalHead .tabs {
+    order: 1;
+  }
+  .wideSignal .signalHead .fill {
+    display: none;
+  }
+  .pulseTimes span:not(:first-child, :last-child) {
+    display: none;
+  }
+  .compactTrace .pulseTimes span {
+    display: block;
+  }
+  .wideSignal .signalHead .tabs[aria-label="波形时长"] {
+    order: 0;
+    margin-left: auto;
+  }
+  .wideSignal .signalHead .tabs[aria-label="波形用量构成"] {
+    width: 100%;
+  }
+  .wideSignal .signalHead .tabs button {
+    flex: 1;
+    padding-inline: 5px;
+  }
+}
+
+/* Distribution. A period maps to exactly one hit target, including idle gaps. */
+.overviewStats {
+  padding: 0;
+  container: stats / inline-size;
+  position: relative;
+  gap: 0;
+  min-height: 385px;
+}
+.statTabs {
+  display: grid;
+  grid-template-columns: 1.02fr 0.96fr 1.09fr 1.03fr 0.9fr;
+  border-bottom: 1px solid var(--line);
+}
+.statTabs button {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  position: relative;
+  padding: 16px clamp(11px, 2.2cqw, 22px);
+  font-size: 12px;
+  color: var(--muted);
+}
+.statTabs button:first-child {
+  border-top-left-radius: var(--r);
+}
+.statTabs button:last-child {
+  border-top-right-radius: var(--r);
+}
+.statTabs button + button:before {
+  content: "";
+  background: var(--line);
+  height: 54%;
+  width: 1px;
+  position: absolute;
+  left: 0;
+}
+.statTabs b {
+  font-size: clamp(18px, 3.1cqw, 26px);
+  font-weight: 620;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.statTabs button:hover {
+  background: var(--faint);
+}
+:is(.statTabs, .liveMetrics) button[aria-pressed="true"] b {
+  color: var(--blue);
+}
+:is(.statTabs, .liveMetrics) button[aria-pressed="true"] {
+  color: var(--ink);
+}
+:is(.statTabs, .liveMetrics) button[aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--blue);
+  left: 13%;
+  right: 13%;
+}
+.chartWait {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+.distribution {
+  --mainBar: var(--blue);
+  --secondaryBar: var(--c1);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 13px;
+  flex: 1;
+  min-height: 0;
+}
+.distribution[data-kind="net"] {
+  --secondaryBar: var(--c3);
+  --mainBar: var(--positive);
+}
+.distribution[data-kind="hits"],
+.distribution[data-kind="count"] {
+  --mainBar: var(--c1);
+  --secondaryBar: var(--negative);
+}
+.distribution[data-kind="member"] {
+  --mainBar: var(--c2);
+}
+.distribution[data-kind="cost"] {
+  --mainBar: var(--c3);
+}
+.barControls,
+.barsReadout,
+.barLegend,
+.barKey,
+.barKey span,
+.barLegend > span,
+.barExtra,
+.leading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.barControls {
+  gap: 6px 10px;
+}
+.barControls button,
+.barControls select,
+.unpin,
+.barsReadout small,
+.barLegend,
+.barExtra,
+.barExtra small {
+  font-size: 12px;
+}
+.excludeCache,
+.trimRange {
+  padding: 3px 7px;
+  border-radius: 5px;
+  color: var(--muted);
+}
+button.excludeCache {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button.excludeCache:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--edge);
+  border-radius: 3px;
+  color: var(--btnText);
+  font-size: 11px;
+  font-weight: 700;
+}
+button.excludeCache[aria-pressed="true"]:before {
+  content: "✓";
+  background: var(--primary);
+  border-color: transparent;
+}
+button.excludeCache:hover,
+.trimRange:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.barsReadout {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 5px 10px;
+  min-height: 24px;
+}
+.barsReadout b {
+  color: var(--ink);
+  font-weight: 620;
+  font-size: 13px;
+}
+.periodTag {
+  padding: 2px 7px;
+  background: var(--faint);
+  color: var(--ink);
+  border-radius: 5px;
+}
+.periodTag.selected,
+.goLog:hover,
+.unpin:hover,
+.breakdownToggle:hover {
+  background: var(--active);
+  color: var(--blue);
+}
+.unpin,
+.goLog {
+  color: var(--blue);
+  padding: 3px 6px;
+  border-radius: 5px;
+  gap: 5px;
+}
+.unpin svg,
+.goLog svg {
+  width: 13px;
+  height: 13px;
+}
+.barStage {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  min-height: 150px;
+  padding: 12px 6px 24px 0;
+}
+.barSurface {
+  position: relative;
+  flex: 1;
+}
+.barGrid,
+.periodBars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+.barGrid {
+  pointer-events: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.barGrid i {
+  border-bottom: 1px dashed var(--line);
+}
+.barGrid i:last-child {
+  border-bottom: 1px solid var(--edge);
+}
+.periodBars {
+  align-items: stretch;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.periodBars:focus-visible,
+.pulseField:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.barSlot {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transition: background 0.12s;
+}
+.barSlot.focused {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+.barSlot.pinned {
+  background: var(--active);
+}
+.barMark {
+  position: relative;
+  width: 74%;
+  max-width: 54px;
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+  overflow: hidden;
+  background: var(--mainBar);
+  opacity: 0.78;
+  transition:
+    height 0.3s ease-out,
+    opacity 0.15s;
+}
+.barSlot.focused .barMark,
+.barSlot.pinned .barMark {
+  opacity: 1;
+}
+.barMark > i {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--secondaryBar);
+  left: 0;
+  transition: height 0.25s;
+}
+.barSlot.pinned .barMark {
+  box-shadow:
+    0 0 0 1px var(--paper),
+    0 0 0 2px var(--blue);
+}
+.barSlot.partial .barMark:after,
+.partialSwatch {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0px 3px,
+    color-mix(in srgb, var(--paper) 64%, transparent) 3px 5px
+  );
+}
+.missingBar,
+.zeroBar {
+  width: 73%;
+  margin-bottom: 2px;
+  border-top: 2px dashed var(--alert);
+}
+.zeroBar {
+  border-top: 2px solid var(--mainBar);
+}
+.barTimes {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+.barTimes > span {
+  position: absolute;
+  transform: translateX(-25%);
+  white-space: nowrap;
+}
+.barTimes > span:first-child {
+  transform: none;
+}
+.barLegend,
+.barKey {
+  gap: 6px 15px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.barLegend {
+  min-height: 18px;
+}
+.barKey > span,
+.barLegend > span {
+  gap: 6px;
+}
+.barLegend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.barKey > span:first-child i {
+  background: var(--secondaryBar);
+}
+.barKey > span:last-child i {
+  background: var(--mainBar);
+}
+.partialSwatch {
+  position: static;
+  display: inline-block;
+  background-color: var(--muted);
+}
+.missingSwatch {
+  border-bottom: 2px dashed var(--alert);
+}
+.barExtra {
+  padding-top: 10px;
+  gap: 8px;
+  flex-wrap: nowrap;
+  border-top: 1px solid var(--line);
+  min-height: 38px;
+  justify-content: space-between;
+}
+.leading {
+  gap: 9px;
+  flex-wrap: nowrap;
+  flex: 1;
+}
+.leading > span,
+.leading strong,
+.goLog {
+  flex: none;
+  white-space: nowrap;
+}
+.leading > span {
+  color: var(--muted);
+}
+.leading b {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leading strong {
+  font-weight: 600;
+}
+@container stats (width<590px) {
+  .statTabs button {
+    font-size: 11.5px;
+    padding: 12px 9px;
+  }
+  .statTabs b {
+    font-size: 17px;
+  }
+  .distribution {
+    padding: 12px 14px;
+  }
+  .barsReadout small {
+    display: none;
+  }
+}
+@container stats (width<510px) {
+  .statTabs {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .statTabs button {
+    grid-column: span 2;
+    padding: 10px;
+    gap: 2px;
+  }
+  .statTabs button:nth-last-child(-n + 2) {
+    grid-column: span 3;
+    border-top: 1px solid var(--line);
+  }
+  .statTabs button:nth-child(4):before {
+    display: none;
+  }
+  .barExtra .leading > span {
+    display: none;
+  }
+  .distribution {
+    padding: 11px;
+    gap: 8px;
+  }
+  .barsReadout {
+    gap: 3px 6px;
+  }
+  .barControls {
+    gap: 4px;
+  }
+  .barControls select,
+  .barControls button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+  .barLegend,
+  .barKey {
+    gap: 5px 9px;
+  }
+  .barStage {
+    padding-right: 10px;
+    gap: 7px;
+  }
+}
+@container stats (width<369px) {
+  .barControls .fill {
+    display: none;
+  }
+  .barsReadout .partialMark {
+    display: none;
+  }
+  .barControls h3 {
+    font-size: 13px;
+  }
+  .statTabs b {
+    font-size: 15px;
+  }
+}
+
+/* Workbench receipt viewer */
+.kbody:is(.usageHome, .desklet, .realtime) .tabs button {
+  height: auto;
+  line-height: 1.5;
+}
+.realtime .liveToolbar {
+  padding: 10px 17px 8px;
+}
+.realtime .liveToolbar .iconSub {
+  padding: 4px;
+}
+.kbody .graphSwitch button {
+  font-weight: 600;
+  padding: 4px 13px;
+}
+.livePanel .scopeBar {
+  padding: 10px 17px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.scopeBar h3 {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.scopeBar .tabs button {
+  padding: 3px 10px;
+}
+.selectedTime,
+.breakdownToggle {
+  border-radius: 6px;
+  font-size: 12px;
+  gap: 5px;
+  min-height: 28px;
+  color: var(--muted);
+  padding: 2px 7px;
+}
+.selectedTime {
+  font-weight: 500;
+  background: var(--active);
+  color: var(--blue);
+}
+.selectedTime:hover {
+  box-shadow: 0 0 0 1px var(--blue);
+}
+.breakdownToggle {
+  margin-left: auto;
+}
+.liveMetrics {
+  padding: 0;
+}
+.liveMetrics button {
+  position: relative;
+  gap: 2px;
+  padding-block: 3px 12px;
+}
+.liveMetrics b {
+  font-size: clamp(19px, 2vw, 28px);
+}
+.liveMetrics button:first-child b,
+.liveMetrics button:last-child b {
+  color: var(--ink);
+}
+.liveMetrics button[aria-pressed="true"]:after {
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+}
+.liveMetrics button[aria-pressed="true"] b {
+  color: var(--blue);
+}
+.splitInfo {
+  padding: 8px 17px;
+  border-bottom: 1px solid var(--line);
+  gap: 5px 16px;
+  flex-wrap: wrap;
+  background: var(--faint);
+}
+.splitInfo b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.livePanel > :not(.feedWrap) {
+  flex-shrink: 0;
+}
+.livePanel .compactBars {
+  padding: 9px 18px 10px;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.compactBars .barStage {
+  padding-top: 8px;
+  flex: none;
+  height: clamp(104px, 15vh, 205px);
+  min-height: 0;
+}
+.compactBars .barLegend {
+  margin-top: 4px;
+}
+.livePanel .filters {
+  padding: 9px 16px;
+}
+.livePanel .filters input {
+  height: 32px;
+}
+.livePanel .feedTable :is(td, th) {
+  font-size: 12px;
+  padding: 6px clamp(6px, 0.75vw, 13px);
+  line-height: 1.35;
+}
+.livePanel .feedTable td:nth-child(2) {
+  max-width: clamp(100px, 16vw, 360px);
+}
+.livePanel .feedTable.withProxy td:nth-child(2) {
+  max-width: clamp(95px, 12vw, 240px);
+}
+.livePanel .feedTable td:nth-child(3) {
+  max-width: clamp(147px, 15vw, 235px);
+}
+.receiptPlan {
+  display: inline;
+  margin-left: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.feedTable .cellSub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.livePanel .feedTable td:nth-child(4) {
+  font-weight: 600;
+  color: var(--blue);
+}
+.livePanel .feedTable .hitCell small {
+  font-size: 11px;
+}
+.livePanel .feedTable .cellSub {
+  margin-top: 1px;
+  font-size: 11.5px;
+}
+.livePanel .feedTable tr:hover {
+  background: var(--hover);
+}
+.livePanel .feedTable tr:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--blue);
+  outline: 0;
+}
+.livePanel .feedFooter {
+  padding-block: 7px;
+}
+.livePanel .feedFooter small {
+  font-size: 11.5px;
+}
+.livePanel .liveToolbar .tabs {
+  flex-wrap: nowrap;
+}
+.sessionRow .rankValue {
+  padding-inline: 7px;
+  min-width: 79px;
+}
+.sessionRow .rankValue small {
+  font-size: 11.5px;
+}
+.sessionRow .rankValue b {
+  line-height: 1.55;
+  color: var(--ink);
+}
+.sessionRow .rankValue.sessionPrice:nth-last-child(3) b {
+  color: var(--blue);
+}
+@container (width<880px) {
+  .realtime .lineBar .planChip {
+    display: none;
+  }
+  .livePanel .feedTable :is(td, th) {
+    padding-inline: 6px;
+  }
+  .livePanel .feedTable td:nth-child(2) {
+    max-width: 118px;
+  }
+  .livePanel .scopeBar {
+    gap: 7px;
+  }
+  .scopeBar .tabs button {
+    padding-inline: 6px;
+  }
+  .sessionRow .rankValue {
+    padding-inline: 3px;
+  }
+}
+@container (width<670px) {
+  .livePanel .feedTable:not(.withProxy) :is(td, th):last-child {
+    display: none;
+  }
+  .scopeBar .tabs {
+    order: 1;
+  }
+  .livePanel .scopeBar {
+    padding: 8px 12px;
+  }
+  .liveMetrics button {
+    padding-bottom: 5px;
+  }
+  .livePanel .liveToolbar {
+    padding: 8px 11px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .livePanel .liveToolbar .iconSub {
+    margin-left: 0;
+  }
+  .livePanel .liveToolbar .tabs button {
+    padding-inline: 7px;
+  }
+  .livePanel .liveToolbar .pulseLabel {
+    font-size: 11px;
+  }
+  .sessionRow {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr 1fr 12px;
+    gap: 5px;
+  }
+  .sessionRow .ord {
+    grid-row: 1/3;
+  }
+  .sessionRow .grow {
+    grid-column: 2/6;
+  }
+  .sessionRow svg {
+    grid-row: 1/3;
+    grid-column: 6;
+  }
+  .sessionRow .rankValue {
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .sessionRow .rankValue b {
+    font-size: 12.5px;
+  }
+  .sessionRow .rankValue small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 722px), (max-width: 960px) {
+  .realtime .livePanel {
+    flex: none;
+    min-height: 0;
+  }
+  .scroll .kbody.realtime {
+    height: auto;
+    min-height: 100%;
+  }
+  .livePanel .feedWrap {
+    max-height: 53vh;
+    min-height: 162px;
+    flex: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kbody *,
+  .kbody *:before,
+  .kbody *:after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}
+
+.hoursView {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hoursView .cap small {
+  font-size: 12px;
+}
+.timeSelection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.timeSelection > .cap span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.heatTile .timeSelection {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.hoursView .hbars button i {
+  min-height: 0;
+}
+.weekSummary {
+  gap: 6px;
+}
+button.weekday {
+  width: 100%;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+button.weekday:hover {
+  background: var(--faint);
+}
+button.weekday[aria-pressed="true"],
+.hbars button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--blue);
+}
+.weekSummary .weekday b {
+  width: 82px;
+  white-space: nowrap;
+}
+.hoursView .heatGrid button.chosen {
+  outline-width: 1.5px;
+}
+.hoursView .heatGrid button[aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+}
+@media (max-width: 720px) {
+  .heatGrid {
+    grid-template-columns: 24px repeat(24, minmax(0, 1fr));
+  }
+  .heatGrid small:nth-child(6n + 5) {
+    visibility: hidden;
+  }
+  .hoursView .cap small {
+    font-size: 11px;
+  }
+}
+
+/* The pinned, narrow panel answers how much time is left without the detailed forecast. */
+.compactAllowance .quotaHead {
+  padding: 10px 13px 3px;
+}
+.miniPeriod {
+  display: grid;
+  grid-template-columns: 1.1fr 0.65fr 1.4fr 14px;
+  width: 100%;
+  padding: 9px 13px;
+  gap: 8px;
+  align-items: center;
+  text-align: left;
+}
+.miniPeriod:last-child {
+  border-radius: 0 0 var(--r) var(--r);
+}
+.miniPeriod + .miniPeriod {
+  border-top: 1px solid var(--line);
+}
+.miniPeriod .miniWindow strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+.miniPeriod small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.miniBalance {
+  font-size: 22px;
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  color: var(--blue);
+}
+.miniWindow,
+.miniReset {
+  font-size: 12px;
+  line-height: 1.65;
+}
+.miniReset {
+  text-align: right;
+}
+.miniPeriod svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+.miniPeriod.low .miniBalance,
+.miniPeriod.low .miniWindow small {
+  color: var(--alert);
+}
+.desklet .watchTile {
+  padding: 10px 14px;
+}
+.desklet .watchTile .actions {
+  display: none;
+}
+.desklet .queueNums button {
+  min-height: 24px;
+  padding: 1px 0;
+}
+.desklet .nextRow {
+  min-height: 44px;
+  padding: 3px 9px;
+}
+.desklet .sourceInfo {
+  font-size: 11px;
+}
+.desklet .compactTrace {
+  height: clamp(68px, 12vh, 125px);
+}
+.desklet .smallSignal {
+  gap: 5px;
+}
+@container quota (width<361px) {
+  .miniPeriod {
+    padding: 8px;
+    grid-template-columns: 1fr 0.55fr 1.3fr;
+    gap: 4px;
+  }
+  .miniPeriod svg {
+    display: none;
+  }
+  .miniBalance {
+    font-size: 18px;
+  }
+  .miniPeriod small,
+  .miniPeriod .miniReset {
+    font-size: 11px;
+  }
+}
+.threadFilter {
+  padding: 9px 18px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.threadFilter > span,
+.threadFilter svg {
+  flex: none;
+}
+.threadFilter b {
+  max-width: 52ch;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.realtime:has(.threadFilter, .splitInfo, .livePanel > .err) {
+  min-height: 710px;
+}
+.signalHead select,
+.barControls select {
+  height: 28px;
+  line-height: 1.4;
+}
+
+.pulseTimes > span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.pulseTimes > span:first-child {
+  transform: none;
+}
+.pulseTimes > span:last-child {
+  transform: translateX(-100%);
+}
+.minuteTip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 2px;
+  max-width: 43%;
+  padding: 8px 12px;
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  border: 1px solid var(--edge);
+  box-shadow: 0 4px 18px #0002;
+  border-radius: 8px;
+  pointer-events: none;
+  color: var(--ink);
+  font-size: 12px;
+}
+.minuteTip b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.minuteTip small {
+  font-size: 11px;
+}
+.minuteTip.tipLeft {
+  left: 2%;
+}
+.minuteTip.tipRight {
+  right: 2%;
+}
+@container (width<410px) {
+  .minuteTip {
+    display: none;
+  }
+}
+
+.historyBody {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  gap: 9px;
+  margin: 9px 0 4px;
+}
+.historyMarks {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-direction: column;
+  line-height: 1;
+  font-size: 11px;
+  color: var(--muted);
+}
+.quotaHistory .axis {
+  padding-left: 47px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.quotaHistory.large svg {
+  margin: 0;
+}
+.quotaHistory.large .historyBody {
+  margin-top: 14px;
+}
+.quotaHistory .axis span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.quotaHistory .guideGrid {
+  opacity: 0.8;
+}
+.futurePlan {
+  display: grid;
+  gap: 6px;
+  margin-top: 2px;
+}
+.futureTrack {
+  height: 7px;
+  border-radius: 10px;
+  background: var(--line);
+  position: relative;
+}
+.futureTrack i {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--positive);
+  display: block;
+  transition: width 0.28s ease;
+}
+.runsOut .futureTrack {
+  background: color-mix(in srgb, var(--alert) 42%, transparent);
+}
+.futureTrack b {
+  position: absolute;
+  width: 2px;
+  height: 13px;
+  top: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+  transition: left 0.28s;
+}
+.futureText {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.futureText small:nth-child(2) {
+  color: var(--positive);
+}
+.runsOut .futureText small:nth-child(2) {
+  color: var(--alert);
+}
+.meter.week {
+  --meter: var(--c2);
+}
+.meter.caution {
+  --meter: var(--alert);
+}
+@media (max-height: 760px) {
+  .realtime:has(.threadFilter, .splitInfo) {
+    height: auto;
+    min-height: 100%;
+  }
+}
+
+.barCoverage {
+  color: var(--alert);
+}
+.projectionDetails {
+  border-top: 1px solid var(--line);
+  padding: 7px 0 0;
+  font-size: 12.5px;
+}
+.projectionDetails summary {
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 3px 0;
+}
+.projectionDetails summary:hover {
+  color: var(--blue);
+}
+.projectionDetails[open] summary {
+  margin-bottom: 10px;
+}
+dialog:has(.quotaHistory) .dc {
+  gap: 10px;
+  padding-block: 14px;
+}
+dialog:has(.quotaHistory) .dh {
+  padding-block: 11px;
+}
+dialog:has(.quotaHistory) .footer {
+  padding-block: 11px;
+}
+dialog:has(.quotaHistory) .quotaHistory {
+  margin: 0;
+}
+dialog:has(.quotaHistory) .axis {
+  margin-bottom: 0;
+}
+dialog:has(.quotaHistory) svg[role="slider"] {
+  height: clamp(77px, 13dvh, 132px);
+}
+.quotaHistory :focus-visible {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+}
+@container (width<710px) {
+  .livePanel .feedFooter {
+    flex-wrap: wrap;
+  }
+  .scopeBar .tabs button {
+    font-size: 11.5px;
+  }
+}
+
+.minuteWindow {
+  margin-right: 5px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.wideSignal .signalHead .tabs {
+  flex-shrink: 0;
+}
+@container (width<758px) {
+  .minuteWindow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signalPanel .traceEnd:after {
+    display: none;
+  }
+  .barMark,
+  .barMark i,
+  .futureTrack i,
+  .futureTrack b {
+    transition: none;
+  }
+}

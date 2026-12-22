@@ -1,0 +1,146 @@
+/* Readouts appear in the same interaction as the highlight. Only data
+   changes, such as a growing bar, have a transition. */
+.tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  z-index: 300;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--edge);
+  box-shadow: 0 4px 14px #08151126;
+  line-height: 1.5;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 7px;
+  transition: none;
+  animation: none;
+  pointer-events: none;
+}
+.tooltip.binHint {
+  background: var(--faint);
+  padding: 8px 12px;
+}
+.tooltip.binHint strong {
+  display: block;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 570;
+}
+.tooltip.binHint span {
+  display: block;
+  color: var(--blue);
+  font-size: 13px;
+  margin-top: 2px;
+  font-weight: 630;
+}
+:root[data-theme="dark"] .tooltip {
+  box-shadow: 0 4px 12px #0005;
+  border-color: #485450;
+}
+.hoursView .heatGrid {
+  --edgeSpace: 2px;
+  gap: 0;
+  grid-auto-rows: calc(clamp(17px, 2.55vh, 34px) + 2 * var(--edgeSpace));
+}
+.hoursView .heatGrid button {
+  transition: none;
+  padding: 0;
+  background-clip: padding-box;
+  border: var(--edgeSpace) solid transparent;
+  border-radius: calc(4px + var(--edgeSpace));
+}
+.hoursView .heatGrid button.chosen {
+  outline: 1.5px solid var(--ink);
+  outline-offset: -2px;
+}
+.hoursView .heatGrid button[aria-pressed="true"] {
+  outline: 2px solid var(--c1);
+  outline-offset: -1px;
+  box-shadow: inset 0 0 0 2px var(--paper);
+}
+.hoursView .heatGrid button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+}
+.heatGrid small.lit {
+  color: var(--ink);
+  font-weight: 650;
+}
+.hoursView .plotInfo {
+  font-variant-numeric: tabular-nums;
+}
+.timeSelection .cap .lockFlag {
+  border-radius: 4px;
+  color: var(--c1);
+  background: color-mix(in srgb, var(--c1) 12%, transparent);
+  padding: 2px 6px;
+  font-size: 11px;
+}
+.hoursView .hbars {
+  gap: 0;
+}
+.hoursView .hbars button {
+  padding-inline: 2px;
+}
+.hbars button,
+.hoursView .weekday,
+.barSlot,
+.bin,
+.statTabs button,
+.liveMetrics button,
+.dataTable tr,
+.entry,
+.hint,
+.rank button,
+.sessionRow,
+.feedTable tr {
+  transition: none;
+}
+.barMark {
+  transition: height 0.3s ease-out;
+}
+.basisBadge {
+  font-weight: 600;
+  color: var(--blue);
+  font-size: 12px;
+  margin-right: 3px;
+}
+.timeMath {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 13px;
+}
+.scenario .minuteNote {
+  color: var(--muted);
+}
+.scenario .tabs {
+  flex-wrap: wrap;
+}
+.scenario .tabs button {
+  padding: 4px 8px;
+}
+@media (max-width: 740px) {
+  .hoursView .heatGrid {
+    --edgeSpace: 1px;
+  }
+  .hoursView .hbars button {
+    padding-inline: 1px;
+  }
+  .hoursView .heatGrid button.chosen {
+    outline-offset: -1px;
+  }
+}
+@media (max-width: 560px) {
+  .scenario .tabs button {
+    padding: 4px 6px;
+  }
+}

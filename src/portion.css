@@ -1,0 +1,722 @@
+/* The account's used balance and estimated contributions have distinct labels. */
+.balancePair,
+.usedLine,
+.sessionShareLine,
+.portionHead,
+.portionTrigger,
+.portionTrigger > span,
+.portionFrame > div,
+.portionCell > span,
+.portionFilter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.balancePair {
+  align-items: baseline;
+  gap: 10px;
+}
+.accountUsed,
+.usedLine {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.usedLine {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 7px 16px;
+}
+.usedLine b {
+  color: var(--ink);
+  font-weight: 590;
+}
+.portionTrigger {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  gap: 10px;
+  min-height: 28px;
+  padding: 4px 7px 4px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  white-space: nowrap;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+.portionTrigger > span {
+  gap: 4px;
+}
+.portionTrigger b {
+  font-weight: 650;
+  font-size: 12.5px;
+  color: var(--ink);
+}
+.portionTrigger:hover,
+.portionTrigger:focus-visible {
+  border-color: var(--edge);
+  background: var(--hover);
+  color: var(--ink);
+}
+.portionTrigger svg {
+  width: 13px;
+  height: 13px;
+}
+.portionTrigger > .week b,
+.portionCell > .week b,
+.portionFrame.week strong {
+  color: var(--blue);
+}
+.portionTrigger > .short b,
+.portionCell > .short b,
+.portionFrame.short strong {
+  color: var(--c1);
+}
+.portionDetail,
+.portionReport {
+  container-type: inline-size;
+}
+.portionDetail {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.portionHead,
+.sessionShareLine,
+.portionFilter {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.portionHead h3 {
+  font-size: 13px;
+  font-weight: 610;
+  margin: 0;
+}
+.portionHead small,
+.portionHead .tabs,
+.sessionShareLine .portionTrigger {
+  margin-left: auto;
+}
+.portionHead small,
+.portionDetail small,
+.portionReport small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.portionFrames {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(198px, 100%), 1fr));
+  gap: 10px;
+}
+.portionFrame {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--faint);
+  font-size: 13px;
+}
+.portionFrame > div,
+.portionFilter,
+.sessionShareLine {
+  justify-content: space-between;
+}
+.portionFrame strong {
+  font-size: 18px;
+  font-weight: 640;
+  line-height: 1.25;
+}
+.portionFrame .portionFormula {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+}
+.portionMeter {
+  display: block;
+  height: 5px;
+  border-radius: 7px;
+  background: var(--line);
+  overflow: hidden;
+}
+.portionMeter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+.week > .portionMeter i {
+  background: var(--blue);
+}
+.short > .portionMeter i {
+  background: var(--c1);
+}
+.portionFilter {
+  gap: 10px;
+  font-size: 12px;
+}
+.portionFilter select {
+  flex: 1;
+  padding: 5px 8px;
+  font-size: 12px;
+  height: 32px;
+}
+.portionRanks {
+  display: grid;
+  gap: 3px;
+}
+.portionRanks button {
+  display: grid;
+  width: 100%;
+  text-align: left;
+  border-radius: 6px;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  gap: 5px 8px;
+  padding: 6px;
+  align-items: center;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.portionRanks button:hover,
+.portionRanks button[aria-expanded="true"] {
+  background: var(--hover);
+}
+.portionRanks button svg {
+  width: 12px;
+  height: 12px;
+  color: var(--muted);
+}
+.portionRanks button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.portionName {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.portionRanks .rankTrack {
+  height: 4px;
+  border-radius: 4px;
+  grid-column: 2/-1;
+  background: var(--line);
+  overflow: hidden;
+}
+.portionRanks .rankTrack i {
+  height: 100%;
+  display: block;
+  border-radius: 4px;
+}
+.portionRanks b {
+  font-weight: 620;
+}
+.portionRanks .week i {
+  background: var(--blue);
+}
+.portionRanks .short i {
+  background: var(--c1);
+}
+.portionSub {
+  padding: 4px 5px 6px 26px;
+  display: grid;
+  gap: 4px;
+  white-space: normal;
+}
+.currentBreakdown {
+  width: 100%;
+  white-space: normal;
+  color: var(--ink);
+}
+.usedLine .currentBreakdown.projectionDetails {
+  border-top: 0;
+  padding: 0;
+}
+.currentBreakdown .portionRanks {
+  margin: 6px 0 8px;
+}
+.currentBreakdown summary {
+  color: var(--blue);
+}
+.currentBreakdown small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.portionNone,
+.portionCell,
+.portionInline {
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+.portionInline {
+  white-space: nowrap;
+}
+.portionCell {
+  display: inline-grid;
+  width: max-content;
+  gap: 1px;
+  vertical-align: middle;
+}
+.portionCell > span {
+  justify-content: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+.portionCell > span > span {
+  font-size: 11px;
+}
+.portionCell > span > b {
+  font-weight: 570;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.sessionShareLine {
+  min-height: 25px;
+}
+.sessionRow .sessionPortion {
+  flex: none;
+  min-width: 100px;
+  text-align: right;
+}
+.sessionRow .sessionPortion b {
+  font-size: 12px;
+}
+.sessionRow .grow {
+  overflow: hidden;
+}
+.livePanel .scopeBar .portionTrigger {
+  padding: 2px 5px 2px 8px;
+  min-height: 26px;
+  border-color: transparent;
+  background: var(--faint);
+}
+.livePanel .scopeBar .portionTrigger:hover {
+  background: var(--hover);
+}
+.livePanel .scopeBar .portionTrigger + .breakdownToggle {
+  margin-left: 0;
+}
+.dataTable td.portionColumn {
+  min-width: max-content;
+  max-width: none;
+}
+.livePanel .feedTable td.portionColumn {
+  line-height: 1;
+}
+.minutePortion {
+  display: block;
+  font-weight: 550;
+  color: var(--ink);
+  font-size: 11px;
+}
+.barsReadout .portionInline {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.barsReadout:has(.portionInline) small {
+  display: none;
+}
+@container quota (width < 835px) {
+  .balancePair {
+    gap: 6px;
+  }
+  .accountUsed {
+    font-size: 11px;
+  }
+}
+@container (width<750px) {
+  .sessionRow.hasPortion {
+    display: grid;
+    grid-template-columns: auto repeat(4, minmax(0, 1fr)) 12px;
+    gap: 5px 9px;
+  }
+  .sessionRow.hasPortion .grow {
+    grid-column: 2/5;
+    grid-row: 1;
+  }
+  .sessionRow.hasPortion .ord {
+    grid-row: 1/3;
+    grid-column: 1;
+  }
+  .sessionRow.hasPortion svg {
+    grid-column: 6;
+    grid-row: 1/3;
+  }
+  .sessionRow.hasPortion .sessionPortion {
+    grid-column: 5;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .sessionRow.hasPortion .rankValue {
+    grid-row: 2;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .sessionRow.hasPortion .rankValue b {
+    font-size: 12px;
+  }
+  .sessionRow.hasPortion .rankValue small {
+    font-size: 11px;
+  }
+}
+@container (width<600px) {
+  .portionCell > span {
+    gap: 3px;
+  }
+  .sessionRow.hasPortion {
+    grid-template-columns:
+      18px repeat(3, minmax(0, 1fr)) minmax(95px, 1.1fr)
+      12px;
+    gap: 6px;
+  }
+  .portionTrigger {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+  .usageHome .lineBar {
+    gap: 5px;
+  }
+  .livePanel .scopeBar .portionTrigger {
+    order: 2;
+  }
+  .livePanel .scopeBar .breakdownToggle {
+    order: 2;
+    margin-left: auto;
+  }
+}
+
+.portionEvidence {
+  display: grid;
+  gap: 6px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.portionEvidence > div,
+.excludedPortions > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 9px;
+  flex-wrap: wrap;
+  line-height: 1.55;
+}
+.portionEvidence b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.portionEvidence .accountCheck {
+  color: var(--ink);
+  font-size: 13px;
+}
+.portionEvidence .accountCheck span,
+.portionEvidence .rangeCheck span:first-child {
+  white-space: nowrap;
+}
+.excludedPortions summary {
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1.6;
+}
+.excludedPortions summary:hover,
+.excludedPortions[open] summary {
+  color: var(--ink);
+}
+.excludedPortions > div {
+  padding: 2px 0 1px 13px;
+}
+.portionEvidence > div + .excludedPortions {
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+.portionReport.stack {
+  gap: 12px;
+}
+.portionReport > .portionHead {
+  margin-bottom: -4px;
+}
+
+.portionWarning {
+  white-space: normal;
+  font-size: 12px;
+  color: var(--alert);
+}
+
+.portionPending {
+  display: block;
+  padding: 7px 10px;
+  background: var(--faint);
+  border-radius: 6px;
+}
+
+.periodCompare {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.periodCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(142px, 100%), 1fr));
+  gap: 9px;
+}
+.periodCards button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: stretch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  align-content: start;
+  gap: 7px;
+  padding: 12px 13px;
+  text-align: left;
+  background: var(--faint);
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.periodCards button small {
+  text-wrap: pretty;
+  white-space: normal;
+  min-width: 0;
+}
+.periodCards button > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.periodCards button > span b {
+  font-weight: 600;
+  font-size: 13px;
+}
+.periodCards button em {
+  background: var(--hover);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+.periodCards button strong {
+  font-size: 22px;
+  line-height: 1.16;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.periodCards button:hover {
+  border-color: var(--edge);
+  background: var(--hover);
+}
+.periodCards button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--blue) 6%, var(--paper));
+  border-color: color-mix(in srgb, var(--blue) 72%, var(--line));
+}
+.periodCards button[aria-pressed="true"] strong,
+.periodCards button[aria-pressed="true"] em {
+  color: var(--blue);
+}
+.periodCards button[aria-pressed="true"] em {
+  background: color-mix(in srgb, var(--blue) 11%, transparent);
+}
+.unassigned {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+}
+.historicalCycle {
+  overflow-wrap: anywhere;
+}
+.portionFilter select {
+  min-width: min(164px, 100%);
+  max-width: 100%;
+}
+@container (width<460px) {
+  .periodCards {
+    grid-template-columns: repeat(auto-fit, minmax(min(134px, 100%), 1fr));
+    gap: 6px;
+  }
+  .periodCards button {
+    padding: 10px;
+    gap: 5px;
+  }
+  .periodCards button strong {
+    font-size: 19px;
+  }
+  .periodCards button small {
+    font-size: 11px;
+  }
+}
+
+.benchActions {
+  gap: 8px;
+  justify-content: flex-start;
+}
+.benchActions select {
+  max-width: 100%;
+  min-width: 0;
+}
+.benchFields {
+  display: grid;
+  gap: 9px;
+}
+.benchFields label {
+  display: grid;
+  align-items: center;
+  gap: 12px;
+  grid-template-columns: minmax(110px, 1fr) minmax(110px, 1fr);
+}
+.benchFields input {
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.benchActions label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+.planOptions .planEvidence,
+.importLabel {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.fileStrip {
+  background: var(--faint);
+  padding: 13px 15px;
+  border-radius: 9px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.fileStrip > div {
+  display: grid;
+  gap: 5px;
+}
+.importView p,
+.importView small,
+.fileFormat {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.importView p {
+  margin: 0;
+}
+.fileFormat summary {
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.fileFormat pre {
+  font-size: 12px;
+  background: var(--faint);
+  padding: 12px;
+  border-radius: 9px;
+  overflow: auto;
+  max-height: 185px;
+}
+.importGrid {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  overflow: auto;
+  max-height: min(32vh, 300px);
+  min-height: 64px;
+  overscroll-behavior: contain;
+}
+.importGrid table {
+  width: 100%;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+.importGrid th,
+.importGrid td {
+  text-align: left;
+  padding: 9px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+.importGrid td:nth-child(3),
+.importGrid td:nth-child(4),
+.importGrid th:nth-child(3),
+.importGrid th:nth-child(4) {
+  text-align: right;
+}
+.importGrid th {
+  position: sticky;
+  top: 0;
+  background: var(--faint);
+  font-weight: 600;
+  z-index: 1;
+}
+.importGrid td:nth-child(4) {
+  font-weight: 600;
+  color: var(--blue);
+}
+.importGrid td small {
+  display: block;
+  font-size: 10.5px;
+}
+.importGrid tr:last-child td {
+  border: 0;
+}
+.fileNotice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.fileNotice svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fileFoot {
+  justify-content: flex-end;
+}
+
+.radarPanel summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}
+.radarPanel details[open] summary {
+  margin-bottom: 9px;
+}
+.radarPanel .importGrid {
+  max-height: min(42vh, 410px);
+}
+.radarPanel .importGrid :is(th, td):last-child {
+  text-align: right;
+}
+.radarPanel .importGrid td:nth-child(4) {
+  color: inherit;
+  font-weight: 400;
+}
+.radarPanel .importGrid td:last-child {
+  color: var(--blue);
+  font-weight: 600;
+}
+.radarSource {
+  user-select: text;
+}
+.radarSource small {
+  display: block;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}

@@ -1,0 +1,54 @@
+# Dependencies and build products
+node_modules/
+.build/
+dist/
+out/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+*.exe
+*.dll
+*.nupkg
+*.ico
+*.zip
+*.tmp
+*.bak
+*.log
+/Codex Bridge/desktop/*
+!/Codex Bridge/desktop/Shell.cs
+/Codex Bridge/workbench/*
+!/Codex Bridge/workbench/index.html
+!/Codex Bridge/workbench/mark.svg
+
+# Local identities and runtime data
+.env*
+.codex/
+.cc-switch/
+kedu-desktop/
+.mcp.json
+auth.json
+config.toml
+settings.local.json
+*.sqlite*
+*.db
+*.db-*
+*.dpapi
+*.jsonl
+*.key
+*.pem
+*.pfx
+*.lock
+*.har
+*.trace
+*.png
+!/docs/overview.png
+!/docs/conversations.png
+!/docs/rules.png
+
+# Local IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store

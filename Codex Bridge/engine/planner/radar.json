@@ -1,0 +1,136 @@
+{
+  "api": "https://modeldial.com/api/v1/radar/latest.json",
+  "entryCount": 149,
+  "batch": "evaluation-19fa3c45dedcf162144cc7ffc567ded3e42ad05a17cb0fb257c409e8b44b4158",
+  "published": "2026-12-22T03:31:15.453Z",
+  "pricing": "pricing-v1-bd415139ed6e9ad6af4f5272a8da9654a6b1e7394de75b1f34f114d9752ac7e5",
+  "source": "https://modeldial.com/data/reference-snapshots/latest.json",
+  "items": {
+    "gpt-6.1-sol:low": {
+      "input": 214533,
+      "cached": 18560,
+      "output": 17539,
+      "usd": 0.569192
+    },
+    "gpt-6.1-sol:high": {
+      "input": 213826,
+      "cached": 54912,
+      "output": 33048,
+      "usd": 0.653799
+    },
+    "gpt-6.1-sol:medium": {
+      "input": 214526,
+      "cached": 18816,
+      "output": 21269,
+      "usd": 0.605992
+    },
+    "gpt-6.1-sol:max": {
+      "input": 213829,
+      "cached": 57088,
+      "output": 74459,
+      "usd": 1.063781
+    },
+    "gpt-6.1-sol:xhigh": {
+      "input": 220788,
+      "cached": 134400,
+      "output": 54174,
+      "usd": 0.727956
+    },
+    "gpt-6-luna:medium": {
+      "input": 119036,
+      "cached": 28672,
+      "output": 8797,
+      "usd": 0.014008
+    },
+    "gpt-6.1-terra:high": {
+      "input": 122744,
+      "cached": 49024,
+      "output": 12376,
+      "usd": 0.138051
+    },
+    "gpt-6.1-terra:low": {
+      "input": 122750,
+      "cached": 42112,
+      "output": 11187,
+      "usd": 0.138679
+    },
+    "gpt-6.1-terra:medium": {
+      "input": 122743,
+      "cached": 76800,
+      "output": 13014,
+      "usd": 0.114853
+    },
+    "gpt-6.1-terra:xhigh": {
+      "input": 122640,
+      "cached": 56320,
+      "output": 18350,
+      "usd": 0.160886
+    },
+    "gpt-6.1-terra:max": {
+      "input": 122565,
+      "cached": 55808,
+      "output": 61161,
+      "usd": 0.375352
+    },
+    "gpt-6.2-sol:low": {
+      "input": 131051,
+      "cached": 0,
+      "output": 14177,
+      "usd": 0.403872
+    },
+    "gpt-6.2-sol:max": {
+      "input": 131816,
+      "cached": 42752,
+      "output": 97460,
+      "usd": 1.157003
+    },
+    "gpt-6.2-sol:xhigh": {
+      "input": 130816,
+      "cached": 0,
+      "output": 52277,
+      "usd": 0.784402
+    },
+    "gpt-6.2-sol:medium": {
+      "input": 131054,
+      "cached": 45312,
+      "output": 22187,
+      "usd": 0.397885
+    },
+    "gpt-6.2-sol:high": {
+      "input": 130932,
+      "cached": 0,
+      "output": 33684,
+      "usd": 0.598704
+    },
+    "gpt-6.3-astra:max": {
+      "input": 100021268,
+      "cached": 98589440,
+      "output": 293871,
+      "usd": 117.119756
+    },
+    "gpt-6.3-astra:low": {
+      "input": 19672053,
+      "cached": 19194112,
+      "output": 69933,
+      "usd": 14.298493
+    },
+    "gpt-6.3-astra:high": {
+      "input": 57314164,
+      "cached": 56601600,
+      "output": 194789,
+      "usd": 49.968276
+    },
+    "gpt-6.3-astra:medium": {
+      "input": 26686622,
+      "cached": 26117376,
+      "output": 87505,
+      "usd": 18.967953
+    },
+    "gpt-6.3-astra:xhigh": {
+      "input": 51164520,
+      "cached": 50480000,
+      "output": 202646,
+      "usd": 45.13168
+    }
+  }
+}
