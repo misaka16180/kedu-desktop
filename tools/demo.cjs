@@ -2,8 +2,9 @@
 const path = require("node:path");
 const fs = require("node:fs");
 const { chromium } = require("playwright");
-const { url, isolate } = require("../tests/origin.cjs");
-const seed = require("../tests/sample83.cjs");
+const { pathToFileURL } = require("node:url");
+const { execFileSync } = require("node:child_process");
+const os = require("node:os");
 const capture = process.argv.includes("--capture");
 const root = path.resolve(__dirname, "..");
 const assert = require("node:assert/strict");
@@ -11,6 +12,9 @@ const assert = require("node:assert/strict");
 async function demo() {
   if (!fs.existsSync(path.join(root, "Codex Bridge/workbench/app.js")))
     throw Error("请先运行 npm run build:web");
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "kedu-demo-"));
+  const html = path.join(temp, "try.html");
+  execFileSync(process.execPath, [path.join(__dirname, "offline.cjs"), html]);
   const browser = await chromium.launch({
     channel: "msedge",
     headless: capture,
@@ -23,65 +27,18 @@ async function demo() {
       serviceWorkers: "block",
       acceptDownloads: false,
     });
-    await isolate(context);
-    // The browser is never given access to a native Codex host. Disallow links,
-    // file attachments and popups even while exploring the simulated settings.
-    const p = await context.newPage();
-    context.on("page", (other) => {
-      if (other !== p) other.close().catch(() => {});
+    const attempts = [];
+    await context.route(/^https?:/, (route) => {
+      attempts.push(route.request().resourceType());
+      return route.abort();
     });
+    const p = await context.newPage();
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));
-    await p.clock.install({ time: new Date(2026, 11, 21, 19, 48, 15) });
-    await p.addInitScript({
-      content:
-        "window.previewOnly=true;" +
-        fs.readFileSync(path.join(root, "tests/mock.js"), "utf8"),
-    });
-    await p.addInitScript(() => {
-      window.open = () => null;
-      addEventListener(
-        "click",
-        (e) => {
-          if (e.target.closest?.("a,input[type=file]")) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-          }
-        },
-        true,
-      );
-      addEventListener(
-        "drop",
-        (e) => {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-        },
-        true,
-      );
-    });
-    await p.goto(url);
-    await p.waitForSelector(".nextRow");
-    await p.evaluate(() => {
-      document.title = "刻度 KEDU · 本地演示";
-      state.jobs[0].note = "等待展览排期确认";
-      state.jobs[0].state = "paused";
-      state.jobs[0].mode = "message";
-      state.jobs[0].text = "请核对展览时间与预约码。";
-      state.jobs[0].target.state = "已暂停";
-    });
-    await p.addStyleTag({
-      content:
-        "header h1::after{content:'本地演示 · 虚构数据';margin-left:14px;font-size:12px;letter-spacing:.3px;font-weight:500;vertical-align:middle;color:var(--blue);border:1px solid var(--line);padding:3px 8px;border-radius:6px;}" +
-        "@media(max-width:780px){header h1::after{content:'演示';margin-left:6px;padding:2px 4px;}}",
-    });
+    await p.goto(pathToFileURL(html).href);
     const wait = (n) => p.waitForTimeout(n);
-    await seed(p, wait);
-    await p.locator(".statTabs b").first().waitFor();
-    assert(
-      await p.evaluate(
-        () => !!window.previewOnly && window.testLedger.events.length > 500,
-      ),
-    );
+    await p.locator(".statTabs b").first().waitFor({ timeout: 12000 });
+    await wait(350);
     if (capture) {
       const folder = path.join(root, "docs");
       fs.mkdirSync(folder, { recursive: true });
@@ -104,7 +61,7 @@ async function demo() {
       await p.locator("#to-chat").click();
       await p.locator(".master .entry").first().click();
       await p
-        .getByText(/印刷版已预留/)
+        .getByText(/留 6 秒/)
         .first()
         .waitFor();
       await save("conversations");
@@ -112,25 +69,7 @@ async function demo() {
       await p.locator(".detailScroll textarea").first().waitFor();
       await save("rules");
       assert.deepEqual(errors, []);
-      assert.equal(
-        await p.evaluate(
-          () =>
-            calls.filter((x) =>
-              [
-                "send",
-                "change",
-                "adopt",
-                "save",
-                "configure",
-                "radar",
-                "ccfeed",
-                "open",
-                "openUsage",
-              ].includes(x.op),
-            ).length,
-        ),
-        0,
-      );
+      assert.deepEqual(attempts, []);
       console.log(
         "PASS demo overview, conversation and rule previews with synthetic data.",
       );
@@ -140,6 +79,7 @@ async function demo() {
     }
   } finally {
     await browser.close();
+    fs.rmSync(temp, { recursive: true, force: true });
   }
 }
 demo().catch((e) => {

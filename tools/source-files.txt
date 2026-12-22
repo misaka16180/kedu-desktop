@@ -1,5 +1,6 @@
 .gitattributes
 .gitignore
+Build-KEDU.bat
 CONTRIBUTING.md
 Codex Bridge/Bridge.pyw
 Codex Bridge/Launch.cmd
@@ -57,6 +58,7 @@ docs/estimates.md
 docs/overview.png
 docs/portable.md
 docs/rules.png
+docs/windows.md
 licenses/WebView2-LICENSE.txt
 licenses/WebView2-NOTICE.txt
 licenses/lucide-react.txt
@@ -65,6 +67,13 @@ licenses/react.txt
 licenses/scheduler.txt
 package-lock.json
 package.json
+site/index.html
+site/landing.css
+site/landing.js
+site/simulator.js
+site/tour.css
+site/tour.html
+site/tour.js
 src/allowance.jsx
 src/base.css
 src/benchmarkPanel.jsx
@@ -105,6 +114,7 @@ tests/benchmark-sample.cjs
 tests/bridgeUI.cjs
 tests/check87.py
 tests/compare86.cjs
+tests/demo-site.cjs
 tests/experience84.cjs
 tests/flow.cjs
 tests/harness.cjs
@@ -173,9 +183,11 @@ tools/build_desktop.py
 tools/check_source.py
 tools/demo.cjs
 tools/offline.cjs
+tools/one_click.py
 tools/portable.py
 tools/portable_check.py
 tools/run.cjs
+tools/site.cjs
 tools/source-files.txt
 tools/test-ui.cjs
 tools/test.cjs

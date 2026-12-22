@@ -1,10 +1,12 @@
 # 刻度 KEDU
 
-**Codex 会话与用量工作台** · Windows x64 · 8.9.0-rc.1
+**Codex 会话与用量工作台** · Windows x64 · 8.9.0-rc.2
 
 看清还剩多少额度，找到需要接手的会话，让符合规则的中断任务在原会话里继续。
 
-[Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
+[**直接在线体验**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载 Windows x64**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Windows-x64.zip)　·　[**下载一键构建源码**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Source.zip)　·　[**核对文件**](https://misaka16180.github.io/kedu-desktop/#verify)
+
+[下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
 
 > 项目自有代码采用 [MIT](LICENSE) 许可。图片和演示使用虚构记录。刻度是独立项目，与 OpenAI、CC Switch 或 ModelDial 无隶属关系。
 
@@ -26,7 +28,13 @@
 
 </details>
 
-## 普通用户
+## 第一次使用
+
+- **先试再装**　打开 [互动体验页](https://misaka16180.github.io/kedu-desktop/)，选择「接续对话」，在采访短片会话里发「继续」，再点「查回执」。所有记录和回复都来自浏览器中的演示脚本。不会连接账号、调用模型或真的发出消息。
+- **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.2) 获取 Windows ZIP。当前未做发布者数字签名。遇到系统警告，请先停止并阅读[核对和处理步骤](docs/windows.md)。
+- **自行编译**　完整解压 Source ZIP，双击根目录的 **Build-KEDU.bat**。首次联网获取并校验构建工具。完成后打开「构建结果」，里面有 KEDU.exe 所在的完整文件夹和免安装 ZIP。
+
+### 启动
 
 如果拿到 Windows x64 免安装包，请完整解压并双击 **KEDU.exe**。它自带 Python，无需运行下面的源码构建命令。详见[运行说明](docs/portable.md)。如果拿到单文件离线演示，可用新版 Edge 或 Chrome 打开，无需登录。
 
@@ -38,6 +46,8 @@
 
 ## 本地演示
 
+如果只想试用，直接从发布页下载单文件演示。以下步骤用于开发者从源码运行演示。
+
 需要 Node.js 22 或更高版本、npm 及 Microsoft Edge。在解压后的项目根目录中运行下列命令。首次安装依赖需要联网。
 
 ```powershell
@@ -46,7 +56,7 @@ npm run build:web
 npm run demo
 ```
 
-Edge 会打开标有「本地演示 · 虚构数据」的临时页面。无需登录、密钥或运行 Codex。页面读取随附的虚构数据，网络请求仅由测试代码在内存中响应，不启动监听端口。可以在总览点「连接 ModelDial」，模拟连接后到「模型与渠道」对比套餐，再在「管理来源」断开，观察成本如何重新估算。也可从总览点击会话或在自动续跑页调整门槛。发送、续跑和授权没有实际效果，部分系统操作和附件不可用。关闭演示窗口即结束。勿在演示里输入真实信息。
+Edge 会打开标有「本地演示 · 虚构数据」的临时页面。无需登录、密钥或运行 Codex。页面读取随附的虚构数据，网络请求仅由测试代码在内存中响应，不启动监听端口。在「模型与渠道」用虚构的折算基准对比套餐。可以在「设置」中断开模拟来源，再从总览模拟连接。也可从总览点击会话或在自动续跑页调整门槛。发送、续跑和授权没有实际效果，部分系统操作和附件不可用。关闭演示窗口即结束。勿在演示里输入真实信息。
 
 ## 运行桌面版
 
@@ -76,11 +86,12 @@ npm run build
 ```powershell
 npm test
 npm run test:ui
+npm run test:demo
 npm run test:native
 npm run check:release
 ```
 
-前两项分别检查离线业务逻辑和基于虚构数据的界面流程。原生检查需要先运行 `npm run build`，会在临时配置中短暂启动隐藏的 WebView2 窗口。最后一项校验源码清单和常见敏感信息。详见 [开发说明](CONTRIBUTING.md)。
+前两项分别检查离线业务逻辑和基于虚构数据的界面流程。演示检查覆盖离线会话、排班、子代理和手机导航。原生检查需要先运行 `npm run build`，会在临时配置中短暂启动隐藏的 WebView2 窗口。最后一项校验源码清单和常见敏感信息。详见 [开发说明](CONTRIBUTING.md)。
 
 ## 在项目外生成本地发布包
 

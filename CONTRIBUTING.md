@@ -29,6 +29,10 @@
 
 请在干净的源码副本中先完成上面的检查。运行 `npm run package:win -- ..\Kedu-windows-x64.zip`。构建器只读取审核过的源码、明确列出的新构建文件和校验过的第三方包，生成后解压到带中文和空格的目录自检。使用离线缓存时，可把 [Windows embeddable package (64-bit)](https://www.python.org/downloads/release/python-31411/) 放入 `.build\python-3.14.11-embed-amd64.zip`，摘要见 tools/portable.py。不要在产物中加入用户设置、授权或第三方订阅参考文件。
 
+## 网页与离线演示
+
+运行 `npm run test:demo` 测试真实生成的静态文件。`site/simulator.js` 独立于回归测试假数据和桌面宿主。禁止复制本机会话、访问令牌、折算缓存和用户数据到演示。`node tools/site.cjs <发行附件目录> <新的站点目录>` 会核对三份附件与 SHA256SUMS.txt，生成独立的宣传页和单文件演示，不执行上传。版本更新时同步修改附件名、发布链接和校验文件。将生成目录作为独立的 Pages 发布分支，不要公开整个构建工作目录。
+
 ## 验收边界
 
 - 只使用模拟会话、临时配置和独立端口。不要用真实会话发送「测试」或「继续」。

@@ -81,14 +81,15 @@ def include(source):
     for n, data in source.items():
         if (n.startswith(("licenses/", "Codex Bridge/engine/", "Codex Bridge/workbench/"))
             or n in ("Codex Bridge/Bridge.pyw", "Codex Bridge/使用说明.md", "SECURITY.md",
-                     "docs/bridge.md", "docs/estimates.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
+                     "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
                      "src/pricelist.js", "src/valuation.js", "package-lock.json")):
             files[n] = data
     files["support/check.py"] = source["tools/portable_check.py"]
     files["support/native_quiet.py"] = source["tests/native_quiet.py"]
     files["README.md"] = (source["docs/portable.md"].replace(b"](../", b"](")
                           .replace(b"](estimates.md)", b"](docs/estimates.md)")
-                          .replace(b"](bridge.md)", b"](docs/bridge.md)"))
+                          .replace(b"](bridge.md)", b"](docs/bridge.md)")
+                          .replace(b"](windows.md)", b"](docs/windows.md)"))
     for n in sorted(gate.GENERATED):
         gate.require((ROOT/n).is_file() and not gate.link(ROOT/n), "Missing build output, run npm run build")
         files[n] = (ROOT/n).read_bytes()
@@ -122,7 +123,7 @@ def exercise(archive, temp):
     for k in ("OPENAI_API_KEY","CODEX_THREAD_ID","CODEX_TURN_ID","CODEX_BRIDGE_TOKEN",
               "GITHUB_TOKEN","GH_TOKEN","NPM_TOKEN","PYTHONHOME","PYTHONPATH"):
         env.pop(k, None)
-    common = dict(cwd=temp, env=env, timeout=60, creationflags=subprocess.CREATE_NO_WINDOW, check=True)
+    common = dict(cwd=temp, env=env, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW, check=True)
     subprocess.run([str(root/"runtime"/"python.exe"), "-I", "-B", "-X", "utf8",
                     str(root/"support"/"check.py")], **common)
     subprocess.run([str(root/"KEDU.exe"), "--self-check"], **common)

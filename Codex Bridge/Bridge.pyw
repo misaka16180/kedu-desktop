@@ -118,7 +118,7 @@ class Application:
             self.host.wait(timeout=5)
 
 def main():
-    root=Path(os.getenv('CODEX_HOME') or Path.home()/'.codex').resolve()/'kedu-desktop'
+    root=(Path(os.getenv('CODEX_HOME') or Path.home()/'.codex')/'kedu-desktop').resolve()
     root.mkdir(exist_ok=True,parents=True)
     name=next((r for r in sys.argv[1:] if r in ROUTES),'restore')
     quiet='--tray' in sys.argv

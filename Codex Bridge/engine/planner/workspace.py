@@ -9,7 +9,7 @@ from doorbell import k
 from sampler import Sampler
 import live
 HOME=Path(os.getenv('CODEX_HOME') or Path.home()/'.codex').resolve()
-BASE=HOME/'kedu-desktop'
+BASE=(HOME/'kedu-desktop').resolve()
 
 def estimate_profile(account):
     import hashlib

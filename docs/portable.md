@@ -6,6 +6,8 @@
 - 需要已登录的 Codex 与本机 Codex CLI。先打开 Codex 并登录，或确保系统能够找到 `codex.exe`。
 - 本包未做发布者代码签名。请核对来源和发布的 SHA-256。遇到系统安全提示时，先核实文件，切勿关闭安全防护。
 
+[逐步下载、核对与构建说明](windows.md) · [在线演示](https://misaka16180.github.io/kedu-desktop/) · [核对本版文件](https://misaka16180.github.io/kedu-desktop/#verify)
+
 ## 第一次打开
 
 1. 在「用量总览」查看本机记录。首次统计会建立本机索引，部分历史可能无法核实。

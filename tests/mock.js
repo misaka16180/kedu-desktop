@@ -15,21 +15,6 @@
       id: "f0000000-0000-4000-9000-" + String(i).padStart(12, "0"),
       name:
         names[i] ||
-        (window.previewOnly
-          ? [
-              "活动排期",
-              "核对印刷稿",
-              "准备讲座提纲",
-              "界面走查",
-              "导出插图",
-              "精简文案",
-              "项目周报",
-              "整理色板",
-            ][i % 8] +
-            " · 第 " +
-            Math.floor(i / 8) +
-            " 版"
-          : "") ||
         "工作台交互设计 · " +
           i +
           " " +
@@ -513,30 +498,7 @@
             return {
               thread: { id: x.id },
               items:
-                window.previewOnly && x.id === parent.id
-                  ? [
-                      {
-                        type: "userMessage",
-                        text: "把春季展览的海报分成两个尺寸。入口立牌和手机邀请函各用一版。",
-                        time: (now - 315) * 1000,
-                      },
-                      {
-                        type: "agentMessage",
-                        text: "已整理两套版式。立牌把展名和日期放在上半区，手机邀请函保留了场馆地址与预约入口。",
-                        time: (now - 272) * 1000,
-                      },
-                      {
-                        type: "userMessage",
-                        text: "先检查印刷版，哪些内容还需要确认？",
-                        time: (now - 206) * 1000,
-                      },
-                      {
-                        type: "agentMessage",
-                        text: "印刷版已预留 3 毫米出血。还有两处待确认。\n\n1. 开幕时间暂填 10:00，等展厅排期确定。\n2. 右下角的预约码还在用占位图，印前需要替换。",
-                        time: (now - 174) * 1000,
-                      },
-                    ]
-                  : [
+                [
                       { type: "userMessage", text: "帮我检查素材列表。" },
                       { type: "agentMessage", text: "已核对素材文件和字幕。" },
                     ],

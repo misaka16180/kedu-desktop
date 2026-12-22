@@ -14,7 +14,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 LIST = "tools/source-files.txt"
-EXCLUDED = {".git", ".build", "node_modules"}
+EXCLUDED = {".git", ".build", "node_modules", "构建结果"}
 GENERATED = {
     "Codex Bridge/workbench/" + name for name in ("app.js", "app.css", "LICENSES.txt")
 } | {
@@ -23,7 +23,7 @@ GENERATED = {
         "Microsoft.Web.WebView2.WinForms.dll", "WebView2Loader.dll", "LICENSE.txt", "NOTICE.txt")
 }
 PICTURES = {"docs/overview.png", "docs/conversations.png", "docs/rules.png"}
-SUFFIXES = {".md", ".txt", ".svg", ".py", ".pyw", ".cjs", ".js", ".jsx", ".css", ".html", ".cs", ".cmd"}
+SUFFIXES = {".md", ".txt", ".svg", ".py", ".pyw", ".cjs", ".js", ".jsx", ".css", ".html", ".cs", ".cmd", ".bat"}
 RAWFILES = {"LICENSE", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "Codex Bridge/engine/planner/radar.json"}
 PATTERNS = {
     "personal directory": r"(?i)(?:[A-Z]:[\\/]+(?:users|work|data|temp|program files|home)|/(?:Users|home)/[a-z0-9._-]+/)",

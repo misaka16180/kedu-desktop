@@ -1,0 +1,188 @@
+body {
+  --demo-height: 50px;
+  height: 100dvh;
+}
+#root {
+  height: calc(100% - var(--demo-height)) !important;
+}
+#tour {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 16px;
+  height: var(--demo-height);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+#tour strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+#tour strong:before {
+  content: "";
+  background: var(--blue);
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+}
+#tour .steps {
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#tour button,
+#tour a,
+#tour select {
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 6px 9px;
+  border: 0;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#tour .reset,
+#tour .download {
+  gap: 0;
+}
+#tour button:hover,
+#tour a:hover,
+#tour button[aria-pressed="true"] {
+  background: var(--active);
+  color: var(--blue);
+}
+#tour a.download {
+  background: var(--blue);
+  color: var(--paper);
+  font-weight: 650;
+  padding: 7px 13px;
+}
+#tour a.download:hover {
+  filter: brightness(1.08);
+}
+#tour .mobile {
+  display: none;
+}
+#demo-info {
+  pointer-events: none;
+  position: fixed;
+  bottom: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 92vw;
+  width: max-content;
+  font-size: 13px;
+  padding: 11px 17px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 4px 18px #0004;
+  z-index: 99999;
+}
+#demo-info[hidden] {
+  display: none;
+}
+#root .app {
+  height: 100%;
+}
+@media (max-width: 1100px) {
+  #tour .note {
+    display: none;
+  }
+}
+@media (max-width: 880px) {
+  #tour {
+    padding: 0 10px;
+    gap: 5px;
+  }
+  #tour button,
+  #tour a {
+    padding-inline: 6px;
+  }
+  #tour .steps {
+    gap: 0;
+  }
+}
+@media (max-width: 745px) {
+  #tour {
+    gap: 7px;
+  }
+  #tour .steps {
+    display: none;
+  }
+  #tour .mobile {
+    display: block;
+    max-width: 120px;
+    padding: 5px 6px;
+    margin-right: auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  #tour strong {
+    font-size: 12px;
+  }
+  #tour .reset {
+    font-size: 12px;
+  }
+  #tour a.download {
+    padding: 7px 9px;
+  }
+  .app:not(.miniMode),
+  .app.compact:not(.miniMode) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .app > aside {
+    display: none !important;
+  }
+  #tour a.repo {
+    padding-inline: 3px;
+  }
+  header {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 420px) {
+  #tour {
+    gap: 5px;
+    padding: 0 7px;
+  }
+  #tour .mobile {
+    max-width: 105px;
+  }
+  #tour a.download {
+    padding-inline: 7px;
+  }
+  #tour strong {
+    gap: 4px;
+  }
+  #tour button.reset {
+    padding-inline: 2px;
+  }
+  #tour .wider {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  #tour strong {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tour button,
+  #tour a {
+    transition: background 130ms;
+  }
+}

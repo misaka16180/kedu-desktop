@@ -1,6 +1,6 @@
 {
   "name": "kedu-desktop",
-  "version": "8.9.0-rc.1",
+  "version": "8.9.0-rc.2",
   "private": true,
   "license": "MIT",
   "description": "Windows desktop for local Codex usage, quotas and resumable conversations",
@@ -11,6 +11,7 @@
     "build": "node build.cjs && node tests/icon.cjs && npm run build:desktop",
     "build:desktop": "python -I -B -X utf8 tools/build_desktop.py",
     "test": "node tools/test.cjs",
+    "test:demo": "node build.cjs && node tests/demo-site.cjs",
     "test:ui": "node tools/test-ui.cjs",
     "test:native": "python -I -B -X utf8 tests/native_quiet.py",
     "demo": "node tools/demo.cjs",

@@ -195,7 +195,7 @@ def serve(cfg):
                 res["result"] = {
                     "protocolVersion": version,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.1"},
+                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.2"},
                 }
             elif method == "tools/call" and params.get("name") in (
                 "bridge_receive",

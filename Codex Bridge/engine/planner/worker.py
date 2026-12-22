@@ -8,7 +8,7 @@ from control_room import register,held
 from doorbell import k
 from usage import observe
 HOME=Path(os.getenv('CODEX_HOME') or Path.home()/'.codex').resolve()
-BASE=HOME/'kedu-desktop'
+BASE=(HOME/'kedu-desktop').resolve()
 
 def sleep_until(bell,due,event=None):
     # Absolute Windows timer includes time spent asleep. Don't wake the machine.

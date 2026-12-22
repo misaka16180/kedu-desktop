@@ -688,7 +688,7 @@ export function Diagnostic({ t, job }) {
     </Button>
   );
 }
-export function JobActions({ j }) {
+export function JobActions({ j, keepSelection }) {
   const a = useApp(),
     open = pending(j) || j.state === "paused",
     paused = j.state === "paused";
@@ -702,6 +702,7 @@ export function JobActions({ j }) {
       title,
       async () => {
         await change(a, j, action);
+        if (action === "resume") keepSelection?.();
       },
       action === "cancel",
     );
@@ -734,7 +735,14 @@ export function JobActions({ j }) {
               恢复
             </Button>
           ) : (
-            <Button write icon={Pause} onClick={() => change(a, j, "pause")}>
+            <Button
+              write
+              icon={Pause}
+              onClick={async () => {
+                await change(a, j, "pause");
+                keepSelection?.();
+              }}
+            >
               暂停
             </Button>
           )}
@@ -808,7 +816,7 @@ function Timeline({ j }) {
     </div>
   );
 }
-function Record({ j, back }) {
+function Record({ j, back, keepSelection }) {
   const a = useApp(),
     t = j.target;
   return (
@@ -829,7 +837,7 @@ function Record({ j, back }) {
         </div>
         <Timeline j={j} />
         {(checking(j) || pending(j) || j.state === "paused" || j.turnId) && (
-          <JobActions j={j} />
+          <JobActions j={j} keepSelection={keepSelection} />
         )}
         {j.state === "skipped" && j.target.direct && (
           <div className="row wrap">
@@ -1010,7 +1018,17 @@ export function Jobs() {
       }
     >
       {j ? (
-        <Record key={j.key} j={j} back={() => pick(null)} />
+        <Record
+          key={j.key}
+          j={j}
+          back={() => pick(null)}
+          keepSelection={() => {
+            // After a manual pause/resume the selected job moves across filters.
+            // Keep its controls in view so another job cannot silently take its place.
+            if (filter === "due" || filter === "review") select("all");
+            pick(j.key);
+          }}
+        />
       ) : (
         <Empty>选择任务查看投递和回执</Empty>
       )}

@@ -1,5 +1,6 @@
 # Dependencies and build products
 node_modules/
+/构建结果/
 .build/
 dist/
 out/
