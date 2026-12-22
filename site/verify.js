@@ -117,6 +117,23 @@
           "match",
         );
       }
+      if (match.endsWith("-Codex-Bridge.zip")) {
+        const guide = "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin";
+        if (!home)
+          return show(
+            "这是 Codex 桥接插件",
+            "此步骤需要刻度工作台的 ZIP。已有工作台时可以直接查看插件安装说明。",
+            guide,
+            "插件安装说明",
+          );
+        return show(
+          "校验一致 · " + match,
+          "解压后双击 Bridge.cmd，选择已有的 KEDU.exe。",
+          guide,
+          "查看插件安装说明",
+          "match",
+        );
+      }
       const route =
         routes[match] ||
         (/Source\.zip$/i.test(match)

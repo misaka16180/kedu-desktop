@@ -26,6 +26,7 @@ PICTURES = {"docs/overview.png", "docs/conversations.png", "docs/rules.png", "do
             "docs/release-assets.png", "docs/release-check.png", "docs/system-tray.png"}
 SUFFIXES = {".md", ".txt", ".svg", ".py", ".pyw", ".cjs", ".js", ".jsx", ".css", ".html", ".cs", ".cmd", ".bat"}
 RAWFILES = {"LICENSE", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "Codex Bridge/engine/planner/radar.json"}
+RAWFILES.update({"codex-plugin/marketplace.json", "codex-plugin/plugin.json", "codex-plugin/stdio.json"})
 PATTERNS = {
     "personal directory": r"(?i)(?:[A-Z]:[\\/]+(?:users|work|data|temp|program files|home)|/(?:Users|home)/[a-z0-9._-]+/)",
     "account address": r"(?i)\b[\w.+-]+@(?!(?:example\.(?:org|com|net)|localhost|[\w.-]+\.invalid)\b)[\w.-]+\.[a-z]{2,}\b",
@@ -144,6 +145,19 @@ def source():
             "9653ff2e3b0ccb2187fd04990ab87a8f4510d185e4506651a63c41adc83476e2", "review MIT license text and attribution")
     require(lock["packages"][""]["version"] == package["version"], "root version mismatch")
     require(package["version"] == lock["version"] and package["name"] == lock["name"], "lock metadata mismatch")
+    market, plugin, stdio = (json.loads(files["codex-plugin/" + n + ".json"])
+                             for n in ("marketplace", "plugin", "stdio"))
+    require(market["name"] == "kedu-local" and len(market["plugins"]) == 1
+            and market["plugins"][0]["name"] == plugin["name"] == "codex-bridge"
+            and market["plugins"][0]["source"] == {"source": "local", "path": "./bridge"}
+            and market["plugins"][0]["policy"] == {"installation": "AVAILABLE", "authentication": "ON_USE"}
+            and plugin["version"] == package["version"] and plugin["license"] == "MIT"
+            and plugin["mcpServers"] == "./.mcp.json", "review Codex plugin identity, policy and version")
+    require(stdio == {"mcpServers": {"codex_bridge": {
+        "command": "{python}", "args": ["-I", "-B", "-X", "utf8", "{entry}"],
+        "cwd": "{engine}", "env": {"CODEX_HOME": "{home}"}, "startup_readiness": "connection",
+        "startup_timeout_sec": 12, "required": False,
+    }}}, "only the unexpanded, reviewed stdio template may ship")
     label = re.sub(r"(?:\.0)?-rc\.(\d+)$", r" RC\1", package["version"])
     for path in ("Codex Bridge/使用说明.md", "docs/windows.md"):
         heading = files[path].decode("utf8").split("## ", 1)[0]

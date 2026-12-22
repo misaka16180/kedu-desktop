@@ -56,6 +56,13 @@ for (const line of fs
   sums[file] = h;
 }
 assert.deepEqual(Object.keys(sums).sort(), expected.sort());
+// The optional installer ships after the frozen desktop checksums. Check the
+// actual supplement against the separately documented digest before listing it.
+const addon = "Kedu-" + version + "-Codex-Bridge.zip";
+const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(release, addon))).digest("hex");
+assert(text("docs/bridge.md").split(/\r?\n/).includes(digest + "  " + addon));
+assert(text("site/index.html").includes("/releases/download/v" + version + "/" + addon));
+sums[addon] = digest;
 // Compute component hashes from the already checked archives. Never execute
 // files from the ZIP or source signing keys from the local computer.
 const parts = JSON.parse(

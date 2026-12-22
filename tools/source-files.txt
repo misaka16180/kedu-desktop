@@ -52,6 +52,12 @@ README.md
 SECURITY.md
 THIRD_PARTY_NOTICES.md
 build.cjs
+codex-plugin/Bridge.cmd
+codex-plugin/README.md
+codex-plugin/manage.py
+codex-plugin/marketplace.json
+codex-plugin/plugin.json
+codex-plugin/stdio.json
 docs/bridge.md
 docs/conversations.png
 docs/estimates.md
@@ -150,6 +156,7 @@ tests/origin.cjs
 tests/outlook84.cjs
 tests/overview83.cjs
 tests/periodUI87.cjs
+tests/plugin_host.py
 tests/portal.cjs
 tests/portion85.cjs
 tests/predict.py
@@ -169,6 +176,7 @@ tests/spacing.py
 tests/sync.cjs
 tests/telemetry.cjs
 tests/test_adopt.py
+tests/test_bridge_plugin.py
 tests/test_channels.py
 tests/test_desktop_exit.py
 tests/test_diagnostics.py
@@ -197,6 +205,7 @@ tests/window86.cjs
 tests/window_data.py
 tests/worker_v7.py
 tools/Portable.cs
+tools/bridge_addon.py
 tools/build_desktop.py
 tools/check_source.py
 tools/demo.cjs

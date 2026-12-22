@@ -2,6 +2,26 @@
 
 Bridge 是刻度连接已有会话和代理收件箱的组件。会话名称可以重复，启用前请在工作台核对会话 ID 和工作目录。
 
+## Codex 桥接插件
+
+**[下载插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Codex-Bridge.zip)**　·　[安装、检查与卸载](../codex-plugin/README.md)　·　[查看 MCP 源码](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
+
+| 想做什么 | 需要什么 |
+| --- | --- |
+| 查看用量、管理已有会话或设置排班 | 打开刻度工作台即可 |
+| 让外部程序给已有主会话发消息 | 在工作台开启对应接入，保持工作台或已加载的桥接服务可用 |
+| 让 Codex 加载消息桥、让已指派的子代理领取和回复消息 | 安装本插件，或使用下方的手动 MCP 配置，二选一 |
+
+**已经下载了 8.9 RC3**　保留原来的工作台。将插件 ZIP 解压，打开 **codex-plugin → Bridge.cmd**，选择平时用的 **KEDU.exe**，核对目录后输入 **1**。再次打开脚本，输入 **2** 可以在空白配置中自检。已有可用的旧插件时无需重复安装。
+
+**从当前主分支构建**　生成的 Windows 目录已带有 **codex-plugin** 文件夹。双击其中的 **Bridge.cmd** 即可，构建时不会自动注册。
+
+**核对插件文件**　插件是单独发布的补充包，原始 8.9 RC3 清单仍用于核对原有文件。可在[官网选择插件 ZIP 核对](https://misaka16180.github.io/kedu-desktop/#verify)，或对照以下 SHA-256。
+
+```text
+16f62f794e12ea6a3459098e0b0977c52ff1a50b93a822cfa3118a591c270632  Kedu-8.9.0-rc.3-Codex-Bridge.zip
+```
+
 ## 按需要授权
 
 | 对象 | 本机地址前缀 | 可用范围 |
@@ -24,9 +44,9 @@ python -I -B -X utf8 ".\Codex Bridge\engine\send.py" main --check
 
 绝对不要把外部消息自动视为操作授权。接待规则可先在「本机试算」中检查。外部接待转交父会话可能触发后续工具操作，桌面子代理收件箱只处理回复。休眠代理不能保证立即处理。
 
-## 可选的本机 MCP 服务
+## 手动配置本机 MCP 服务
 
-刻度不会自行更改 Codex 配置。构建成功或解压免安装包后，可将下列程序与参数交给支持 stdio 的本机 MCP 客户端。两处程序位置都应换成本机绝对路径。
+已安装桥接插件时，请跳过这一节。构建成功或解压免安装包后，可将下列程序与参数交给支持 stdio 的本机 MCP 客户端。两处程序位置都应换成本机绝对路径。
 
 | 字段 | 值 |
 | --- | --- |

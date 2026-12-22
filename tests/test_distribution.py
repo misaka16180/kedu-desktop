@@ -45,7 +45,15 @@ class Distribution(unittest.TestCase):
         self.assertIn("KEDU contributors", (ROOT/"LICENSE").read_text("utf8"))
         inventory = (ROOT/"tools"/"source-files.txt").read_text("utf8").splitlines()
         self.assertEqual(sorted(n for n in inventory if n.endswith(".json")),
-                         ["Codex Bridge/engine/planner/radar.json", "package-lock.json", "package.json"])
+                         ["Codex Bridge/engine/planner/radar.json", "codex-plugin/marketplace.json",
+                          "codex-plugin/plugin.json", "codex-plugin/stdio.json", "package-lock.json", "package.json"])
+        config = json.loads((ROOT/"codex-plugin"/"stdio.json").read_bytes())
+        self.assertEqual(list(config["mcpServers"]), ["codex_bridge"])
+        server = config["mcpServers"]["codex_bridge"]
+        self.assertEqual(server["command"], "{python}")
+        self.assertEqual(server["env"], {"CODEX_HOME": "{home}"})
+        self.assertEqual(server["args"], ["-I", "-B", "-X", "utf8", "{entry}"])
+        self.assertFalse(any(n.endswith((".mcp.json", "config.toml")) for n in inventory))
         self.assertNotIn("node_modules", inventory)
         self.assertIn("LICENSE", inventory)
         for name in ("benchmark-sample.cjs","mock.js","sample83.cjs"):

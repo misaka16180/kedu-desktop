@@ -79,7 +79,7 @@ def include(source):
     # Include only reviewed source paths and the explicit generated set.
     files = {}
     for n, data in source.items():
-        if (n.startswith(("licenses/", "Codex Bridge/engine/", "Codex Bridge/workbench/"))
+        if (n.startswith(("licenses/", "codex-plugin/", "Codex Bridge/engine/", "Codex Bridge/workbench/"))
             or n in ("Codex Bridge/Bridge.pyw", "Codex Bridge/使用说明.md", "SECURITY.md",
                      "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "docs/system-tray.png", "docs/quit-confirm.png", "docs/release-assets.png", "docs/release-check.png",
                      "LICENSE", "THIRD_PARTY_NOTICES.md",

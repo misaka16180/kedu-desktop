@@ -15,6 +15,10 @@
 3. 需要发送消息时，在「会话」里确认已有会话和待发内容。只有想让外部工具收发消息时，才需要设置[本机接入](bridge.md)。免安装版的 MCP 解释器为包内的 `runtime\python.exe`。
 4. 需要自动续跑时，确认会话范围、门槛、次数和提示词再启用。提交消息可能消耗额度、触发工具或外部操作。
 
+## 可选的 Codex 桥接插件
+
+需要子代理收件和回复时，双击 **codex-plugin → Bridge.cmd**。目录里没有这个文件夹时，可以[单独下载插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Codex-Bridge.zip)。解压后运行 **Bridge.cmd**，选择平时用的 **KEDU.exe**。只看用量无需安装。[安装和卸载说明](https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin)
+
 ## 系统托盘和排班
 
 - **收起**　点右上角 **×**。工作台图标位于屏幕右下角时钟旁的系统托盘。没看到时，点 **∧** 展开隐藏图标。

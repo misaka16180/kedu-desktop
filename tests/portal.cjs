@@ -59,7 +59,7 @@ async function fits(p, label) {
     if (document.documentElement.scrollWidth > innerWidth + 1) bad.push("document");
     const controls = [
       ...document.querySelectorAll(
-        ".bar, .actions, .kd-question, .choices article, .btn, .choice-actions, .preview, .big, .guide-bar, #tour, #pager, .sources, .intro, .speed, .tray-stage, .tray-how, .tray-strip, .tray-context, .tray-confirm, .tray-window, .tray-how button, .tray-screen, .how-list, .build-route, [data-verify], .verify-picker, [data-verify] details code, .shot-pane.fit",
+        ".bar, .actions, .kd-question, .choices article, .plugin-row, .plugin-links, .btn, .choice-actions, .preview, .big, .guide-bar, #tour, #pager, .sources, .intro, .speed, .tray-stage, .tray-how, .tray-strip, .tray-context, .tray-confirm, .tray-window, .tray-how button, .tray-screen, .how-list, .build-route, [data-verify], .verify-picker, [data-verify] details code, .shot-pane.fit",
       ),
     ];
     for (const item of controls) {
@@ -258,6 +258,18 @@ async function fileCheck(browser, assets) {
     assert(!(await next.isVisible()));
     if (assets) {
       const sums = await p.evaluate(() => window.KEDU_SUMS);
+      const addon = Object.keys(sums).find((name) => name.endsWith("-Codex-Bridge.zip"));
+      const kit = path.resolve(assets, addon);
+      const instructions = "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin";
+      await select(kit, "match");
+      assert.match(await status.innerText(), /Bridge\.cmd/);
+      assert.equal(await next.getAttribute("href"), instructions);
+      assert.equal(await p.locator("[data-verify] code").textContent(), sums[addon]);
+      await p.goto(base + "guide.html#win-2");
+      await select(kit, "warn");
+      assert.match(await status.innerText(), /桥接插件/);
+      assert.equal(await next.getAttribute("href"), instructions);
+      assert(!(await p.locator("#next").isVisible()));
       const paths = files.map((ext) =>
         path.resolve(
           assets,
@@ -316,7 +328,7 @@ async function fileCheck(browser, assets) {
     }
     console.log(
       "PASS local verification, wrong extension and empty files" +
-        (assets ? ", both original ZIPs, mixed routes and late reads" : ""),
+        (assets ? ", plugin kit, both original ZIPs, mixed routes and late reads" : ""),
     );
   } finally {
     await ctx.close();
@@ -400,6 +412,10 @@ async function desktop(browser) {
     assert.equal(await p.locator(".actions .primary").getAttribute("href"), "try.html");
     assert.equal(await p.locator(".actions .outline").getAttribute("href"), "#download");
     assert.equal(await p.locator("#download article").count(), 2);
+    const plugin = p.locator("#download .plugin-links a");
+    assert.equal(await plugin.first().getAttribute("href"),
+      "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin");
+    assert.equal(await plugin.last().getAttribute("href"), origin + "Codex-Bridge.zip");
     for (const [i, reference] of mirrors.entries()) {
       const card = p.locator("#download article").nth(i);
       assert.equal(await card.locator("a.primary").getAttribute("href"), origin + files[i]);
