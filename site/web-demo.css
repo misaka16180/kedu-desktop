@@ -1,0 +1,116 @@
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+body > #root {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto !important;
+}
+body > #tour,
+body > .kd-question {
+  flex: none;
+}
+#tour .site-back {
+  font-size: 15px;
+  font-weight: 700;
+  padding: 5px;
+  color: var(--blue);
+}
+#tour .site-back:before {
+  content: "←";
+  margin-right: 4px;
+}
+#tour button[data-palette] {
+  color: var(--ink);
+  width: 32px;
+  padding: 4px;
+}
+#tour button[data-palette]:hover {
+  background: var(--active);
+}
+#tour button[data-palette] svg {
+  width: 17px;
+  height: 17px;
+}
+[data-embedded] #tour .note,
+[data-embedded] #tour .repo {
+  display: none;
+}
+@media (max-width: 1200px) {
+  #tour .note {
+    display: none;
+  }
+}
+@media (max-width: 970px) {
+  #tour .repo {
+    display: none;
+  }
+}
+@media (max-width: 826px) and (min-width: 746px) {
+  #tour .steps button {
+    font-size: 12px;
+    padding-inline: 5px;
+  }
+  #tour {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+  #tour .wider {
+    display: none;
+  }
+}
+@media (max-width: 536px) {
+  #tour .wider {
+    display: none;
+  }
+  #tour .mobile {
+    max-width: 103px;
+  }
+  #tour {
+    padding: 0 7px;
+    gap: 4px;
+  }
+  #tour .site-back {
+    font-size: 13px;
+    padding-inline: 2px;
+  }
+  #tour a.download {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 441px) {
+  #tour strong {
+    display: none;
+  }
+  [data-embedded] #tour strong {
+    display: inline-flex;
+  }
+  #tour .mobile {
+    max-width: 94px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 350px) {
+  #tour .mobile {
+    max-width: 84px;
+  }
+  #tour .site-back {
+    font-size: 12px;
+  }
+  #tour .site-back:before {
+    display: none;
+  }
+}
+
+@media (min-width: 746px) {
+  [data-embedded] body #tour {
+    display: none;
+  }
+}
+@media (max-width: 745px) {
+  [data-embedded] #tour .note {
+    display: none;
+  }
+}

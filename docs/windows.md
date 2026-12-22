@@ -8,14 +8,18 @@
 
 ## 1　选对下载文件
 
-在发布页向下找到 **Assets**。如果只看到标题，展开它。GitHub 自动生成的 Source code 归档与本项目单独上传的源码包是不同的压缩文件。
+只想体验功能？[打开网页工作台](https://misaka16180.github.io/kedu-desktop/try.html)即可，不需要下载。
 
-| 你想做什么 | 选择哪个附件 | 打开方式 |
-| --- | --- | --- |
-| 在自己的电脑上使用 | [Kedu-8.9.0-rc.3-Windows-x64.zip](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | 全部解压，进入 KEDU，双击 KEDU.exe |
-| 在本机从源码生成 EXE | [Kedu-8.9.0-rc.3-Source.zip](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | 全部解压，进入 kedu-desktop，双击 Build-KEDU.bat |
-| 在浏览器中离线体验 | [Kedu-8.9-Interactive.html](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9-Interactive.html) | 用新版 Edge 或 Chrome 打开，无需登录 |
-| 核对下载是否完整 | [SHA256SUMS.txt](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt) | 每行对应一个发布附件 |
+| 选择一个版本 | GitHub | 夸克网盘 | 解压后打开 |
+| --- | --- | --- | --- |
+| **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
+| **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
+
+如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。
+
+从网盘下载时，请进入中文文件夹，选择里面的 ZIP。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
+
+如果你从 GitHub 发布页手动选择，请展开 **Assets**。免安装版以 **Windows-x64.zip** 结尾，一键构建版以 **Source.zip** 结尾。请勿误选 GitHub 自动生成的 Source code。需要手动核对时，可取用 [SHA256SUMS.txt](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt)。
 
 下图是本版 GitHub 发布页的附件列表。普通使用选以 Windows-x64.zip 结尾的那一行。
 
@@ -25,7 +29,7 @@
 
 从[本项目的核对区](https://misaka16180.github.io/kedu-desktop/#verify)选择文件。**核对原始 Windows ZIP 最方便**，整个压缩包里的文件都在核对范围内。网盘下载也适用。结果只在你的浏览器中计算，网页收不到你的文件。
 
-1. 点「选择文件核对」，选本版 Windows ZIP、源码 ZIP 或离线 HTML。解压后也可以单独选 `KEDU.exe`、`BridgeDesk.exe` 和 `Build-KEDU.bat`。
+1. 点「选择文件核对」，选本版 Windows ZIP 或源码 ZIP。解压后也可以单独选 `KEDU.exe`、`BridgeDesk.exe` 和 `Build-KEDU.bat`。
 2. **校验一致**时，检查页面显示的实际文件名，再照下方提示操作。它只说明所选文件和本次发布内容一致，单独核对一个 EXE 不会检查同目录的其他文件。
 3. **校验不一致**时，核对版本。重新打包、自己编译、GitHub 自动生成的 Source code 和旧版的摘要通常不同。使用本版原始文件再次尝试，仍不一致就不要运行。
 

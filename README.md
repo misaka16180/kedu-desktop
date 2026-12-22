@@ -4,9 +4,20 @@
 
 看清还剩多少额度，找到需要接手的会话，让符合规则的中断任务在原会话里继续。
 
-[**直接在线体验**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载 Windows x64**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip)　·　[**下载一键构建源码**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip)　·　[**核对文件**](https://misaka16180.github.io/kedu-desktop/#verify)
+[**刻度官网**](https://misaka16180.github.io/kedu-desktop/)　·　[**在线体验工作台**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载与安装**](https://misaka16180.github.io/kedu-desktop/#download)　·　[**版本说明**](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3)
 
-[**Windows 实操图解**](https://misaka16180.github.io/kedu-desktop/guide.html) · [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
+打开网页即可试用，无需注册、下载文件或连接 Codex。首页、工作台演示和使用指南都支持浅色、深色和跟随系统，浏览器只记住配色选择。
+
+| 选择一个版本 | GitHub | 夸克网盘 | 解压后打开 |
+| --- | --- | --- | --- |
+| **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
+| **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
+
+如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。
+
+从网盘下载时，请进入中文文件夹，选择里面的 ZIP。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
+
+[**Windows 实操图解**](https://misaka16180.github.io/kedu-desktop/guide.html) · [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [开发者本地演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
 
 > 项目自有代码采用 [MIT](LICENSE) 许可。图片和演示使用虚构记录。刻度是独立项目，与 OpenAI、CC Switch 或 ModelDial 无隶属关系。
 
@@ -30,13 +41,13 @@
 
 ## 第一次使用
 
-- **先试再装**　打开 [互动体验页](https://misaka16180.github.io/kedu-desktop/)，选择「接续对话」，在采访短片会话里发「继续」，再点「查回执」。所有记录和回复都来自浏览器中的演示脚本。不会连接账号、调用模型或真的发出消息。
+- **先试再装**　打开[采访短片示例](https://misaka16180.github.io/kedu-desktop/try.html#chat)，在会话里发「继续」，再点「查回执」。所有记录和回复都来自浏览器中的演示脚本。不会连接账号、调用模型或真的发出消息。
 - **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3) 获取 Windows ZIP。当前未做发布者数字签名。仅遇到未知应用提醒时，核对一致且信任来源可选择「更多信息 → 仍要运行」。不想用预编译文件就[双击构建](docs/windows.md#build)。文件被隔离或删除？查看[保护历史与误报处理](docs/windows.md)。
 - **自行编译**　完整解压 Source ZIP，双击根目录的 **Build-KEDU.bat**。首次联网获取并校验构建工具。完成后打开「构建结果」，里面有 KEDU.exe 所在的完整文件夹和免安装 ZIP。
 
 ### 启动
 
-如果拿到 Windows x64 免安装包，请完整解压并双击 **KEDU.exe**。它自带 Python，无需运行下面的源码构建命令。详见[运行说明](docs/portable.md)。如果拿到单文件离线演示，可用新版 Edge 或 Chrome 打开，无需登录。
+如果拿到 Windows x64 免安装包，请完整解压并双击 **KEDU.exe**。它自带 Python，无需运行下面的源码构建命令。详见[运行说明](docs/portable.md)。
 
 ### 直接读取订阅实测
 
@@ -46,7 +57,7 @@
 
 ## 本地演示
 
-如果只想试用，直接从发布页下载单文件演示。以下步骤用于开发者从源码运行演示。
+想直接试用，请打开[网页工作台](https://misaka16180.github.io/kedu-desktop/try.html)。以下步骤供开发者从源码运行演示。
 
 需要 Node.js 22 或更高版本、npm 及 Microsoft Edge。在解压后的项目根目录中运行下列命令。首次安装依赖需要联网。
 

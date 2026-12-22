@@ -70,6 +70,8 @@ licenses/react.txt
 licenses/scheduler.txt
 package-lock.json
 package.json
+site/appearance.css
+site/appearance.js
 site/guide.css
 site/guide.html
 site/guide.js
@@ -80,6 +82,8 @@ site/simulator.js
 site/tour.css
 site/tour.html
 site/tour.js
+site/web-demo.css
+site/web-demo.js
 src/allowance.jsx
 src/base.css
 src/benchmarkPanel.jsx
@@ -141,6 +145,7 @@ tests/origin.cjs
 tests/outlook84.cjs
 tests/overview83.cjs
 tests/periodUI87.cjs
+tests/portal.cjs
 tests/portion85.cjs
 tests/predict.py
 tests/public.cjs
