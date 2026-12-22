@@ -678,9 +678,15 @@ article:first-child .choice-icon svg {
   display: flex;
   flex-direction: column;
 }
-.download-block .heading p,
-.choices p,
-.support p,
+.phrase,
+.requires {
+  display: inline-block;
+  max-width: 100%;
+}
+.requires::before {
+  content: " · ";
+  white-space: pre;
+}
 .notice span,
 .check > :first-child p,
 .solutions summary {
@@ -1225,6 +1231,12 @@ footer {
   }
 }
 @media (max-width: 540px) {
+  .requires {
+    display: block;
+  }
+  .requires::before {
+    content: none;
+  }
   .support {
     align-items: flex-start;
     flex-direction: column;
