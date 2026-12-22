@@ -16,7 +16,9 @@
     '<div class="kd-heading">' +
     heart +
     '<strong tabindex="-1" autofocus id="kd-letter">作者有话说</strong></div>' +
-    '<p id="kd-intro">最初做刻度，是想睡个好觉，不用半夜爬起来给 Codex 发<span>「继续」</span>。我把它开源了，希望你也能睡个好觉。</p>' +
+    '<div id="kd-intro">' +
+    '<p>最初做刻度，只是想睡个好觉。哪怕 Codex 半夜才恢复额度，我也不用爬起来发那句<span>「继续」</span>。</p>' +
+    '<p>折腾了好几版，<span>终于把刻度开源了。</span>希望你也能睡个好觉。</p></div>' +
     '<p id="kd-reward">如果你也用夸克，欢迎转存后下载。每位用户的有效转存，可能为我带来<strong>约 0.3 元</strong>推广收益。</p>' +
     '<p id="kd-signoff">你的支持，是我持续更新刻度的最大动力。</p>' +
     '<div class="kd-links" role="group" aria-label="任选一个渠道下载"></div>' +
