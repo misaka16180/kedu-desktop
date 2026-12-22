@@ -8,8 +8,8 @@ const range = $("#rate"),
   remaining = 62,
   untilReset = 134;
 const samples = [
-  75.8, 75.7, 75, 75, 75, 74, 73, 73, 73, 73, 73, 72, 71, 71, 71, 71, 70, 70, 69, 68, 68, 68, 68, 68,
-  67, 66, 65, 65, 65, 64, 64, 64, 63, 63, 62, 62,
+  75.8, 75.7, 75, 75, 75, 74, 73, 73, 73, 73, 73, 72, 71, 71, 71, 71, 70, 70, 69, 68, 68, 68, 68,
+  68, 67, 66, 65, 65, 65, 64, 64, 64, 63, 63, 62, 62,
 ];
 const yAt = (value) => 73 - (45 * value) / remaining;
 const historyPath = samples
@@ -20,7 +20,9 @@ const historyPath = samples
   .join("");
 $("#history").setAttribute("d", historyPath);
 function duration(min) {
-  return (min >= 60 ? Math.floor(min / 60) + " 小时 " : "") + (min % 60 ? (min % 60) + " 分钟" : "");
+  return (
+    (min >= 60 ? Math.floor(min / 60) + " 小时 " : "") + (min % 60 ? (min % 60) + " 分钟" : "")
+  );
 }
 function updateForecast() {
   const rate = Number(range.value);
@@ -108,7 +110,10 @@ function showJourney(key) {
 for (const btn of journeys) btn.onclick = () => showJourney(btn.dataset.key);
 function syncTheme() {
   if (location.origin === "null") return;
-  frame.contentWindow?.postMessage({ keduPalette: window.KeduAppearance.current() }, location.origin);
+  frame.contentWindow?.postMessage(
+    { keduPalette: window.KeduAppearance.current() },
+    location.origin,
+  );
 }
 frame.addEventListener("load", () => {
   syncTheme();
@@ -134,7 +139,7 @@ function expand(on) {
 }
 btnExpand.onclick = () => expand(!stage.classList.contains("wide"));
 addEventListener("keydown", (e) => {
-  if (e.key !== "Escape" || e.defaultPrevented) return;
+  if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog:modal")) return;
   if (stage.classList.contains("wide")) expand(false);
   if ($("#navigation").classList.contains("menu-open")) {
     navOpen(false);
@@ -182,54 +187,4 @@ function scheduleHighlight() {
 addEventListener("scroll", scheduleHighlight, { passive: true });
 addEventListener("resize", scheduleHighlight);
 addEventListener("load", highlight);
-const steps = {
-  "KEDU.exe": "请在完整解压的 KEDU 文件夹里打开，保留同级目录。",
-  "BridgeDesk.exe": "这是窗口组件。请返回 KEDU 文件夹，打开 KEDU.exe。",
-  "Build-KEDU.bat": "在源码文件夹内双击此脚本，需要保留其余文件。",
-};
-let serial = 0;
-$("#file").addEventListener("change", async (e) => {
-  const n = ++serial,
-    f = e.target.files[0],
-    status = $("#status");
-  status.className = "";
-  const next = $("#next-action");
-  next.hidden = true;
-  next.textContent = "";
-  e.target.value = "";
-  if (!f) {
-    status.textContent = "等待选择文件。";
-    return;
-  }
-  if (!/\.(zip|html|exe|bat)$/i.test(f.name) || f.size > 32 * 1024 * 1024 || !f.size) {
-    status.textContent = "请选择 8.9 RC3 的原始 ZIP、KEDU.exe、BridgeDesk.exe 或 Build-KEDU.bat。";
-    return;
-  }
-  try {
-    status.textContent = "在本机核对中…";
-    const hash = Array.from(
-      new Uint8Array(await crypto.subtle.digest("SHA-256", await f.arrayBuffer())),
-      (b) => b.toString(16).padStart(2, "0"),
-    ).join("");
-    if (n !== serial) return;
-    const files = { ...window.KEDU_SUMS, ...window.KEDU_PARTS };
-    const match = Object.keys(files).find((name) => files[name] === hash);
-    if (match) {
-      next.hidden = false;
-      next.textContent =
-        steps[match] ||
-        (match.endsWith("Source.zip")
-          ? "全部解压，进入 kedu-desktop，双击 Build-KEDU.bat。"
-          : match.endsWith(".html")
-            ? "用 Edge 或 Chrome 打开这个文件，所有对话均为演示。"
-            : "右键 ZIP → 全部解压 → 打开 KEDU 文件夹 → 双击 KEDU.exe。");
-    }
-    status.className = match ? "good" : "warn";
-    status.textContent = match
-      ? "校验一致 · " + match + "\n" + hash
-      : "与 8.9 RC3 发布文件不匹配。先别运行，请核对版本及来源。自行构建的 EXE 可能不同。\n" + hash;
-  } catch {
-    if (n !== serial) return;
-    status.textContent = "此浏览器无法核对。可按 Windows 指南中的 PowerShell 步骤手动核对。";
-  }
-});
+window.KeduVerify?.mount(document.querySelector("[data-verify]"));

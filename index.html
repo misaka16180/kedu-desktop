@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#f8faf5">
+  <meta name="theme-color" content="#111516">
   <meta name="description" content="刻度 KEDU 是开源的 Windows Codex 工作台。查看用量和额度，在原会话安排消息，按规则自动续跑。免登录，先在网页里动手试一试。">
   <meta property="og:title" content="刻度 KEDU · Codex 会话与用量工作台">
   <meta property="og:description" content="看清用量，中断后接着跑。免登录，打开网页直接体验。">
@@ -15,11 +15,15 @@
   <title>刻度 KEDU · Codex 会话与用量工作台</title>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://misaka16180.github.io/kedu-desktop/">
-  <script src="appearance.js?v=c7748e7c0337"></script>
-  <link rel="stylesheet" href="appearance.css?v=1abb930bf134">
-  <link rel="stylesheet" href="landing.css?v=e6435927468d">
+  <script src="appearance.js?v=a220103464b3"></script>
+  <link rel="stylesheet" href="appearance.css?v=67c0005cf6bc">
+  <link rel="stylesheet" href="landing.css?v=aabd3918c1e5">
+  <link rel="stylesheet" href="verify.css?v=646a34e3fb47">
   <script defer src="checksums.js?v=04981fab76ce"></script>
-  <script defer src="landing.js?v=7dacfbb55438"></script>
+  <script defer src="verify.js?v=4ba7fd1b857b"></script>
+  <script defer src="landing.js?v=a118187fdd10"></script>
+  <link rel="stylesheet" href="support.css?v=2ba1440bd24a">
+  <script defer src="support.js?v=ee1d53682e3d"></script>
 </head>
 <body id="top" class="landing">
   <svg aria-hidden="true" width="0" height="0" class="defs">
@@ -40,7 +44,6 @@
   <header class="mast">
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="刻度 KEDU 首页"><img src="mark.svg" width="32" height="32" alt="">刻度 <span>KEDU</span></a>
-      <div data-appearance hidden></div>
       <nav id="navigation" aria-label="主导航">
         <a href="#try">在线体验</a><a href="#download">下载</a><a href="#verify">核对文件</a><a href="guide.html">使用指南</a>
       </nav>
@@ -51,6 +54,7 @@
       </div>
     </div>
   </header>
+  <dialog data-appearance></dialog>
   <main id="main">
     <section class="hero">
       <div class="wrap intro">
@@ -62,7 +66,6 @@
             <a class="btn primary" href="try.html">在线体验 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
             <a class="btn outline" href="#download">下载桌面版 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-          <div class="mobile-preference"></div>
         </div>
         <figure class="preview" aria-labelledby="gauge-caption">
           <figcaption id="gauge-caption"><b>5 小时额度</b><em>可交互示例</em></figcaption>
@@ -115,7 +118,7 @@
           <div class="demo-tools"><button id="restart">重置示例</button><button id="expand" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg><span>展开体验</span></button></div>
         </div>
         <div id="screen">
-          <iframe title="刻度互动工作台，模拟数据" src="try.html?v=e869eba37c0a" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe title="刻度互动工作台，模拟数据" src="try.html?v=5584dfb42c1c" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
       </div>
       <div class="demo-foot"><span>示例回复由脚本生成，刷新后重置。请勿输入真实密钥或隐私信息。</span><a class="text-link open-demo" href="try.html">单独体验这一页 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
@@ -128,8 +131,8 @@
           <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3">查看更新记录 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
         <div class="support" id="disclosure">
-          <strong>顺手支持刻度</strong>
-          <p>如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。</p>
+          <p>GitHub 可直接下载。通过夸克网盘转存，我可能获得推广收益。</p>
+          <button type="button" data-support hidden>作者有话说</button>
         </div>
         <div class="choices">
           <article>
@@ -163,15 +166,11 @@
         <section class="check" id="verify" aria-labelledby="verify-title">
           <div>
             <h3 id="verify-title">核对下载文件</h3>
-            <p>选择原始 ZIP 或解压出的 KEDU.exe、BridgeDesk.exe、Build-KEDU.bat。浏览器在本机计算 SHA-256，文件不会上传。</p>
+            <p>推荐直接选择<strong>下载的 ZIP</strong>，不必先解压。GitHub 和夸克的文件都能在这里核对。</p>
             <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt">手动核对所需的校验清单 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
-          <div class="check-box">
-            <label class="picker" for="file"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>选择文件核对</span><input id="file" type="file" accept=".zip,.html,.exe,.bat"></label>
-            <div>
-              <p id="status" role="status">只核对文件内容是否与 8.9 RC3 发布版一致。</p>
-              <p id="next-action" hidden></p>
-            </div>
+          <div class="check-box" data-verify="home">
+            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md#verify">查看手动核对方法</a>
           </div>
         </section>
       </div>
@@ -185,25 +184,32 @@
       <div class="solutions">
           <details>
             <summary>只提示「不常下载」或「未知发布者」</summary>
-            <p>确认来自本项目，浏览器只提示下载次数少时，可选「保留」。先<a href="#verify">核对文件</a>。一致且你信任来源，SmartScreen 只提示无法识别应用时，可点「更多信息 → 仍要运行」。没有这个选项，见下方的系统策略说明。</p>
-            <p>不想直接运行预编译文件？<a href="#download">下载源码 ZIP</a>，全部解压后双击 Build-KEDU.bat，在自己的电脑上构建。</p>
+            <p><strong>浏览器仅提示下载次数少</strong>，确认来自本项目后可选<strong>「保留」</strong>。下载完成，请先<a href="#verify">核对文件</a>。</p>
+            <p><strong>SmartScreen 仅提示应用未被识别</strong>，核对一致且信任来源后，可选<strong>「更多信息 → 仍要运行」</strong>。没有这个选项时，见下方的系统策略说明。</p>
+            <p>想自己生成 EXE？可以跟着<a href="guide.html#build-1">源码构建图解</a>操作。</p>
           </details>
           <details>
             <summary>解压后找不到 KEDU.exe，或杀毒软件报毒</summary>
-            <p>确认下的是 Windows x64 包，右键「全部解压」，进入 KEDU 文件夹。仍然没有？查看 Windows 安全中心的「保护历史记录」或杀毒软件的隔离区，记下文件名和检测名称。</p>
-            <p>经厂商或管理员确认误报后，可对该项选择「在设备上允许」或单文件信任。已删除的文件需重新解压。未确认时保留隔离，<a href="https://www.microsoft.com/en-us/wdsi/filesubmission">提交给微软复核</a>或先用<a href="try.html">网页演示</a>。不要把下载目录加入白名单。</p>
+            <p><strong>先检查解压目录。</strong> 右键 Windows x64 包，点<strong>「全部解压」</strong>。进入 KEDU 文件夹，找类型为「应用程序」的 KEDU。</p>
+            <p><strong>仍然没有？</strong> 在<strong>「Windows 安全中心 → 保护历史记录」</strong>或杀毒软件隔离区，查看文件名和检测名称。</p>
+            <p><strong>尚未确认</strong>时保留隔离，<a href="https://www.microsoft.com/en-us/wdsi/filesubmission">提交给微软复核</a>或先用<a href="try.html">网页演示</a>。经厂商或管理员<strong>确认误报后</strong>，可对该文件选择「在设备上允许」或单文件信任。已删除的文件需重新解压。</p>
           </details>
           <details>
             <summary>想自己生成 EXE，不会写代码</summary>
-            <p>下载带版本号的 <a href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip">源码 ZIP</a>。全部解压，进入 kedu-desktop，双击 Build-KEDU.bat。首次需要联网，看到「6/6」后，在打开的结果目录中进入 KEDU。自行构建的 EXE 摘要可能与发布版不同。</p>
+            <p>下载带版本号的 <a href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip">源码 ZIP</a>，<strong>全部解压</strong>。确认并信任源码后，在 kedu-desktop 文件夹中双击 <strong>Build-KEDU.bat</strong>。首次构建需要联网。</p>
+            <p>等到显示<strong>「6/6」</strong>，在结果目录进入 <strong>KEDU</strong>，双击 <strong>KEDU.exe</strong>。本机生成的文件摘要可能和发布版不同。<a href="guide.html#build-3">查看构建步骤 ↗</a></p>
           </details>
           <details>
             <summary>校验不一致，或者系统不提供继续按钮</summary>
-            <p>校验不一致时，先核对版本，使用<a href="#download">本页 8.9 RC3 原始附件</a>重试。仍不一致就不要运行。遇到智能应用控制或单位策略阻止，请交由管理员处理或先用<a href="try.html">网页演示</a>，无需关闭防护。</p>
+            <p><strong>校验不一致</strong>，先核对版本，使用<a href="#download">本页 8.9 RC3 原始附件</a>重试。仍不一致就不要运行。</p>
+            <p><strong>智能应用控制或单位策略阻止</strong>，请交由管理员处理或先用<a href="try.html">网页演示</a>，无需关闭防护。</p>
           </details>
           <details>
-            <summary>关闭窗口后，如何退出工作台？</summary>
-            <p>点窗口右上角的 × 会收到托盘。右键托盘中的绿色 K 图标，选「退出工作台…」并确认。已启用的独立排班仍会工作，如需暂停投递，请先在用量总览点「暂停排班」。</p>
+            <summary>关闭窗口后，如何从系统托盘恢复或退出？</summary>
+            <p>点 <strong>×</strong> 会收起窗口。在时钟旁的<strong>系统托盘</strong>找<span class="app-name"><img src="mark.svg" width="18" height="18" alt="">刻度</span>。没看到时，点<strong>上箭头 ∧</strong> 展开。</p>
+            <p><strong>恢复窗口</strong>　左键单击刻度图标，或再次打开快捷方式。</p>
+            <p><strong>退出工作台</strong>　保存草稿，右键单击刻度图标，选<strong>「退出工作台…」</strong>并确认。<a href="guide.html#win-5">试试托盘操作 ↗</a></p>
+            <p><strong>暂停投递</strong>　退出后独立排班仍会运行。请先在<strong>「用量总览 → 暂停排班」</strong>确认暂停。已经入队的消息不受影响。</p>
           </details>
         </div>
     </section>

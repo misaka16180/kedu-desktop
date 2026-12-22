@@ -187,21 +187,25 @@ body {
     transition: background 130ms;
   }
 }
-</style><meta name="theme-color" content="#f8faf5"><script>// Run before the first paint. Never store demo data or a user's files here.
+</style><meta name="theme-color" content="#111516"><script>// The very first paint is dark unless the visitor already chose a preference.
 (() => {
   "use strict";
   const root = document.documentElement;
   const key = "kedu.site.appearance.v1";
   const media = matchMedia("(prefers-color-scheme: dark)");
-  const options = { system: "跟随系统", light: "浅色", dark: "深色" };
-  const valid = (v) => Object.hasOwn(options, v);
+  const labels = { dark: "深色", light: "浅色", system: "跟随系统" };
+  const valid = (v) => Object.hasOwn(labels, v);
   const embedded = window !== window.parent;
-  let initial;
-  try {
-    initial = window.localStorage.getItem(key);
-  } catch {}
-  let mode = valid(initial) ? initial : "system";
-  let asked = valid(initial);
+  function savedMode() {
+    for (const name of ["localStorage", "sessionStorage"]) {
+      try {
+        const v = window[name].getItem(key);
+        if (valid(v)) return v;
+      } catch {}
+    }
+  }
+  const initial = savedMode();
+  let mode = initial || "dark";
   let button, panel;
   const icons = {
     light:
@@ -222,111 +226,150 @@ body {
       .querySelector("meta[name=theme-color]")
       ?.setAttribute("content", value === "dark" ? "#111516" : "#f8faf5");
     if (button) {
-      const title = "切换配色，当前" + options[mode];
+      const title = "切换配色，当前" + labels[mode];
       button.title = title;
       button.setAttribute("aria-label", title);
       button.innerHTML = icon(value);
-      panel.querySelectorAll("[data-choice]").forEach((el) => {
-        el.setAttribute("aria-pressed", String(el.dataset.choice === mode));
-      });
     }
     window.dispatchEvent(new CustomEvent("kedu-appearance", { detail: { mode, value } }));
   }
-  function show(open) {
-    if (!button) return;
-    panel.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    root.toggleAttribute("data-choosing", open);
+  function hide() {
+    if (!panel?.open) return;
+    panel.close();
+    panel.replaceChildren();
+    button.setAttribute("aria-expanded", "false");
+    root.removeAttribute("data-choosing");
   }
   function choose(value, store = true) {
     if (!valid(value)) return;
     mode = value;
-    asked = true;
     if (store) {
-      try {
-        window.localStorage.setItem(key, mode);
-      } catch {}
+      for (const name of ["localStorage", "sessionStorage"]) {
+        try {
+          window[name].setItem(key, mode);
+          break;
+        } catch {}
+      }
     }
-    show(false);
+    hide();
     apply();
   }
+  function sample(value, text) {
+    return (
+      '<button type="button" data-choice="' +
+      value +
+      '">' +
+      '<span aria-hidden="true" class="kd-mini"><i></i><b></b><svg viewBox="0 0 106 19" preserveAspectRatio="none">' +
+      '<path d="M1 15 14 13 22 14 33 8 42 10 52 5 64 8" fill="none"/><path d="m64 8 41 -6" stroke-dasharray="3 4" fill="none"/><circle cx="64" cy="8" r="1.8"/></svg></span>' +
+      "<span>" +
+      icon(value) +
+      text +
+      "</span></button>"
+    );
+  }
   function mount() {
+    if (embedded) return;
     button = document.querySelector("[data-palette]");
-    panel = document.querySelector("[data-appearance]");
-    if (!button || !panel || embedded) {
-      button = null;
-      return;
-    }
+    panel = document.querySelector("dialog[data-appearance]");
+    if (!button || !panel) return;
     panel.id = "site-appearance";
-    panel.className = "kd-question";
-    panel.setAttribute("role", "group");
-    panel.setAttribute("aria-label", "页面配色");
-    panel.innerHTML =
-      '<span>哪种配色看着更舒服？</span><div class="kd-choices">' +
-      ["light", "dark", "system"]
-        .map(
-          (v) =>
-            '<button type="button" data-choice="' + v + '">' + icon(v) + options[v] + "</button>",
-        )
-        .join("") +
-      '</div><button type="button" class="kd-dismiss" aria-label="收起，保留当前配色" title="保留当前配色">' +
+    panel.setAttribute("aria-labelledby", "kd-theme-title");
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-expanded", "false");
+    const close =
+      '<button type="button" class="kd-dismiss" aria-label="关闭，保留当前配色" title="保留当前配色">' +
       icon("close") +
       "</button>";
-    const inline = document.querySelector(".mobile-preference");
-    const compact = matchMedia("(max-width: 1140px)");
     function position() {
-      if (!inline) return;
-      if (compact.matches && !panel.classList.contains("chooser-popup")) inline.append(panel);
-      else document.querySelector(".bar .brand").after(panel);
+      if (!panel.open || !panel.classList.contains("chooser-popup")) return;
+      const r = button.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= innerHeight) return hide();
+      const width = document.documentElement.clientWidth;
+      panel.style.top =
+        Math.max(8, Math.min(r.bottom + 9, innerHeight - panel.offsetHeight - 8)) + "px";
+      panel.style.right =
+        Math.max(10, Math.min(width - panel.offsetWidth - 10, width - r.right)) + "px";
     }
-    position();
-    compact.addEventListener("change", position);
-    if (inline) {
-      document.addEventListener("pointerdown", (e) => {
-        if (panel.hidden || !panel.classList.contains("chooser-popup")) return;
-        if (!panel.contains(e.target) && !button.contains(e.target)) choose(mode);
-      });
-      document.addEventListener("focusin", (e) => {
-        if (panel.hidden || !panel.classList.contains("chooser-popup")) return;
-        if (!panel.contains(e.target) && !button.contains(e.target)) choose(mode);
-      });
+    function welcome() {
+      panel.className = "kd-question kd-float kd-welcome";
+      panel.setAttribute("aria-describedby", "kd-hint");
+      panel.innerHTML =
+        '<strong id="kd-theme-title" tabindex="-1" autofocus>这个亮度合适吗？</strong>' +
+        '<p id="kd-hint">选个舒服的背景，随时可以在右上角切换。</p>' +
+        '<div class="kd-answers">' +
+        sample("dark", "保留深色") +
+        sample("light", "换成浅色") +
+        "</div>" +
+        close;
+      root.setAttribute("data-choosing", "welcome");
+      button.setAttribute("aria-expanded", "true");
+      panel.showModal();
     }
-    button.setAttribute("aria-controls", panel.id);
-    button.addEventListener("click", () => {
-      if (!panel.hidden && (!inline || !compact.matches || panel.classList.contains("chooser-popup")))
-        return choose(mode);
-      if (inline) {
-        panel.classList.add("chooser-popup");
-        position();
-        document.getElementById("navigation")?.classList.remove("menu-open");
-        const toggle = document.getElementById("nav-toggle");
-        toggle?.setAttribute("aria-expanded", "false");
-        toggle?.setAttribute("aria-label", "展开导航");
-      }
-      show(true);
-      if (button.matches(":focus-visible"))
-        panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    function menu() {
+      if (panel.open) return hide();
+      panel.className = "kd-question kd-float chooser-popup";
+      panel.removeAttribute("aria-describedby");
+      panel.innerHTML =
+        '<strong id="kd-theme-title">页面配色</strong><div class="kd-choices">' +
+        Object.keys(labels)
+          .map(
+            (v) =>
+              '<button type="button" data-choice="' +
+              v +
+              '" aria-pressed="' +
+              (v === mode) +
+              '">' +
+              icon(v) +
+              labels[v] +
+              "</button>",
+          )
+          .join("") +
+        "</div>" +
+        close;
+      root.setAttribute("data-choosing", "menu");
+      button.setAttribute("aria-expanded", "true");
+      panel.show();
+      position();
+      panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    }
+    function dismiss() {
+      if (root.dataset.choosing === "welcome") choose("dark");
+      else hide();
+    }
+    button.addEventListener("click", menu);
+    panel.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      dismiss();
     });
     panel.addEventListener("click", (e) => {
       const el = e.target.closest("button");
-      if (!el) return;
-      choose(el.dataset.choice || mode);
-      if (e.detail === 0) button.focus({ preventScroll: true });
+      if (el) return el.dataset.choice ? choose(el.dataset.choice) : dismiss();
+      if (e.target !== panel) return;
+      const r = panel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        dismiss();
     });
+    function outside(e) {
+      if (root.dataset.choosing !== "menu") return;
+      if (!panel.contains(e.target) && !button.contains(e.target)) hide();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     document.addEventListener("keydown", (e) => {
-      if (
-        e.key === "Escape" &&
-        !panel.hidden &&
-        !e.defaultPrevented &&
-        !document.querySelector("dialog[open]")
-      ) {
-        const restore = panel.contains(document.activeElement);
-        choose(mode);
-        if (restore) button.focus({ preventScroll: true });
+      if (e.key === "Escape" && root.dataset.choosing === "menu") {
+        e.preventDefault();
+        hide();
       }
     });
-    show(!asked);
+    addEventListener("resize", position);
+    // Opening the dialog can itself produce a scroll event in Chromium.
+    addEventListener("scroll", position, { passive: true });
+    addEventListener("blur", () => {
+      if (root.dataset.choosing === "menu" && document.activeElement?.tagName === "IFRAME") hide();
+    });
     apply();
+    if (!initial && !savedMode()) welcome();
   }
   apply();
   window.KeduAppearance = Object.freeze({
@@ -338,15 +381,12 @@ body {
     if (mode === "system") apply();
   });
   addEventListener("storage", (e) => {
-    if (e.key === key && valid(e.newValue) && (!asked || mode !== e.newValue))
-      choose(e.newValue, false);
+    if (e.key === key && valid(e.newValue)) choose(e.newValue, false);
   });
   addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
-    try {
-      const saved = window.localStorage.getItem(key);
-      if (valid(saved)) choose(saved, false);
-    } catch {}
+    const saved = savedMode();
+    if (saved) choose(saved, false);
   });
   document.addEventListener("DOMContentLoaded", mount, { once: true });
 })();
@@ -388,115 +428,343 @@ body {
   --kd-contrast: #bfee80;
   --kd-outline: #a8e978;
 }
+
 [data-palette]:empty,
-[data-appearance]:empty,
-.kd-question[hidden] {
+.kd-float:not([open]) {
   display: none !important;
 }
 button[data-palette],
 #tour button[data-palette],
-.kd-question button {
+.kd-float button {
+  appearance: none;
   font: inherit;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  gap: 7px;
+  gap: 6px;
   white-space: nowrap;
   border: 0;
   background: transparent;
   color: var(--kd-body);
-  border-radius: 9px;
-  line-height: 1.3;
+  border-radius: 8px;
+  line-height: 1.35;
   margin: 0;
   box-sizing: border-box;
-  min-height: 34px;
-  padding: 7px 12px;
+  min-height: 36px;
+  padding: 7px 11px;
+  touch-action: manipulation;
 }
 button[data-palette],
 #tour button[data-palette],
-.kd-question button.kd-dismiss {
+.kd-float button.kd-dismiss {
   width: 36px;
   height: 36px;
   padding: 0;
-  flex: 0 0 auto;
+  flex: none;
   color: var(--kd-fg);
 }
 button[data-palette] svg {
   width: 20px;
   height: 20px;
 }
-.kd-question {
+:root:has(.kd-float:modal) {
+  overflow: hidden;
+}
+dialog.kd-float {
+  position: fixed;
+  z-index: 55;
+  inset: 0;
+  margin: auto;
   box-sizing: border-box;
+  background: var(--kd-panel);
+  border: 1px solid var(--kd-line);
+  border-radius: 19px;
+  box-shadow:
+    0 20px 72px -12px #111d1c45,
+    0 3px 10px #0f20120d;
+  padding: 25px;
+  width: min(382px, calc(100vw - 32px));
+  height: fit-content;
+  max-height: calc(100dvh - 24px);
+  max-width: none;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font:
+    400 14px/1.6 "Segoe UI",
+    "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  color: var(--kd-body);
+}
+:root[data-theme="dark"] dialog.kd-float {
+  background: #1b2222;
+  border-color: #3b4747;
+  box-shadow:
+    0 20px 80px -6px #0007,
+    0 3px 10px #0003;
+}
+dialog.kd-float::backdrop {
+  background: #0b11114f;
+  backdrop-filter: blur(2px);
+}
+dialog.kd-welcome::backdrop {
+  background: #070d0e40;
+  backdrop-filter: blur(1.5px);
+}
+.kd-float strong {
+  color: var(--kd-fg);
+  font-size: 21px;
+  font-weight: 680;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+.kd-float [tabindex="-1"] {
+  outline: none;
+}
+#kd-hint {
+  color: var(--kd-sub);
+  font: inherit;
+  margin: 7px 0 0;
+  text-wrap: pretty;
+}
+.kd-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+  margin-top: 20px;
+}
+.kd-answers button {
+  display: flex;
+  flex-flow: column;
+  background: #222c2b;
+  color: #eff4f1;
+  border: 1px solid #3e4a49;
+  border-radius: 13px;
+  padding: 7px 7px 11px;
+  gap: 11px;
+  font-size: 14px;
+  font-weight: 580;
+}
+.kd-answers button > span:last-child {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  background: var(--kd-quiet);
-  color: var(--kd-body);
-  border-bottom: 1px solid var(--kd-line);
-  padding: 8px 12px;
-  font:
-    500 14px/1.5 "Segoe UI",
-    "Microsoft YaHei UI",
-    sans-serif;
+  gap: 7px;
 }
-.kd-question .kd-choices {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
+.kd-answers button[data-choice="dark"] {
+  border-color: #97c962;
 }
-.kd-question button[aria-pressed="true"] {
-  background: var(--kd-panel);
+.kd-answers button[data-choice="dark"] svg {
   color: var(--kd-accent);
+}
+.kd-answers button[data-choice="light"] svg {
+  color: #ffda8e;
+}
+.kd-answers button svg {
+  width: 17px;
+  height: 17px;
+}
+.kd-answers button:hover {
+  background: #2a3834;
+  border-color: #bfee80;
+}
+.kd-mini {
+  position: relative;
+  width: 100%;
+  min-height: 60px;
+  border-radius: 7px;
+  display: block;
+  background: #101616;
+  --mini-ink: #d7e0dc;
+  --mini-bar: #bfee80;
+  --mini-line: #6fe2bd;
+}
+[data-choice="light"] .kd-mini {
+  background: #f5f8f3;
+  --mini-ink: #24332b;
+  --mini-bar: #11704a;
+  --mini-line: #078460;
+}
+.kd-mini i,
+.kd-mini b,
+.kd-mini b::before {
+  position: absolute;
+  left: 10%;
+  top: 20%;
+  height: 4px;
+  width: 28%;
+  border-radius: 2px;
+  background: var(--mini-ink);
+}
+.kd-mini b {
+  top: 39%;
+  width: 80%;
+  background: color-mix(in srgb, var(--mini-ink) 14%, transparent);
+}
+.kd-mini b::before {
+  content: "";
+  inset: 0 auto auto 0;
+  width: 62%;
+  background: var(--mini-bar);
+}
+.kd-answers button .kd-mini svg {
+  position: absolute;
+  left: 10%;
+  width: 80%;
+  height: 31%;
+  bottom: 13%;
+  stroke: var(--mini-line);
+  fill: var(--mini-line);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+}
+dialog.kd-float.chooser-popup {
+  inset: auto;
+  margin: 0;
+  padding: 16px;
+  width: min(320px, calc(100vw - 22px));
+  border-radius: 13px;
+}
+.chooser-popup strong {
+  font-size: 15px;
+}
+.kd-choices {
+  display: flex;
+  gap: 3px;
+  margin-top: 12px;
+}
+.kd-choices button {
+  flex: 1 0 auto;
+  font-size: 13px;
+  padding: 7px 8px;
+}
+.kd-choices button[aria-pressed="true"] {
+  color: var(--kd-accent);
+  background: var(--kd-sel);
   font-weight: 650;
-  box-shadow:
-    0 1px 4px #1b332614,
-    0 0 0 1px var(--kd-line);
+}
+.kd-float button.kd-dismiss {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  color: var(--kd-sub);
+  min-height: 34px;
+  width: 34px;
+  height: 34px;
+}
+.chooser-popup button.kd-dismiss {
+  top: 8px;
+  right: 8px;
 }
 button[data-palette]:hover,
 #tour button[data-palette]:hover,
-.kd-question button:hover {
+.kd-choices button:hover,
+.kd-float .kd-dismiss:hover {
   background: var(--kd-hover);
   color: var(--kd-accent);
 }
-.kd-question .kd-dismiss {
-  color: var(--kd-sub);
-}
-.kd-question button:focus-visible,
+.kd-float button:focus-visible,
 button[data-palette]:focus-visible {
   outline: 2px solid var(--kd-outline);
   outline-offset: 2px;
 }
-@media (max-width: 620px) {
-  .kd-question {
-    gap: 5px;
-    padding: 7px 8px;
+@media (max-width: 430px) {
+  dialog.kd-float {
+    padding: 21px 19px;
+    width: calc(100vw - 30px);
+  }
+  .kd-answers {
+    gap: 10px;
+    margin-top: 17px;
+  }
+  .kd-float strong {
+    font-size: 20px;
+  }
+  .chooser-popup strong {
+    font-size: 15px;
+  }
+  #kd-hint {
     font-size: 13px;
-    position: relative;
-    flex-flow: column;
-    line-height: 1.5;
   }
-  .kd-question button {
-    padding: 6px 12px;
-    gap: 5px;
-  }
-  .kd-question .kd-dismiss {
-    position: absolute;
-    top: 0;
-    right: 5px;
-  }
-  .kd-question .kd-choices {
-    gap: 5px;
-  }
-  .kd-question button svg {
-    width: 16px;
-    height: 16px;
+  .kd-float button.kd-dismiss {
+    top: 11px;
+    right: 11px;
   }
 }
-@media (max-width: 360px) {
-  .kd-question button {
-    padding-inline: 8px;
+@media (max-width: 365px) {
+  .kd-choices button {
+    gap: 4px;
+    padding-inline: 5px;
+  }
+  .kd-choices button svg {
+    width: 15px;
+  }
+  .kd-answers button {
+    font-size: 13px;
+  }
+  .kd-mini {
+    min-height: 49px;
+  }
+}
+@media (max-height: 380px) {
+  .kd-mini {
+    min-height: 38px;
+  }
+  .kd-answers {
+    margin-top: 12px;
+  }
+  dialog.kd-float {
+    padding-block: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kd-float:modal {
+    animation: kd-reveal 0.18s cubic-bezier(0.2, 0.75, 0.32, 1);
+  }
+  .kd-float:modal::backdrop {
+    animation: kd-fade 0.15s ease-out;
+  }
+  .kd-answers button {
+    transition:
+      background-color 0.14s,
+      border-color 0.14s;
+  }
+  @keyframes kd-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(5px) scale(0.987);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes kd-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .kd-float button {
+    border: 1px solid ButtonText;
+  }
+  .kd-choices button[aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+  .kd-mini {
+    display: none;
+  }
+}
+@media print {
+  .kd-float,
+  button[data-palette] {
+    display: none !important;
   }
 }
 
@@ -510,8 +778,7 @@ body > #root {
   min-height: 0;
   height: auto !important;
 }
-body > #tour,
-body > .kd-question {
+body > #tour {
   flex: none;
 }
 #tour .site-back {
@@ -674,8 +941,7 @@ body > .kd-question {
     toolbar.setAttribute("data-palette", "");
     toolbar.setAttribute("aria-label", "切换配色");
     tour.insertBefore(toolbar, downloads);
-    const prompt = document.createElement("div");
-    prompt.hidden = true;
+    const prompt = document.createElement("dialog");
     prompt.setAttribute("data-appearance", "");
     tour.after(prompt);
   }

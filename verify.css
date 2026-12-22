@@ -1,0 +1,118 @@
+.check-box[data-verify] {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px dashed color-mix(in srgb, var(--kd-line), var(--kd-fg) 25%);
+  border-radius: 12px;
+  background: var(--kd-base);
+  color: var(--kd-body);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+[data-verify] .verify-picker {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  vertical-align: middle;
+  padding: 11px 16px;
+  border-radius: 8px;
+  background: var(--kd-sel);
+  color: var(--kd-contrast);
+  font-weight: 650;
+}
+
+[data-verify] .verify-picker:hover {
+  background: var(--kd-button);
+  color: var(--kd-on);
+}
+
+[data-verify] #file {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+[data-verify] .verify-picker:focus-within,
+[data-verify] :is(a, summary):focus-visible {
+  outline: 3px solid var(--kd-outline);
+  outline-offset: 3px;
+}
+
+[data-verify] #verify-hint {
+  color: var(--kd-sub);
+  margin-top: 9px;
+}
+
+[data-verify] #status:not(:empty) {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kd-line);
+}
+
+[data-verify] #status strong {
+  display: block;
+  color: var(--kd-fg);
+  font-size: 15px;
+}
+
+[data-verify] #next-action {
+  display: inline-block;
+  padding: 7px 0;
+  color: var(--kd-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[data-verify] details {
+  margin: 4px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+[data-verify] summary {
+  padding: 6px 0;
+  color: var(--kd-sub);
+  cursor: pointer;
+}
+
+[data-verify] details code {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+[data-verify] #next-action[hidden],
+[data-verify] details[hidden] {
+  display: none;
+}
+
+[data-verify] #status[data-state="match"] strong {
+  color: var(--kd-mint);
+}
+[data-verify] #status[data-state="warn"] strong {
+  color: #ffbe79;
+}
+:root[data-theme="light"] [data-verify] #status[data-state="warn"] strong {
+  color: #904213;
+}
+[data-verify] #status[data-state="busy"] strong {
+  color: var(--kd-sub);
+}
+[data-verify] #status:not(:empty) strong {
+  margin-bottom: 3px;
+}
+[data-verify] #next-action:not([hidden]) {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
