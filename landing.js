@@ -49,19 +49,28 @@ for (const btn of document.querySelectorAll("#journeys button")) {
     else frame.src = "try.html?start=" + key + "#" + key;
   };
 }
+const steps = {
+  "KEDU.exe": "请在完整解压的 KEDU 文件夹里打开，保留同级目录。",
+  "BridgeDesk.exe": "这是窗口组件。请返回 KEDU 文件夹，打开 KEDU.exe。",
+  "Build-KEDU.bat": "在源码文件夹内双击此脚本，需要保留其余文件。",
+};
 let serial = 0;
 $("#file").addEventListener("change", async (e) => {
   const n = ++serial,
     f = e.target.files[0],
     status = $("#status");
   status.className = "";
+  const next = $("#next-action");
+  next.hidden = true;
+  next.textContent = "";
+  e.target.value = "";
   if (!f) {
     status.textContent = "等待选择文件。";
     return;
   }
-  if (!/\.(zip|html)$/i.test(f.name) || f.size > 32 * 1024 * 1024 || !f.size) {
+  if (!/\.(zip|html|exe|bat)$/i.test(f.name) || f.size > 32 * 1024 * 1024 || !f.size) {
     status.textContent =
-      "请选择本次发布页下载的 Windows ZIP、源码 ZIP 或演示 HTML。";
+      "请选择 8.9 RC3 的原始 ZIP、演示 HTML、KEDU.exe、BridgeDesk.exe 或 Build-KEDU.bat。";
     return;
   }
   try {
@@ -73,15 +82,25 @@ $("#file").addEventListener("change", async (e) => {
       (b) => b.toString(16).padStart(2, "0"),
     ).join("");
     if (n !== serial) return;
-    const match = Object.keys(window.KEDU_SUMS).find(
-      (name) => window.KEDU_SUMS[name] === hash,
-    );
+    const files = { ...window.KEDU_SUMS, ...window.KEDU_PARTS };
+    const match = Object.keys(files).find((name) => files[name] === hash);
+    if (match) {
+      next.hidden = false;
+      next.textContent = steps[match] || (
+        match.endsWith("Source.zip")
+          ? "全部解压，进入 kedu-desktop，双击 Build-KEDU.bat。"
+          : match.endsWith(".html")
+            ? "用 Edge 或 Chrome 打开这个文件，所有对话均为演示。"
+            : "右键 ZIP → 全部解压 → 打开 KEDU 文件夹 → 双击 KEDU.exe。"
+      );
+    }
     status.className = match ? "good" : "warn";
     status.textContent = match
       ? "校验一致 · " + match + "\n" + hash
-      : "与本次发布的三个附件均不匹配。请先不要运行，到 GitHub 核对版本和来源。\n" +
+      : "与 8.9 RC3 发布文件不匹配。先别运行，请核对版本及来源。自行构建的 EXE 可能不同。\n" +
         hash;
   } catch {
+    if (n !== serial) return;
     status.textContent =
       "此浏览器无法核对。请使用说明中的 PowerShell 命令与校验清单比对。";
   }

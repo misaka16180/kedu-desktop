@@ -141,11 +141,11 @@
         <div class="section-head">
           <div>
             <h2>选择适合你的版本</h2>
-            <p>8.9 RC2 · 预发布版 · 支持 Windows 10 / 11 x64</p>
+            <p>8.9 RC3 · 预发布版 · 支持 Windows 10 / 11 x64</p>
           </div>
           <a
             class="soft"
-            href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.2"
+            href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3"
             >GitHub 发布记录 ↗</a
           >
         </div>
@@ -159,7 +159,7 @@
             </p>
             <a
               class="primary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Windows-x64.zip"
+              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip"
               >下载 Windows ZIP ↓</a
             >
           </article>
@@ -172,7 +172,7 @@
             </p>
             <a
               class="secondary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Source.zip"
+              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip"
               >下载源码 ZIP ↓</a
             >
           </article>
@@ -185,7 +185,7 @@
             </p>
             <a
               class="secondary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9-Interactive.html"
+              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9-Interactive.html"
               >下载演示 HTML ↓</a
             >
           </article>
@@ -193,30 +193,55 @@
       </section>
       <section class="check" id="verify">
         <div>
-          <h2>下载后，先核对文件</h2>
-          <p>
-            本版尚未做发布者数字签名。选择刚下载的原始 ZIP 或
-            HTML，在浏览器内比对
-            SHA-256。文件留在你的设备上。匹配只代表与本次发布的文件一致。
-          </p>
-          <a
-            class="soft"
-            href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md"
-            >Windows 提示风险时怎么办 ↗</a
-          >
+          <h2>核对你下载的文件</h2>
+          <p>从 GitHub 或网盘下载后，选择原始 ZIP、演示 HTML，或解压出的
+            KEDU.exe、BridgeDesk.exe、Build-KEDU.bat。浏览器只在本机核对 SHA-256，不上传文件。</p>
+          <a class="soft" href="#help">遇到 Windows 提示或找不到 EXE ↓</a>
         </div>
         <div class="check-box">
           <label class="picker"
-            >选择文件核对<input id="file" type="file" accept=".zip,.html"
+            >选择文件核对<input id="file" type="file" accept=".zip,.html,.exe,.bat"
           /></label>
           <a
             class="reference"
-            href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/SHA256SUMS.txt"
+            href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt"
             >下载校验清单 ↓</a
           >
           <p id="status" role="status">
-            等待选择文件。请使用发布页上的原始附件。
+            等待选择文件。只核对文件内容是否与 8.9 RC3 相同。
           </p>
+          <p id="next-action" hidden></p>
+        </div>
+      </section>
+      <section class="help" id="help" aria-labelledby="help-title">
+        <div>
+          <h2 id="help-title">卡在哪一步？</h2>
+          <p>本版没有发布者数字签名。看一下弹窗原文，选择你遇到的情况。</p>
+          <a class="soft" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md">完整图文指南 ↗</a>
+        </div>
+        <div class="solutions">
+          <details>
+            <summary>只提示「不常下载」或「未知发布者」</summary>
+            <p>确认来自本项目，浏览器只提示下载次数少时，可选「保留」。先<a href="#verify">核对文件</a>。一致且你信任来源，SmartScreen 只提示无法识别应用时，可点「更多信息 → 仍要运行」。没有这个选项，见下方的系统策略说明。</p>
+            <p>不想直接运行预编译文件？<a href="#download">下载源码 ZIP</a>，全部解压后双击 Build-KEDU.bat，在自己的电脑上构建。</p>
+          </details>
+          <details>
+            <summary>解压后找不到 KEDU.exe，或杀毒软件报毒</summary>
+            <p>确认下的是 Windows x64 包，右键「全部解压」，进入 KEDU 文件夹。仍然没有？查看 Windows 安全中心的「保护历史记录」或杀毒软件的隔离区，记下文件名和检测名称。</p>
+            <p>经厂商或管理员确认误报后，可对该项选择「在设备上允许」或单文件信任。已删除的文件需重新解压。未确认时保留隔离，<a href="https://www.microsoft.com/en-us/wdsi/filesubmission">提交给微软复核</a>或先用<a href="try.html">网页演示</a>。不要把下载目录加入白名单。</p>
+          </details>
+          <details>
+            <summary>想自己生成 EXE，不会写代码</summary>
+            <p>下载带版本号的 <a href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip">源码 ZIP</a>。全部解压，进入 kedu-desktop，双击 Build-KEDU.bat。首次需要联网，看到「6/6」后，在打开的结果目录中进入 KEDU。自行构建的 EXE 摘要可能与发布版不同。</p>
+          </details>
+          <details>
+            <summary>校验不一致，或者系统不提供继续按钮</summary>
+            <p>校验不一致时，先核对版本，使用<a href="#download">本页 8.9 RC3 原始附件</a>重试。仍不一致就不要运行。遇到智能应用控制或单位策略阻止，请交由管理员处理或先用<a href="try.html">网页演示</a>，无需关闭防护。</p>
+          </details>
+          <details>
+            <summary>关闭窗口后，如何退出工作台？</summary>
+            <p>点窗口右上角的 × 会收到托盘。右键托盘中的绿色 K 图标，选「退出工作台…」并确认。已启用的独立排班仍会工作，如需暂停投递，请先在用量总览点「暂停排班」。</p>
+          </details>
         </div>
       </section>
       <footer>
