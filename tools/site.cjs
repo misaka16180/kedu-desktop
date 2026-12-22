@@ -55,12 +55,14 @@ const parts = JSON.parse(require("node:child_process").execFileSync("python", [
 ], {encoding:"utf8", windowsHide:true}));
 assert.deepEqual(Object.keys(parts).sort(), ["BridgeDesk.exe", "Build-KEDU.bat", "KEDU.exe"]);
 fs.mkdirSync(out);
-for (const file of ["index.html", "landing.css", "landing.js"])
+for (const file of ["index.html", "landing.css", "landing.js", "guide.html", "guide.css", "guide.js"])
   fs.copyFileSync(path.join(root, "site", file), path.join(out, file));
 fs.copyFileSync(
   path.join(root, "Codex Bridge/workbench/mark.svg"),
   path.join(out, "mark.svg"),
 );
+for (const file of ["overview.png", "release-assets.png", "release-check.png", "quit-confirm.png"])
+  fs.copyFileSync(path.join(root, "docs", file), path.join(out, file));
 fs.copyFileSync(path.join(root, "LICENSE"), path.join(out, "LICENSE"));
 fs.copyFileSync(
   path.join(release, "Kedu-8.9-Interactive.html"),

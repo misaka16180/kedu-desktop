@@ -397,6 +397,7 @@ h3 {
   font-size: 14px;
 }
 #status {
+  max-width: none;
   font-size: 13px;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -417,6 +418,7 @@ h3 {
 .check-box { padding-left: 7%; }
 #status.good, #status.warn { font-size: 13px; line-height: 1.8; }
 #next-action {
+  max-width: none;
   margin: 0;
   color: var(--fg);
   font-size: 14px;
@@ -430,6 +432,8 @@ h3 {
   padding: 44px 0 70px;
   scroll-margin-top: 12px;
 }
+.guide-link { display: inline-block; font-size: 14px; color: var(--mint); margin-top: 8px; }
+.manual { margin: 12px 0 0; display: block; font-size: 14px; }
 .help h2 { font-size: clamp(25px, 2.5vw, 34px); }
 .help p { margin: 10px 0; line-height: 1.75; }
 .solutions details { border-bottom: 1px solid var(--line); }

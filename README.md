@@ -6,7 +6,7 @@
 
 [**直接在线体验**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载 Windows x64**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip)　·　[**下载一键构建源码**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip)　·　[**核对文件**](https://misaka16180.github.io/kedu-desktop/#verify)
 
-[下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
+[**Windows 实操图解**](https://misaka16180.github.io/kedu-desktop/guide.html) · [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
 
 > 项目自有代码采用 [MIT](LICENSE) 许可。图片和演示使用虚构记录。刻度是独立项目，与 OpenAI、CC Switch 或 ModelDial 无隶属关系。
 

@@ -4,7 +4,7 @@
 
 刻度是独立开源项目，当前为 **8.9 RC3 预发布版**。适用于 Windows 10 / 11 x64。工作台能向真实会话发送消息并可能消耗额度。想先看看操作流程，可以直接用网页里的示例账号体验。网页回复来自预设脚本，刷新即可重置。请不要输入真实的密钥或私人信息。
 
-**大多数人**选 Windows 免安装包。如果希望自己生成程序，直接跳到[一键构建](#build)。[实操截图请看本版发布页](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3)。
+**大多数人**选 Windows 免安装包。如果希望自己生成程序，直接跳到[一键构建](#build)。[跟着图解走一遍](https://misaka16180.github.io/kedu-desktop/guide.html) · [切到源码构建路线](https://misaka16180.github.io/kedu-desktop/guide.html#build-1)。
 
 ## 1　选对下载文件
 
@@ -17,6 +17,10 @@
 | 在浏览器中离线体验 | [Kedu-8.9-Interactive.html](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9-Interactive.html) | 用新版 Edge 或 Chrome 打开，无需登录 |
 | 核对下载是否完整 | [SHA256SUMS.txt](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt) | 每行对应一个发布附件 |
 
+下图是本版 GitHub 发布页的附件列表。普通使用选以 Windows-x64.zip 结尾的那一行。
+
+![GitHub 发布页实拍，Windows 免安装包在第三行](release-assets.png)
+
 ## 2　核对文件，只需要浏览器
 
 从[本项目的核对区](https://misaka16180.github.io/kedu-desktop/#verify)选择文件。**核对原始 Windows ZIP 最方便**，整个压缩包里的文件都在核对范围内。网盘下载也适用。结果只在你的浏览器中计算，网页收不到你的文件。
@@ -24,6 +28,8 @@
 1. 点「选择文件核对」，选本版 Windows ZIP、源码 ZIP 或离线 HTML。解压后也可以单独选 `KEDU.exe`、`BridgeDesk.exe` 和 `Build-KEDU.bat`。
 2. **校验一致**时，检查页面显示的实际文件名，再照下方提示操作。它只说明所选文件和本次发布内容一致，单独核对一个 EXE 不会检查同目录的其他文件。
 3. **校验不一致**时，核对版本。重新打包、自己编译、GitHub 自动生成的 Source code 和旧版的摘要通常不同。使用本版原始文件再次尝试，仍不一致就不要运行。
+
+![实测下载的 Windows ZIP 与发布页一致，校验区显示了下一步](release-check.png)
 
 <details>
 <summary>不用网页，在本机用 PowerShell 核对 ZIP</summary>
@@ -103,6 +109,12 @@ KEDU
 | 4 / 6 | 检查 Edge、.NET Framework 编译器和 NuGet 访问。 |
 | 5 / 6 | 检查 WebView2 和保护历史记录。自检使用临时配置，不发送消息。 |
 | 6 / 6 但文件夹未弹出 | 打开源码目录中的「构建结果」，进入最近生成的子目录。 |
+
+## RC3 发行包实测
+
+从公开的 GitHub 发布页下载 Windows ZIP 和源码 ZIP。Windows 自带解压程序取出 110 个文件，与发行包逐一核对一致。启动器保留网络来源标记，隔离自检用时约 2.6 秒，随后从另一份完整解压的目录成功打开了工作台。此设备没有遇到拦截提示，安全提示部分按微软文档编写，没有模拟系统弹窗。
+
+完整源码放在带中文和空格的目录中，运行同一份 BAT 的无暂停测试模式，首次下载依赖、编译、打包和自检约 54 秒。脚本完成第 6 步并生成 KEDU.exe。这些耗时仅供参考。界面截图使用示例数据，退出确认框来自隔离测试。
 
 ## 6　更新或移除
 

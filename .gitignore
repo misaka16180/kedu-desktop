@@ -47,6 +47,8 @@ settings.local.json
 !/docs/conversations.png
 !/docs/rules.png
 !/docs/quit-confirm.png
+!/docs/release-assets.png
+!/docs/release-check.png
 
 # Local IDE and OS files
 .vscode/

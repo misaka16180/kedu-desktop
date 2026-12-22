@@ -58,6 +58,8 @@ docs/estimates.md
 docs/overview.png
 docs/portable.md
 docs/quit-confirm.png
+docs/release-assets.png
+docs/release-check.png
 docs/rules.png
 docs/windows.md
 licenses/WebView2-LICENSE.txt
@@ -68,6 +70,9 @@ licenses/react.txt
 licenses/scheduler.txt
 package-lock.json
 package.json
+site/guide.css
+site/guide.html
+site/guide.js
 site/index.html
 site/landing.css
 site/landing.js
