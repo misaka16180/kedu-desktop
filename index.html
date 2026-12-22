@@ -1,225 +1,188 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta
-      name="description"
-      content="刻度 KEDU 是开源的 Windows Codex 工作台。查看用量和额度，在已有会话里安排消息、设置自动续跑。先用示例数据试一试。"
-    />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'"
-    />
-    <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#111616" />
-    <title>刻度 KEDU · Codex 会话与用量工作台</title>
-    <link href="mark.svg" rel="icon" />
-    <link href="landing.css" rel="stylesheet" />
-    <script defer src="checksums.js"></script>
-    <script defer src="landing.js"></script>
-  </head>
-  <body>
-    <header>
-      <div class="container bar">
-        <a class="brand" href="./"
-          ><img src="mark.svg" width="32" height="32" alt="" />刻度
-          <span>KEDU</span></a
-        >
-        <nav aria-label="主导航">
-          <a href="#try">在线体验</a><a href="#download">下载</a
-          ><a href="#verify">核对文件</a
-          ><a href="guide.html">实操指南</a
-          >
-        </nav>
-        <a class="git" href="https://github.com/misaka16180/kedu-desktop"
-          >GitHub ↗</a
-        >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f8faf5">
+  <meta name="description" content="刻度 KEDU 是开源的 Windows Codex 工作台。查看用量和额度，在原会话安排消息，按规则自动续跑。免登录，先在网页里动手试一试。">
+  <meta property="og:title" content="刻度 KEDU · Codex 会话与用量工作台">
+  <meta property="og:description" content="看清用量，中断后接着跑。免登录，打开网页直接体验。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://misaka16180.github.io/kedu-desktop/overview.png">
+  <meta property="og:url" content="https://misaka16180.github.io/kedu-desktop/">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>刻度 KEDU · Codex 会话与用量工作台</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="canonical" href="https://misaka16180.github.io/kedu-desktop/">
+  <script src="appearance.js?v=c7748e7c0337"></script>
+  <link rel="stylesheet" href="appearance.css?v=1abb930bf134">
+  <link rel="stylesheet" href="landing.css?v=e6435927468d">
+  <script defer src="checksums.js?v=04981fab76ce"></script>
+  <script defer src="landing.js?v=7dacfbb55438"></script>
+</head>
+<body id="top" class="landing">
+  <svg aria-hidden="true" width="0" height="0" class="defs">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+      <symbol id="i-win" viewBox="0 0 24 24"><path d="M3 4.5 10 3.5v7.5H3ZM13 3l8-1v9h-8ZM3 13h7v7.5L3 19.5Zm10 0h8v9l-8-1Z"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3 10 21"/></symbol>
+      <symbol id="i-verify" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 4.5 3.2 8.1 8 11 4.8-2.9 8-6.5 8-11V5Zm-4 10 3 3 5-6"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5a10 10 0 0 1 9 1 10 10 0 0 1 9-1v14a10 10 0 0 0-9 1 10 10 0 0 0-9-1ZM12 6v14"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V5a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0-8h18"/></symbol>
+    </defs>
+  </svg>
+  <a href="#main" class="skip">跳到主要内容</a>
+  <header class="mast">
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="刻度 KEDU 首页"><img src="mark.svg" width="32" height="32" alt="">刻度 <span>KEDU</span></a>
+      <div data-appearance hidden></div>
+      <nav id="navigation" aria-label="主导航">
+        <a href="#try">在线体验</a><a href="#download">下载</a><a href="#verify">核对文件</a><a href="guide.html">使用指南</a>
+      </nav>
+      <div class="site-tools">
+        <a class="repo" href="https://github.com/misaka16180/kedu-desktop" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <button data-palette type="button" aria-label="配色"></button>
+        <button type="button" id="nav-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
-    </header>
-    <main class="container">
-      <section class="intro">
-        <div>
-          <div class="kicker">
-            <i></i> Codex 会话与用量工作台 <span>Windows x64</span>
-          </div>
-          <h1>看清用量，<br />在原会话里<span>继续。</span></h1>
-          <p>
-            找到消耗额度的会话，看看还能用多久。遇到限额或网络中断，选好条件，让刻度接着发出下一条消息。
-          </p>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap intro">
+        <div class="copy">
+          <div class="kicker"><i></i> Codex 会话与用量工作台 <span>Windows x64</span></div>
+          <h1>看清用量，<br>在原会话里<em>继续。</em></h1>
+          <p>查看每条会话的用量，估算剩余额度还能用多久。<br class="copy-break">遇到限额或断网，恢复后可按规则自动发送「继续」。</p>
           <div class="actions">
-            <a class="primary" href="try.html">直接试用 <span>↗</span></a
-            ><a class="secondary" href="#download">下载桌面版 <span>↓</span></a>
+            <a class="btn primary" href="try.html">在线体验 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+            <a class="btn outline" href="#download">下载桌面版 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
+          <div class="mobile-preference"></div>
         </div>
-        <div class="preview">
-          <div class="mini-top"><b>5 小时额度</b><em>可交互示例</em></div>
-          <div class="big">
-            <strong id="left">62%</strong><span>剩余</span
-            ><span id="result" aria-live="polite">预计可用到重置</span>
-          </div>
+        <figure class="preview" aria-labelledby="gauge-caption">
+          <figcaption id="gauge-caption"><b>5 小时额度</b><em>可交互示例</em></figcaption>
+          <div class="big"><strong>62%</strong><span>剩余</span><span id="result">预计可用到重置</span></div>
           <div class="track"><span></span><i></i></div>
-          <div class="legend">
-            <span>续跑门槛 5%</span><span>2 小时 14 分钟后重置</span>
+          <div class="legend"><span>续跑门槛 5%</span><span>2 小时 14 分钟后重置</span></div>
+          <div class="plot">
+            <svg id="forecast" viewBox="0 0 480 78" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".21"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="gridline" d="M1 11H479 M1 42H479 M1 73H479"/>
+              <path id="area" fill="url(#wash)"/>
+              <path id="history" class="trace"/>
+              <path class="now" d="M148 6V73"/>
+              <path id="projection" class="trace"/>
+              <circle class="origin" cx="148" cy="28" r="3.4"/>
+              <circle id="tip" r="3.4"/>
+            </svg>
+            <div class="axis" aria-hidden="true"><span>过去 1 小时</span><span>现在</span><span id="balance"></span></div>
           </div>
-          <svg
-            id="forecast"
-            viewBox="0 0 480 75"
-            role="img"
-            aria-label="当前速度下的预计剩余额度走势"
-          >
-            <defs>
-              <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#70e0bc" stop-opacity=".21" />
-                <stop offset="1" stop-color="#70e0bc" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path
-              d="M1 69H478 M1 40H478 M1 11H478"
-              stroke="#35403d"
-              stroke-dasharray="3 5"
-            />
-            <path id="area" fill="url(#fade)" />
-            <path
-              id="projection"
-              stroke="#6ae0b8"
-              stroke-width="2"
-              fill="none"
-            />
-            <circle id="tip" r="4" fill="#70e0bc" />
-          </svg>
-          <div class="speed">
-            <label for="rate">拖动试算消耗速度</label
-            ><output for="rate">13.8% / 小时</output>
-          </div>
-          <input
-            type="range"
-            min="1"
-            max="65"
-            step=".1"
-            value="13.8"
-            id="rate"
-          />
+          <div class="speed"><label for="rate">拖动试算消耗速度</label><output for="rate" id="speed">13.8% / 小时</output></div>
+          <input type="range" id="rate" min="1" max="65" value="13.8" step="0.1" aria-describedby="prediction">
+          <span id="prediction" class="sr-only" aria-live="polite"></span>
+        </figure>
+      </div>
+    </section>
+    <section class="demo wrap section" id="try" aria-labelledby="demo-title">
+      <div class="heading">
+        <div>
+          <h2 id="demo-title">试用完整工作台</h2>
+          <p>选一个场景，直接在下方操作。网页使用示例数据，不连接账号，不消耗额度。</p>
         </div>
-      </section>
-      <section id="try" class="demo">
-        <div class="section-head">
-          <div>
-            <h2>试用完整工作台</h2>
-            <p>
-              选一个起点，在下方直接操作。所有记录均为示例。
-            </p>
-          </div>
-          <a href="try.html" class="soft">独立打开 ↗</a>
-        </div>
-        <div id="journeys" role="group" aria-label="选择演示场景">
-          <button data-key="home" aria-pressed="true">用量总览</button
-          ><button data-key="chat">接续对话</button
-          ><button data-key="plan">定时留言</button
-          ><button data-key="auto">自动续跑</button
-          ><button data-key="agents">子代理</button
-          ><button data-key="access">外部接入</button>
-        </div>
-        <div class="hint" aria-live="polite">
-          点击分时柱查看会话，点「实时速率」查看最近生成的记录。
+        <a href="try.html" class="text-link open-demo">独立打开 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div id="journeys" role="group" aria-label="选择演示场景">
+          <button data-key="home" aria-pressed="true">用量总览</button>
+          <button data-key="chat" aria-pressed="false">接续对话</button>
+          <button data-key="plan" aria-pressed="false">定时留言</button>
+          <button data-key="auto" aria-pressed="false">自动续跑</button>
+          <button data-key="agents" aria-pressed="false">子代理</button>
+          <button data-key="access" aria-pressed="false">外部接入</button>
+      </div>
+      <div id="stage">
+        <div class="guide-bar">
+          <div class="hint" aria-live="polite">点击柱子查看这个时段的用量，或打开「实时用量」看速率变化。</div>
+          <div class="demo-tools"><button id="restart">重置示例</button><button id="expand" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg><span>展开体验</span></button></div>
         </div>
         <div id="screen">
-          <iframe
-            title="刻度互动工作台，模拟数据"
-            src="try.html"
-            loading="lazy"
-            referrerpolicy="no-referrer"
-          ></iframe>
+          <iframe title="刻度互动工作台，模拟数据" src="try.html?v=e869eba37c0a" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
-        <p class="terms">
-          网页只使用内存里的示例数据。回复由预设脚本生成。不会读取本机记录、调用模型、发送消息或启用后台。请勿输入真实密钥或隐私信息。
-        </p>
-      </section>
-      <section id="download">
-        <div class="section-head">
-          <div>
-            <h2>选择适合你的版本</h2>
-            <p>8.9 RC3 · 预发布版 · 支持 Windows 10 / 11 x64</p>
-            <a class="guide-link" href="guide.html">第一次使用？跟着图解走一遍 →</a>
-          </div>
-          <a
-            class="soft"
-            href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3"
-            >GitHub 发布记录 ↗</a
-          >
+      </div>
+      <div class="demo-foot"><span>示例回复由脚本生成，刷新后重置。请勿输入真实密钥或隐私信息。</span><a class="text-link open-demo" href="try.html">单独体验这一页 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+    </section>
+    <section id="download" class="download-block section">
+      <div class="wrap">
+        <div class="heading">
+          <div><h2>下载刻度</h2>
+          <p>8.9 RC3 预发布版 · Windows 10 / 11 x64 · 需要本机 Codex 和 WebView2</p></div>
+          <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3">查看更新记录 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        </div>
+        <div class="support" id="disclosure">
+          <strong>顺手支持刻度</strong>
+          <p>如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。</p>
         </div>
         <div class="choices">
           <article>
-            <span>01 &nbsp; / &nbsp; 日常使用</span>
-            <h3>Windows 免安装包</h3>
-            <p>
-              完整解压，进入 KEDU 文件夹，双击
-              KEDU.exe。请保留同目录的运行库。需要 Codex 和 WebView2。
-            </p>
-            <a
-              class="primary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip"
-              >下载 Windows ZIP ↓</a
-            >
+            <div class="choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-win"/></svg></div>
+            <div class="choice-body">
+              <h3>Windows 免安装版 <small>推荐</small></h3>
+              <p>全部解压，打开 <code>KEDU</code> 文件夹，双击 <code>KEDU.exe</code>。请保留同目录的其他文件。</p>
+              <div class="file">Windows-x64.zip <span>13.6 MB</span></div>
+              <div class="choice-actions">
+                <a class="btn primary" aria-label="GitHub 下载 Windows 免安装版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
+                <a class="btn outline pan" href="https://pan.quark.cn/s/438b7b6ae429" aria-label="夸克网盘下载 Windows 免安装版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              </div>
+              <a class="text-link" href="guide.html#win-1">图文安装指南 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </article>
           <article>
-            <span>02 &nbsp; / &nbsp; 自己构建</span>
-            <h3>源码与一键构建</h3>
-            <p>
-              解压后双击
-              Build-KEDU.bat。首次构建联网获取依赖，完成后自动打开结果目录。无需输入命令。
-            </p>
-            <a
-              class="secondary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip"
-              >下载源码 ZIP ↓</a
-            >
-          </article>
-          <article>
-            <span>03 &nbsp; / &nbsp; 离线体验</span>
-            <h3>单文件演示</h3>
-            <p>
-              在新版 Edge 或 Chrome
-              打开。无需安装、无需账号，适合分享给朋友。关闭页面后示例操作不再保留。
-            </p>
-            <a
-              class="secondary"
-              href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9-Interactive.html"
-              >下载演示 HTML ↓</a
-            >
+            <div class="choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div>
+            <div class="choice-body">
+              <h3>源码版</h3>
+              <p>想自己生成 EXE？下载并解压源码，双击 <code>Build-KEDU.bat</code>。首次构建需要联网，无需输入命令。</p>
+              <div class="file">Source.zip <span>950.6 KB</span></div>
+              <div class="choice-actions">
+                <a class="btn primary" aria-label="GitHub 下载源码版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
+                <a class="btn outline pan" href="https://pan.quark.cn/s/a70eed7bc798" aria-label="夸克网盘下载源码版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+              </div>
+              <a class="text-link" href="guide.html#build-1">一键构建指南 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
           </article>
         </div>
-      </section>
-      <section class="check" id="verify">
-        <div>
-          <h2>核对你下载的文件</h2>
-          <p>从 GitHub 或网盘下载后，选择原始 ZIP、演示 HTML，或解压出的
-            KEDU.exe、BridgeDesk.exe、Build-KEDU.bat。浏览器只在本机核对 SHA-256，不上传文件。</p>
-          <a class="soft" href="#help">遇到 Windows 提示或找不到 EXE ↓</a>
-        </div>
-        <div class="check-box">
-          <label class="picker"
-            >选择文件核对<input id="file" type="file" accept=".zip,.html,.exe,.bat"
-          /></label>
-          <a
-            class="reference"
-            href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt"
-            >下载校验清单 ↓</a
-          >
-          <p id="status" role="status">
-            等待选择文件。只核对文件内容是否与 8.9 RC3 相同。
-          </p>
-          <p id="next-action" hidden></p>
-        </div>
-      </section>
-      <section class="help" id="help" aria-labelledby="help-title">
-        <div>
-          <h2 id="help-title">卡在哪一步？</h2>
-          <p>本版没有发布者数字签名。看一下弹窗原文，选择你遇到的情况。</p>
-          <a class="soft" href="guide.html">分步实操指南 →</a>
-          <a class="soft manual" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md">文字版与故障处理 ↗</a>
-        </div>
-        <div class="solutions">
+        <div class="notice"><svg class="ic" aria-hidden="true"><use href="#i-verify"/></svg><span>本版暂未做发布者数字签名。下载后建议先<a href="#verify">核对文件</a>。遇到拦截或找不到 EXE，请看<a href="#help">分情况处理说明</a>。</span></div>
+        <section class="check" id="verify" aria-labelledby="verify-title">
+          <div>
+            <h3 id="verify-title">核对下载文件</h3>
+            <p>选择原始 ZIP 或解压出的 KEDU.exe、BridgeDesk.exe、Build-KEDU.bat。浏览器在本机计算 SHA-256，文件不会上传。</p>
+            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt">手动核对所需的校验清单 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+          </div>
+          <div class="check-box">
+            <label class="picker" for="file"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span>选择文件核对</span><input id="file" type="file" accept=".zip,.html,.exe,.bat"></label>
+            <div>
+              <p id="status" role="status">只核对文件内容是否与 8.9 RC3 发布版一致。</p>
+              <p id="next-action" hidden></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="help wrap section" id="help" aria-labelledby="help-title">
+      <div>
+        <h2 id="help-title">常见问题</h2>
+        <a class="text-link" href="guide.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>第一次使用刻度 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md">Windows 故障处理 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+      </div>
+      <div class="solutions">
           <details>
             <summary>只提示「不常下载」或「未知发布者」</summary>
             <p>确认来自本项目，浏览器只提示下载次数少时，可选「保留」。先<a href="#verify">核对文件</a>。一致且你信任来源，SmartScreen 只提示无法识别应用时，可点「更多信息 → 仍要运行」。没有这个选项，见下方的系统策略说明。</p>
@@ -243,16 +206,13 @@
             <p>点窗口右上角的 × 会收到托盘。右键托盘中的绿色 K 图标，选「退出工作台…」并确认。已启用的独立排班仍会工作，如需暂停投递，请先在用量总览点「暂停排班」。</p>
           </details>
         </div>
-      </section>
-      <footer>
-        <a class="brand" href="./"
-          ><img src="mark.svg" width="24" height="24" alt="" />刻度
-          <span>KEDU</span></a
-        ><span>独立开源项目，与 OpenAI 无隶属关系。</span
-        ><a href="https://github.com/misaka16180/kedu-desktop/blob/main/LICENSE"
-          >MIT 许可 ↗</a
-        >
-      </footer>
-    </main>
-  </body>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><a class="brand" href="#top"><img src="mark.svg" width="27" height="27" alt="">刻度 <span>KEDU</span></a><p>独立开源项目，与 OpenAI 无隶属关系。</p></div>
+      <nav aria-label="页脚"><a href="https://github.com/misaka16180/kedu-desktop">GitHub <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/misaka16180/kedu-desktop/issues">反馈问题 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/misaka16180/kedu-desktop/blob/main/LICENSE">MIT 许可 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></nav>
+    </div>
+  </footer>
+</body>
 </html>

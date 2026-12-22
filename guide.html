@@ -7,18 +7,23 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Windows 实操指南 · 刻度 KEDU</title>
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="guide.css">
-  <script defer src="guide.js"></script>
+  <meta name="theme-color" content="#f8faf5">
+  <script src="appearance.js?v=c7748e7c0337"></script>
+  <link rel="stylesheet" href="appearance.css?v=1abb930bf134">
+  <link rel="stylesheet" href="guide.css?v=1adae9b1edaa">
+  <script defer src="guide.js?v=7ff51b1b97a6"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="./"><img src="mark.svg" width="28" height="28" alt="">刻度 <b>KEDU</b></a>
+    <a class="brand" aria-label="返回刻度官网" href="./"><img src="mark.svg" width="28" height="28" alt="">刻度 <b>KEDU</b></a>
     <nav aria-label="相关页面">
       <a href="./#help">常见问题</a>
       <a href="try.html" target="_blank" rel="noopener">在线体验 ↗</a>
       <a href="https://github.com/misaka16180/kedu-desktop" target="_blank" rel="noopener">GitHub ↗</a>
+      <button type="button" data-palette aria-label="切换配色"></button>
     </nav>
   </header>
+  <div data-appearance hidden></div>
   <main>
     <div class="intro">
       <div><p class="meta">WINDOWS 10 / 11 &nbsp;·&nbsp; x64 &nbsp; / &nbsp; 8.9 RC3</p><h1>第一次使用刻度</h1></div>
