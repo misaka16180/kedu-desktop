@@ -85,7 +85,8 @@ class Registration:
         self.market = self.home / "kedu-bridge-plugin"
         self.engine = self.app / "Codex Bridge" / "engine"
         runtime = self.app / "runtime" / "python.exe"
-        self.python = runtime if runtime.is_file() else Path(sys.executable).resolve()
+        self.python = runtime if runtime.is_file() else Path(sys.executable).resolve().with_name("python.exe")
+        self.timeout = 40
 
     def files(self):
         """Only these four files belong in the local marketplace. Never copy an app/profile."""
@@ -108,7 +109,7 @@ class Registration:
         try:
             process = subprocess.run(
                 [str(self.cli), *args, "--json"], env=clean_env(self.home), cwd=self.home,
-                capture_output=True, timeout=40, creationflags=subprocess.CREATE_NO_WINDOW,
+                capture_output=True, timeout=self.timeout, creationflags=subprocess.CREATE_NO_WINDOW,
             )
         except subprocess.TimeoutExpired:
             raise Problem("Codex 未及时返回，结果待确认。请先选「检查」，不要重复安装。") from None
@@ -128,7 +129,7 @@ class Registration:
                   "同名插件源来自其他目录，已停止。请在 Codex 的插件管理中核对来源。")
         return cfg, market is not None, PLUGIN in plugins
 
-    def guard(self, cfg, installed):
+    def guard_local(self, cfg):
         for key, plugin in cfg.get("plugins", {}).items():
             if key != PLUGIN and key.split("@")[0] in ("codex-bridge", "kedu-bridge") and plugin.get("enabled", True):
                 raise Problem("已启用其他 Codex Bridge 插件。若现有桥接可用，无需补装。"
@@ -139,6 +140,9 @@ class Registration:
                     "/codex bridge/engine/mcp.py") for a in conf.get("args", []))
             ):
                 raise Problem("已有手动配置的 Bridge 服务。请保留现有接入，或先在 Codex 中处理重复配置。")
+
+    def guard(self, cfg, installed):
+        self.guard_local(cfg)
         servers = self.call("mcp", "list")
         rows = [row for row in servers if row.get("name") == SERVER]
         check(not rows or (installed and len(rows) == 1), "已有同名 MCP 服务，未覆盖。请核对现有插件及手动配置。")
@@ -150,6 +154,38 @@ class Registration:
                   and actual.get("env") == wanted["env"],
                   "已登记的 Bridge 指向其他程序。若已移动工作台，请先选「卸载」再安装。")
         return bool(rows and rows[0].get("enabled"))
+
+    def snapshot(self):
+        """No CLI, process probe, model, secrets or writes during workbench startup."""
+        cfg, registered, installed = self.state()
+        self.guard_local(cfg)
+        files = self.files()
+        if not registered and not installed:
+            if self.market.exists() or self.market.is_symlink():
+                self.verify_folder(files)
+            return "missing"
+        check(registered, "插件登记存在，但找不到本机插件源。请先核对 Codex 中的安装来源。")
+        self.verify_folder(files)
+        if not installed:
+            return "prepared"
+        version = read(HERE / "plugin.json")["version"]
+        check(len(version) < 60 and all(c in "0123456789.-rc" for c in version)
+              and version[0].isdigit() and version[-1].isdigit(), "插件版本异常，请重新解压刻度。")
+        cache = self.home / "plugins" / "cache" / MARKET / "codex-bridge" / version
+        for name in (MANIFEST, STDIO, LOGO):
+            path = cache / Path(name).relative_to("bridge")
+            check(path.is_file() and path.resolve() == path and path.read_bytes() == files[name],
+                  "Codex 的插件缓存与本版不符。请核对版本与工作台位置，勿重复安装。")
+        enabled = cfg["plugins"][PLUGIN].get("enabled")
+        check(type(enabled) is bool, "请在 Codex 的已安装插件中确认 Bridge 的开关状态。")
+        return "enabled" if enabled else "disabled"
+
+    def verify_available(self):
+        rows = self.call("plugin", "list", "--marketplace", MARKET, "--available").get("available", [])
+        check(any(row.get("pluginId") == PLUGIN and row.get("installed") is False
+                  and row.get("version") == read(HERE / "plugin.json")["version"]
+                  and same(row.get("source", {}).get("path"), self.market / "bridge") for row in rows),
+              "已登记插件源，但 Codex 尚未列出此版本。请核对 Codex 版本并重新检查。")
 
     def verify_folder(self, files, *, removing=False):
         check(self.market.is_dir() and regular(self.market), "插件源目录异常，已停止。请检查本机插件目录。")
@@ -229,7 +265,7 @@ class Registration:
             return False
         self.verify_folder(self.files())
         if not installed:
-            print("插件源已登记，插件尚未安装。可选「安装」继续，或选「卸载」移除本插件源。")
+            print("插件已准备，尚未启用。请在 Codex → 插件中选择「刻度 · Codex Bridge」安装，或在脚本中选 4 并确认。")
             return False
         check(registered, "插件源缺失，请先在 Codex 里核对安装状态。")
         check(cfg["plugins"][PLUGIN].get("enabled") is True,
@@ -240,7 +276,7 @@ class Registration:
         print("本次检查使用空白配置。现有会话的加载情况和外部接入状态请分别在 Codex、刻度中确认。")
         return True
 
-    def install(self):
+    def install(self, *, source_only=False):
         cfg, registered, installed = self.state()
         if installed:
             self.status()
@@ -256,6 +292,12 @@ class Registration:
                 check(result.get("marketplaceName") == MARKET and same(result.get("installedRoot"), self.market),
                       "注册的插件源与预期不一致，未继续安装。")
                 added = result.get("alreadyAdded") is False
+            if source_only:
+                self.verify_available()
+                check(self.snapshot() == "prepared", "安装状态已变化，请重新检查。")
+                print("插件已准备好，自检通过。请在 Codex → 插件 → 刻度 KEDU · 本机中手动安装并启用。")
+                print("若找不到插件，可再次打开此脚本，选 4 并确认安装和启用。")
+                return
             result = self.call("plugin", "add", PLUGIN)
             check(result.get("pluginId") == PLUGIN and same(result.get("installedPath"),
                   self.home / "plugins" / "cache" / MARKET / "codex-bridge" / read(HERE / "plugin.json")["version"]),
@@ -265,7 +307,7 @@ class Registration:
             # Roll back only a new, verified source with no plugin entry. An interrupted
             # add can already have succeeded. Never remove a previous registration.
             _, live, installed = self.state()
-            if not installed:
+            if not installed and not (source_only and live):
                 if added and live:
                     self.call("plugin", "marketplace", "remove", MARKET)
                 if created and not any(self.state()[1:]):
@@ -291,9 +333,43 @@ class Registration:
         print("已运行的会话可能仍在使用插件。停止投递请在刻度中暂停排班并停用外部接入。")
 
 
+def desktop(action, home):
+    """The caller supplies no command, target, profile or path via the UI."""
+    check(action in ("bridgeInfo", "bridgePrepare", "bridgeEnable", "bridgeCheck"), "未知的插件操作。")
+    check(home.is_absolute() and home.is_dir(), "请先启动 Codex 并核对配置目录。")
+    try:
+        cli = codex_exe()
+    except Problem:
+        cli = None
+    tool = Registration(HERE.parent, home, cli)
+    tool.timeout = 8
+    state = tool.snapshot()
+    if action != "bridgeInfo":
+        check(cli, "未找到 codex.exe。请先启动 Codex，或检查 Codex CLI 是否可用。")
+    verified = False
+    if action == "bridgePrepare":
+        check(state == "missing", "插件状态已改变，请先重新检测。")
+        tool.install(source_only=True)
+        state = tool.snapshot()
+    elif action == "bridgeEnable":
+        check(state == "prepared", "请先完成准备，并检查 Codex 是否已安装插件。")
+        tool.install()
+        state = tool.snapshot()
+        check(state == "enabled", "安装结果待确认，请重新检测。")
+        verified = True
+    elif action == "bridgeCheck":
+        if state == "enabled":
+            verified = tool.status()
+        elif state == "prepared":
+            tool.verify_available()
+        state = tool.snapshot()
+    return dict(state=state, verified=verified and state == "enabled", hasCli=bool(cli),
+                version=read(HERE / "plugin.json")["version"], app=str(tool.app), home=str(tool.home))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", nargs="?", choices=["install", "status", "remove"])
+    parser.add_argument("action", nargs="?", choices=["prepare", "install", "status", "remove"])
     parser.add_argument("--app", type=Path, default=HERE.parent, help="Folder containing KEDU.exe")
     args = parser.parse_args()
     action = args.action
@@ -305,13 +381,17 @@ def main():
     print("工作台    ", tool.app)
     print("Codex 配置", tool.home)
     if not action:
-        print("\n1  安装插件     2  检查     3  卸载插件     回车退出")
+        print("\n1  准备插件（不启用）    2  检查    3  卸载    4  安装并启用    回车退出")
         print("安装后，Codex 加载插件时可恢复已启用的接入和排班。请先核对上面的目录。")
         choice = input("\n请选择  ").strip()
         if not choice:
             return 0
-        action = {"1": "install", "2": "status", "3": "remove"}.get(choice)
-        check(action, "请选择 1、2 或 3。")
+        action = {"1": "prepare", "2": "status", "3": "remove", "4": "install"}.get(choice)
+        check(action, "请选择 1、2、3 或 4。")
+        if action == "install":
+            print("Codex 会安装并启用 Bridge。加载后可以恢复你已经开启的接入和排班。")
+            if input("确认安装并启用？输入 Y 继续  ").strip().lower() != "y":
+                return 0
         if action == "remove":
             print("只移除本插件，不撤销授权、不暂停排班。")
             if input("确认卸载？输入 Y 继续  ").strip().lower() != "y":
@@ -319,7 +399,10 @@ def main():
     print("\n正在处理…", flush=True)
     if action == "status":
         return 0 if tool.status() else 2
-    getattr(tool, action)()
+    if action == "prepare":
+        tool.install(source_only=True)
+    else:
+        getattr(tool, action)()
     return 0
 
 

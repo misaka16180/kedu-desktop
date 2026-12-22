@@ -104,13 +104,13 @@ nav {
   gap: 2px;
 }
 .navrow button {
-  min-height: clamp(30px, 4.4vh, 42px);
+  min-height: clamp(29px, calc((100vh - 298px) / 15), 42px);
   padding: 5px 12px;
   gap: 11px;
   border-radius: 7px;
 }
 .navline {
-  margin: 8px 6px;
+  margin: 6px 6px;
 }
 .nr-plan {
   order: 0;

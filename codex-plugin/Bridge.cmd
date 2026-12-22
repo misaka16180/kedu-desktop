@@ -27,7 +27,7 @@ if not exist "%~dp1runtime\python.exe" goto missing
 set "result=%errorlevel%"
 goto end
 :missing
-echo 请先完整解压刻度和插件两个 ZIP，再把 KEDU.exe 拖到 Bridge.cmd 上。
+echo 请完整解压刻度，保留 codex-plugin 文件夹，再双击其中的 Bridge.cmd。
 :end
 popd
 echo.

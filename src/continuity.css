@@ -1,0 +1,60 @@
+.dashboard .next.continuity {
+  border-color: color-mix(in srgb, var(--positive) 22%, var(--line));
+  background: linear-gradient(115deg, var(--paper) 28%, color-mix(in srgb, var(--active) 54%, var(--paper)));
+  gap: 12px;
+}
+.continuity .feature {
+  margin-block: -6px;
+}
+.continuity .feature span {
+  line-height: 1.6;
+}
+.continuityJob {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 10px 12px;
+  gap: 12px;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.continuityJob:hover {
+  border-color: var(--positive);
+}
+.continuityJob .trim {
+  display: block;
+}
+.continuityJob small {
+  margin-top: 3px;
+}
+.continuityJob .counter {
+  font-size: clamp(18px, 1.8vw, 26px);
+  font-variant-numeric: tabular-nums;
+}
+.continuityLinks {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  gap: 4px 14px;
+}
+.continuityLinks .btn {
+  padding-inline: 0;
+  font-size: 12px;
+}
+.continuityJob .grow {
+  min-width: 0;
+}
+.continuity .continuityLinks .btn.link {
+  padding-inline: 2px;
+}
+
+.bridgeGuide p, .bridgeGuide ol { margin: 0; line-height: 1.75; }
+.bridgeGuide summary { cursor: pointer; font-weight: 600; color: var(--blue); line-height: 1.65; }
+.bridgeGuide .guideBody { padding-top: 10px; gap: 10px; }
+.bridgeGuide ol { padding-left: 1.45em; }
+.bridgeGuide li + li { margin-top: 5px; }
+.bridgeGuide li::marker { color: var(--positive); font-weight: 700; }
+.bridgeGuide b { font-weight: 600; }
+.bridgeGuide .guideBody, .continuity .feature .grow { min-width: 0; overflow-wrap: anywhere; }
+.continuity .feature span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }

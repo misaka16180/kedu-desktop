@@ -15,10 +15,10 @@ from bridge_core import Problem
 from doorbell import Bell
 from subscription_feed import SubscriptionFeed
 from subscription_http import PAGE, LICENSE
-ROUTES=('home','auto','plan','jobs','usage','chat','agents','access','settings','restore','mini','requests','realtime')
+ROUTES=('home','auto','plan','jobs','usage','chat','agents','access','settings','restore','mini','requests','realtime','activity')
 OPS={
  'source':set('status connect refresh auto clear'.split()),
- 'desk':set('sourceLicense subscriptionGuide overview timeline control list pin history send delivery state switch bind remove rotate key web agents tree childHistory simulate routeCreate routeEdit routeKey routeSwitch routeRemove dmView dmSend dmCancel dmNudge childRequestInfo childPreview childRequest childRequestStatus'.split()),
+ 'desk':set('bridgeInfo bridgePrepare bridgeEnable bridgeCheck bridgeFolder sourceLicense subscriptionGuide overview timeline control list pin history send delivery state switch bind remove rotate key web agents tree childHistory simulate routeCreate routeEdit routeKey routeSwitch routeRemove dmView dmSend dmCancel dmNudge childRequestInfo childPreview childRequest childRequestStatus'.split()),
  'plan':set('ccfeed pulse ledger sync readMeter scan board review activity meter sampleInterval jobs rules configure save change default receipt diagnostic adopt tokens open openUsage radar radarLocal pauseAll'.split())}
 
 def activate(root,index,lock):
@@ -64,6 +64,40 @@ def close_host_input(stream):
                 and getattr(exc,'winerror',None) not in (109,232,233)):
             raise
 
+_bridge_gate=threading.Lock()
+
+def plugin_request(op,data):
+    """Only local registration metadata at startup. Never take paths or CLI flags from the page."""
+    import importlib.util
+    if op in ('bridgePrepare','bridgeEnable'):
+        if set(data)!={'confirmed'} or data['confirmed'] is not True:
+            raise Problem('请先确认本次插件操作。')
+    elif data or op not in ('bridgeInfo','bridgeCheck'):
+        raise Problem('插件检测无需参数。')
+    if not _bridge_gate.acquire(blocking=False):
+        raise Problem('上一项插件操作尚未结束，请稍后检查。')
+    try:
+        path=ROOT.parent/'codex-plugin'/'manage.py'
+        if not path.is_file() or path.resolve()!=path:
+            if op=='bridgeInfo':return dict(state='incomplete',message='未找到随附的 Bridge。请重新完整解压刻度，保留 codex-plugin 文件夹。')
+            raise Problem('未找到随附的 Bridge，请完整解压刻度。')
+        spec=importlib.util.spec_from_file_location('_kedu_bridge_manager',path)
+        manager=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(manager)
+        home=Path(os.getenv('CODEX_HOME') or Path.home()/'.codex')
+        try:
+            return manager.desktop(op,home)
+        except manager.Problem as e:
+            if op=='bridgeInfo':return dict(state='blocked',message=str(e))
+            raise Problem(str(e)) from None
+    except Problem:raise
+    except Exception:
+        msg='无法核对插件，请检查 Codex 配置、刻度文件和版本，再重新检测。'
+        if op=='bridgeInfo':return dict(state='unavailable',message=msg)
+        raise Problem(msg) from None
+    finally:
+        _bridge_gate.release()
+
 class Application:
     def __init__(self,root):
         self.root=root
@@ -77,6 +111,17 @@ class Application:
     def dispatch(self,ns,op,data):
         if not isinstance(data,dict) or op not in OPS.get(ns,()):raise Problem('操作不受支持。')
         if ns=='source':return self.feed.handle(op,data)
+        if ns=='desk' and op in ('bridgeInfo','bridgeCheck','bridgePrepare','bridgeEnable'):
+            return plugin_request(op,data)
+        if ns=='desk' and op=='bridgeFolder':
+            if data:raise Problem('只能打开本版附带的插件文件夹。')
+            path=ROOT.parent/'codex-plugin'
+            try:
+                if path.resolve()!=path or not (path/'Bridge.cmd').is_file():
+                    raise Problem('未找到插件。请完整解压新版刻度，保留 codex-plugin 文件夹。')
+                os.startfile(str(path))
+            except OSError:raise Problem('请在刻度主目录中打开 codex-plugin 文件夹。')
+            return True
         if ns=='desk' and op in ('subscriptionGuide','sourceLicense'):
             if data:raise Problem('只接受固定的订阅参考页面。')
             try:os.startfile(PAGE if op=='subscriptionGuide' else LICENSE)
@@ -167,7 +212,7 @@ def main():
             raise InstanceBusy from exc
     try:
         app=Application(root)
-        try:app.run(ROUTES.index('home' if name=='restore' else name),quiet)
+        try:app.run(ROUTES.index('activity' if name=='restore' else name),quiet)
         except Exception as exc:
             if app.ready:raise DesktopFailure from exc
             raise

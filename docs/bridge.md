@@ -4,23 +4,33 @@ Bridge 是刻度连接已有会话和代理收件箱的组件。会话名称可�
 
 ## Codex 桥接插件
 
-**[下载插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Codex-Bridge.zip)**　·　[安装、检查与卸载](../codex-plugin/README.md)　·　[查看 MCP 源码](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
+**每个 RC4 桌面包都附带插件。** 在 **续跑中心 → 配置 Bridge 插件** 可以查看本机状态。若使用源码版，请先构建，再到生成的 KEDU 目录操作。
 
 | 想做什么 | 需要什么 |
 | --- | --- |
-| 查看用量、管理已有会话或设置排班 | 打开刻度工作台即可 |
-| 让外部程序给已有主会话发消息 | 在工作台开启对应接入，保持工作台或已加载的桥接服务可用 |
-| 让 Codex 加载消息桥、让已指派的子代理领取和回复消息 | 安装本插件，或使用下方的手动 MCP 配置，二选一 |
+| 主会话因额度或网络中断后继续 | 在刻度保存续跑规则，确认后台监听。无需注册插件。 |
+| 让外部程序给已有主会话发消息 | 在工作台按目标开启接入，保持工作台或已加载的桥接服务可用。 |
+| 让 Codex 加载消息桥、让已指派的子代理领取和回复消息 | 安装本插件，或使用下方的手动 MCP 配置，二选一。 |
 
-**已经下载了 8.9 RC3**　保留原来的工作台。将插件 ZIP 解压，打开 **codex-plugin → Bridge.cmd**，选择平时用的 **KEDU.exe**，核对目录后输入 **1**。再次打开脚本，输入 **2** 可以在空白配置中自检。已有可用的旧插件时无需重复安装。
+### 让 Codex 加载插件
 
-**从当前主分支构建**　生成的 Windows 目录已带有 **codex-plugin** 文件夹。双击其中的 **Bridge.cmd** 即可，构建时不会自动注册。
+1. **准备**　固定工作台位置。点「自动准备插件」，核对目录后确认。插件源会添加到 Codex，等待你手动启用。
 
-**核对插件文件**　插件是单独发布的补充包，原始 8.9 RC3 清单仍用于核对原有文件。可在[官网选择插件 ZIP 核对](https://misaka16180.github.io/kedu-desktop/#verify)，或对照以下 SHA-256。
+   ![工作台中检测到未安装](bridge-guide.png)
 
-```text
-16f62f794e12ea6a3459098e0b0977c52ff1a50b93a822cfa3118a591c270632  Kedu-8.9.0-rc.3-Codex-Bridge.zip
-```
+2. **启用**　打开 Codex 的「插件」，在「刻度 KEDU · 本机」找到「刻度 · Codex Bridge」并安装。也可以在刻度里点「手动安装并启用」，核对后确认。任选一种。加载后可能恢复已开启的排班和接入。
+
+   ![两种手动启用方式](bridge-activate.png)
+
+3. **核对**　回到刻度，点「重新检测」或「运行自检」。如已停用，请在 Codex 的「插件 → 已安装」打开开关。旧会话未加载工具时，保存手头工作再重开 Codex。
+
+   ![在空白配置中检查工具](bridge-verified.png)
+
+也可在 **codex-plugin → Bridge.cmd** 手动操作。选 **1** 只准备，选 **4** 再输入 **Y** 安装并启用，选 **2** 检查。已有可用插件无需重复安装。
+
+[插件配置图解](https://misaka16180.github.io/kedu-desktop/guide.html#bridge-1) · [安装、检查与卸载](../codex-plugin/README.md) · [查看 MCP 源码](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
+
+**单独补齐文件**　下载 [RC4 插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Codex-Bridge.zip)，在[官网核对](https://misaka16180.github.io/kedu-desktop/#verify)或使用[校验清单](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/SHA256SUMS.txt)。单独安装时请选同版本的 KEDU.exe。旧版使用[对应版本的发行附件](https://github.com/misaka16180/kedu-desktop/releases)。
 
 ## 按需要授权
 

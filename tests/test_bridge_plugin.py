@@ -114,3 +114,34 @@ class PluginManager(unittest.TestCase):
 
     def test_lost_success_response_keeps_registration(self):
         self.simulate_interrupted_add(True)
+
+    def test_first_launch_is_read_only(self):
+        with patch.object(self.tool, "call") as call:
+            self.assertEqual(self.tool.snapshot(), "missing")
+            self.assertFalse(self.cfg.exists())
+            self.assertFalse(self.tool.market.exists())
+            self.cfg.write_text('[plugins."codex-bridge@old"]\nenabled=true\n', "utf8")
+            with self.assertRaisesRegex(plugin.Problem, "其他 Codex Bridge"):
+                self.tool.snapshot()
+            call.assert_not_called()
+
+    def test_stale_or_modified_cache_is_not_enabled(self):
+        files = self.tool.files()
+        self.tool.stage(files)
+        self.cfg.write_text("[marketplaces.kedu-local]\nsource_type='local'\nsource="
+                            + json.dumps(str(self.tool.market)) + "\n", "utf8")
+        self.assertEqual(self.tool.snapshot(), "prepared")
+        with self.cfg.open("a", encoding="utf8") as f:
+            f.write('[plugins."codex-bridge@kedu-local"]\nenabled=true\n')
+        with self.assertRaisesRegex(plugin.Problem, "缓存"):
+            self.tool.snapshot()
+        version = json.loads(files[plugin.MANIFEST])["version"]
+        cache = self.home / "plugins/cache/kedu-local/codex-bridge" / version
+        for filename in (plugin.MANIFEST, plugin.STDIO, plugin.LOGO):
+            path = cache / Path(filename).relative_to("bridge")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(files[filename])
+        self.assertEqual(self.tool.snapshot(), "enabled")
+        (cache / ".mcp.json").write_bytes(b"{}")
+        with self.assertRaisesRegex(plugin.Problem, "缓存"):
+            self.tool.snapshot()

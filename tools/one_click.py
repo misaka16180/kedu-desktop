@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
+from http.client import IncompleteRead
 from pathlib import Path
 from urllib.request import urlopen
 from zipfile import ZipFile
@@ -20,25 +22,51 @@ DIGEST = "57f71ab3652e797d84acddc79c81cc9ff1c6ddb2a1974cdb83f00fee9bff4c73"
 SIZE = 37304352
 
 
+def download_progress(stream):
+    data = bytearray()
+    start = last = time.monotonic()
+    next_report = 0
+    while len(data) <= SIZE:
+        chunk = stream.read1(min(128 * 1024, SIZE + 1 - len(data)))
+        if not chunk:
+            break
+        data.extend(chunk)
+        now = time.monotonic()
+        if len(data) > SIZE:
+            raise ValueError("Node.js 文件大小异常，未解压。请核对下载来源。")
+        if now - start > 600:
+            raise RuntimeError("下载超过 10 分钟。请检查能否访问 nodejs.org，或按说明提供本地缓存。")
+        if now - last >= 5 or len(data) >= next_report or len(data) == SIZE:
+            print(f"        {len(data)/SIZE:5.1%}   {len(data)/1e6:.1f} / {SIZE/1e6:.1f} MB", flush=True)
+            last = now
+            next_report = len(data) + SIZE // 10
+    return data
+
+
 def prepare_node(folder):
     name = NODE + ".zip"
     cached = ROOT/".build"/name
     blob = None
     if cached.exists():
+        print("        正在核验本地 Node.js 压缩包。", flush=True)
         with cached.open("rb") as f:
             blob = f.read(SIZE+1)
     else:
         for attempt in range(2):
+            print(f"        正在从 nodejs.org 下载 Node.js（{SIZE/1e6:.1f} MB），第 {attempt+1} 次尝试。", flush=True)
             try:
-                with urlopen("https://nodejs.org/dist/v24.19.0/"+name, timeout=120) as f:
-                    blob = f.read(SIZE+1)
+                with urlopen("https://nodejs.org/dist/v24.19.0/"+name, timeout=30) as f:
+                    blob = download_progress(f)
                 if len(blob) == SIZE:
                     break
-            except OSError:
-                if attempt:
-                    raise
+            except (OSError, IncompleteRead):
+                pass
+            if attempt:
+                raise RuntimeError("Node.js 下载未完成。请检查网络后重试，或按 docs/windows.md 的步骤使用本地缓存。")
+            print("        下载中断，正在重试…", flush=True)
     if not blob or len(blob) != SIZE or hashlib.sha256(blob).hexdigest() != DIGEST:
         raise ValueError("Node.js 文件校验失败，请检查网络或本地缓存。")
+    print("        Node.js 校验通过，正在解压。", flush=True)
     archive = folder/name
     archive.write_bytes(blob)
     with ZipFile(archive) as z:

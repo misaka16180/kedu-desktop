@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useLayoutEffect } from "react";
+import { BridgePrompt } from "./bridge";
 import {
   Pin,
   MessagesSquare,
@@ -1060,7 +1061,7 @@ export function Agents() {
         <>
           <Directory current={t} pick={T} />
           <div className="masterFoot">
-            <small>按主会话查看</small>
+            <Button variant="link" onClick={() => a.go("settings", { bridge: true })}>Bridge · {a.bridge.label}</Button>
             <Button onClick={() => a.go("access", { tab: "agent" })}>
               接待入口 · {r.value?.routes.length ?? "—"}
             </Button>
@@ -1080,7 +1081,7 @@ export function Agents() {
           defaults={r.value.defaults}
         />
       ) : (
-        <Empty>选择主会话，查看或创建直属子代理</Empty>
+        <Empty action={<BridgePrompt />}>选择主会话，查看或创建直属子代理</Empty>
       )}
     </Split>
   );

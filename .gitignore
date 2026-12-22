@@ -44,6 +44,11 @@ settings.local.json
 *.trace
 *.png
 !/docs/overview.png
+!/docs/resume.png
+!/docs/first-rule.png
+!/docs/bridge-guide.png
+!/docs/bridge-activate.png
+!/docs/bridge-verified.png
 !/docs/conversations.png
 !/docs/rules.png
 !/docs/quit-confirm.png

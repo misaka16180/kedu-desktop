@@ -1,18 +1,18 @@
 const pages = {
-  home: "用量总览",
-  realtime: "实时用量",
-  requests: "请求日志",
-  hours: "时段分析",
-  sessions: "会话用量",
-  models: "模型与渠道",
-  usage: "额度预测",
-  activity: "排班动态",
+  activity: "续跑中心",
   auto: "自动续跑",
   jobs: "任务记录",
   plan: "新建排班",
   chat: "会话",
   agents: "子代理",
   access: "外部接入",
+  usage: "额度预测",
+  home: "用量总览",
+  realtime: "实时用量",
+  sessions: "会话用量",
+  requests: "请求日志",
+  hours: "时段分析",
+  models: "模型与渠道",
   settings: "设置",
 };
 const nav = document.querySelectorAll("#tour [data-page]");
@@ -62,7 +62,7 @@ new MutationObserver(markActive).observe(document.getElementById("root"), {
   attributeFilter: ["aria-current"],
 });
 const hash = location.hash.slice(1);
-if (Object.hasOwn(pages, hash) && hash !== "home") {
+if (Object.hasOwn(pages, hash) && hash !== "activity") {
   let attempts = 0;
   const enter = () => {
     if (

@@ -1,50 +1,70 @@
 # 刻度 KEDU
 
-**Codex 会话与用量工作台** · Windows x64 · 8.9.0-rc.3
+**Codex 自动续跑与会话助手** · Windows 10 / 11 x64 · MIT · 8.9 RC4
 
-看清还剩多少额度，找到需要接手的会话，让符合规则的中断任务在原会话里继续。
+最初做刻度，只是想睡个好觉。哪怕 Codex 半夜才恢复额度，我也不用爬起来发那句「继续」。
 
-[**刻度官网**](https://misaka16180.github.io/kedu-desktop/)　·　[**在线体验工作台**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载与安装**](https://misaka16180.github.io/kedu-desktop/#download)　·　[**版本说明**](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3)
+当 Codex 因额度不足或网络故障中断，刻度会根据你保存的规则核对条件，给**原会话**发一条消息，再跟踪它有没有开始新轮次。还能预测额度、预约消息，或把工作交给直属子代理。
 
-打开网页即可试用，无需注册、下载文件或连接 Codex。首次访问默认使用深色，可以切换到浅色，或在右上角选择跟随系统。官网、演示和指南共用配色偏好。浏览器只记住你选的配色和是否还需要显示「作者有话说」。
+[**在线体验续跑中心**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**从零设置一条规则**](https://misaka16180.github.io/kedu-desktop/try.html#setup)　·　[**下载刻度**](https://misaka16180.github.io/kedu-desktop/#download)　·　[**续跑图解**](https://misaka16180.github.io/kedu-desktop/guide.html#resume-1)　·　[**官网**](https://misaka16180.github.io/kedu-desktop/)
+
+![刻度续跑中心，等待网络恢复的主会话、下次核验时间和后台状态](docs/resume.png)
+
+## 先让一条会话自动继续
+
+1. **选会话**　完整解压后双击 **KEDU.exe**。在 **续跑中心 → 设置自动续跑** 选「只保护一条已有主会话」，核对标题和会话 ID。
+2. **选条件**　勾选额度恢复或网络中断，点「生成单会话草稿」。默认消息是「继续」，可自定义门槛、消息和随机等待。
+3. **看范围**　点 **核对并保存 → 确认保存**。回到续跑中心，确认正在监听、范围正确。保持电脑唤醒，Codex 可用。默认关闭，单独使用续跑无需安装插件。
+4. **查结果**　在任务记录看下次核验时间、是否入队、是否出现对应轮次。已入队时先查原回执。结束后仍需回原会话确认结果。
+
+> **会话已经中断了？** 新规则不会批量重放历史消息。在 **自动续跑 → 已中断** 核对原会话，符合条件时可选「接管这一次中断」。条件已经满足时，确认后可能立即投递。
+>
+> 自动发送可能消耗额度并执行工具。正常结束、用户取消和仍在重连的会话不会触发自动续跑。每个中断只尝试一次，同会话 30 分钟内最多一次，本机 24 小时最多 12 次。
+
+## 下载和安装
 
 | 选择一个版本 | GitHub | 夸克网盘 | 解压后打开 |
 | --- | --- | --- | --- |
-| **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
-| **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
+| **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
+| **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
 
 如果你也用夸克，欢迎转存后下载。符合平台规则时，我可能获得一小笔推广收益。你的支持是我持续更新刻度的最大动力。GitHub 也能直接下载，选你方便的就好。
 
-从网盘下载时，请进入中文文件夹，选择里面的 ZIP。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
+从网盘下载时，请进入中文文件夹，选文件名带 **rc.4** 的 ZIP。若只看到旧版，请用 GitHub 获取本版。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
 
-**[Codex 桥接插件](codex-plugin/README.md) · 可选**　想让 Codex 加载消息桥、供子代理收件和回复？[单独下载插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Codex-Bridge.zip)，解压后双击 **Bridge.cmd**。已有 8.9 RC3 无需重装，只看用量也无需安装插件。[查看 MCP 源码](Codex%20Bridge/engine/mcp.py)
+**两个版本均随附 Codex Bridge 插件。** 让 Codex 加载消息桥或让子代理领取和回复消息时，点 **续跑中心 → 配置 Bridge 插件 → 自动准备插件**。随后到 Codex 插件页安装，或在刻度里手动确认安装并启用。回到刻度即可自检。已有可用接入无需重复安装。
 
-[**Windows 实操图解**](https://misaka16180.github.io/kedu-desktop/guide.html) · [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [开发者本地演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
+[在线演练安装](https://misaka16180.github.io/kedu-desktop/try.html#settings)　·　[插件图解](https://misaka16180.github.io/kedu-desktop/guide.html#bridge-1)　·　[插件注册工具](codex-plugin/README.md)　·　[MCP 源码](Codex%20Bridge/engine/mcp.py)　·　[单独下载同版插件](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Codex-Bridge.zip)　·　[版本说明](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.4)
 
-> 项目自有代码采用 [MIT](LICENSE) 许可。图片和演示使用虚构记录。刻度是独立项目，与 OpenAI、CC Switch 或 ModelDial 无隶属关系。
+[**Windows 实操图解**](https://misaka16180.github.io/kedu-desktop/guide.html) · [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
 
-![刻度工作台用量总览，显示示例套餐、可用时长、分时统计和实时波形](docs/overview.png)
+## 还可以做什么
 
-## 从一个会话开始
-
-1. **找到原会话**　按 Ctrl+K 搜索标题或会话 ID，核对目标后查看对话、事件和队列。需要协作时，在原会话选取直属子代理。
-2. **判断何时继续**　总览按账号实际提供的周期展示余量。柱形图用于比较时段，波形用于观察最近变化。点击图表查看对应会话和用量。
-3. **安排下一条消息**　选定接收会话、时间、额度条件和消息内容。自动续跑可按会话覆盖全局规则，支持额度恢复、网络中断和随机等待。
-4. **确认结果**　在任务记录里检查消息是否入队、是否出现对应轮次。已入队不保证会话已启动，轮次结束也不能证明文件已交付或外部操作成功。
+| 场景 | 在刻度里操作 |
+| --- | --- |
+| [给已有会话发消息](https://misaka16180.github.io/kedu-desktop/try.html#chat) | 按 Ctrl+K 查找会话，核对目标，查看历史、队列和回执。 |
+| [定时留言](https://misaka16180.github.io/kedu-desktop/try.html#plan) | 给没有中断的会话指定时间、额度条件和消息。 |
+| [给子代理发消息](https://misaka16180.github.io/kedu-desktop/try.html#agents) | 从已有主会话选择直属子代理。桌面信箱支持答复，外部接入可按规则转交。 |
+| [预估还能用多久](https://misaka16180.github.io/kedu-desktop/try.html#usage) | 按账号实际提供的周期估算用量。续跑核验使用最新可用数据，预测只作参考。 |
+| [查找用量高的会话](https://misaka16180.github.io/kedu-desktop/try.html#home) | 看实时速率、分时统计、缓存命中率、用量占比和成本估算。 |
 
 <details>
-<summary>查看会话和自动续跑界面</summary>
+<summary>查看单会话配置、会话与用量截图</summary>
 
-![同一工作台中的已有会话与队列](docs/conversations.png)
+![选中一条主会话并设置触发条件](docs/first-rule.png)
 
-![全局规则与会话级续跑设置](docs/rules.png)
+![已有会话与队列](docs/conversations.png)
+
+![额度余量、分时统计和实时波形](docs/overview.png)
 
 </details>
 
-## 第一次使用
+项目自有代码采用 [MIT](LICENSE) 许可。刻度是独立项目，与 OpenAI、CC Switch 或 ModelDial 无隶属关系。网页演示仅使用虚构数据，浏览器只记住配色和作者留言偏好，不连接 Codex 账号。
+
+## 运行前须知
 
 - **先试再装**　打开[采访短片示例](https://misaka16180.github.io/kedu-desktop/try.html#chat)，在会话里发「继续」，再点「查回执」。所有记录和回复都来自浏览器中的演示脚本。不会连接账号、调用模型或真的发出消息。
-- **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3) 获取 Windows ZIP。当前未做发布者数字签名。仅遇到未知应用提醒时，核对一致且信任来源可选择「更多信息 → 仍要运行」。不想用预编译文件就[双击构建](docs/windows.md#build)。文件被隔离或删除？查看[保护历史与误报处理](docs/windows.md)。
+- **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.4) 获取 Windows ZIP。当前未做发布者数字签名。仅遇到未知应用提醒时，核对一致且信任来源可选择「更多信息 → 仍要运行」。不想用预编译文件就[双击构建](docs/windows.md#build)。文件被隔离或删除？查看[保护历史与误报处理](docs/windows.md)。
 - **自行编译**　完整解压 Source ZIP，双击根目录的 **Build-KEDU.bat**。首次联网获取并校验构建工具。完成后打开「构建结果」，里面有 KEDU.exe 所在的完整文件夹和免安装 ZIP。
 
 ### 启动
@@ -86,7 +106,7 @@ npm run build
 - 本版把新设置、排班和绑定放在 `%CODEX_HOME%\kedu-desktop`，未设 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\kedu-desktop`。不迁移旧版 Bridge 数据。工作台仍连接所选 Codex 环境，**能向该环境的真实会话投递消息**。请勿让两个版本同时守护同一会话。
 - 默认为未绑定状态。普通用量查看无需启用 Bridge 接口或安装 CC Switch。只有需要外部程序或子代理收件时才配置 [本机接入](docs/bridge.md)。
 - 自动续跑会按已保存规则追加消息，默认文案为「继续」，可能产生用量并触发工具操作。重要写入、购买或发布任务应由用户检查后再继续。
-- **收起和退出**　点 **×** 会收进[系统托盘](https://misaka16180.github.io/kedu-desktop/guide.html#win-5)。左键单击刻度图标恢复窗口，右键打开退出菜单。**退出后独立排班仍会运行**，要暂停投递，请先在 **用量总览 → 暂停排班** 确认。
+- **收起和退出**　点 **×** 会收进[系统托盘](https://misaka16180.github.io/kedu-desktop/guide.html#win-5)。左键单击刻度图标恢复窗口，右键打开退出菜单。**退出后独立排班仍会运行**，要暂停投递，请先在 **续跑中心 → 暂停排班** 确认。
 
 ## 如何理解数字
 

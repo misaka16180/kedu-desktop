@@ -69,9 +69,11 @@ const frame = $("iframe");
 $("#restart").onclick = () => {
   requested = "";
   frame.src = frame.getAttribute("src");
-  markJourney("home");
+  markJourney("activity");
 };
 const tips = {
+  activity: "点倒计时查看下次核验，或打开「续跑规则」查看哪些会话受保护。",
+  jobs: "选中一条任务，核对入队、启动和回复记录。",
   home: "点击柱子查看这个时段的用量，或打开「实时用量」看速率变化。",
   chat: "在「把采访剪成一分钟短片」里发送「继续」，再点「查回执」，看看接下来怎么剪。",
   plan: "选一个会话，设置时间和内容，保存后在「任务记录」中试着暂停或撤销。",
@@ -92,8 +94,7 @@ function markJourney(key) {
       hours: "home",
       models: "home",
       usage: "home",
-      activity: "plan",
-      jobs: "plan",
+
     }[key] || key;
   for (const s of journeys) s.setAttribute("aria-pressed", String(s.dataset.key === group));
   $(".hint").textContent = tips[key] || "可在工作台里切换功能，或在这里选一个新的体验场景。";
@@ -122,7 +123,7 @@ frame.addEventListener("load", () => {
 addEventListener("kedu-appearance", syncTheme);
 const btnExpand = $("#expand"),
   stage = $("#stage");
-const others = $$(".mast, .hero, .demo > :not(#stage), .download-block, .help, footer, .skip");
+const others = $$(".mast, .hero, .demo > :not(#stage), .download-block, .firstSteps, .help, footer, .skip");
 function expand(on) {
   stage.classList.toggle("wide", on);
   document.documentElement.classList.toggle("no-scroll", on);

@@ -326,6 +326,17 @@ const jobs = [
   due: at + diff,
   expires: at + diff + 28800,
 }));
+// A separate URL offers a blank account without disturbing the active example.
+const firstRun = location.hash === "#setup";
+if (firstRun) {
+  Object.assign(rules, {
+    enabled: false, network: false, quota: false, version: "", status: "",
+    minWeek: 0, wakeStalled: false, spread: [],
+  });
+  jobs.length = 0;
+}
+const allowedInDemo = (p, target) =>
+  p.enabled && (p.overrides?.[target.id]?.[target.cause] ?? p[target.cause]);
 let next = 0,
   preset = "继续",
   follows = false,
@@ -363,8 +374,8 @@ function board() {
     queue: {
       held: rules.held,
       spacing: true,
-      worker: !rules.held,
-      workerInfo: rules.held ? null : { ...proc, pid: 24806 },
+      worker: !rules.held && (rules.enabled || !!active.length),
+      workerInfo: rules.held || (!rules.enabled && !active.length) ? null : { ...proc, pid: 24806 },
       watch: rules.enabled && !rules.held,
       counts: Object.fromEntries(
         [...new Set(jobs.map((j) => j.state))].map((s) => [
@@ -523,16 +534,73 @@ function jobFor(t, x) {
     note: "演示排班，等待核验",
   };
 }
-function processDue() {
+// Keep each stage visible across the workbench's 8–12 second refreshes.
+// Only the seeded interruption uses staged receipts. No background timers.
+const demoResume = jobs.find((j) => j.key === "example0");
+function advanceResume(j, now) {
+  const thread = find(j.target.id);
+  if (!thread?.cause || thread.turn !== j.target.turn || queue.get(thread.id)?.length) {
+    Object.assign(j, {
+      state: "skipped",
+      updated: now,
+      checkAt: null,
+      note: "原会话已有新消息，已跳过自动续跑。",
+    });
+    return;
+  }
+  if (!j.queuedAt) {
+    Object.assign(j, {
+      state: "queued",
+      queuedAt: now,
+      updated: now,
+      checkAt: now + 12,
+      note: "已入队，等待原会话启动新轮次。",
+    });
+  } else if (!j.turnStartedAt) {
+    if (now < j.checkAt) return;
+    Object.assign(j, {
+      state: "seen",
+      turnId: "demo-" + j.key,
+      turnStartedAt: now,
+      updated: now,
+      checkAt: null,
+      note: "已启动，等待示例会话回复。",
+    });
+  } else if (now >= j.turnStartedAt + 12) {
+    Object.assign(j, {
+      state: "completed",
+      activityAt: now,
+      updated: now,
+      note: "已收到回复，可在原会话查看示例内容。",
+    });
+    replyTo(thread.id, [{ type: "text", text: j.text }]);
+    thread.turn = j.turnId;
+  }
+}
+function processDue(op, x) {
   if (rules.held) return;
   for (const j of jobs) {
+    if (j === demoResume) {
+      // Give a simultaneous user action priority over advancing the receipt.
+      if (op === "pauseAll" || (op === "control" && x.action === "hold") ||
+          (op === "change" && x.key === j.key) ||
+          (op === "send" && x.id === j.target.id)) continue;
+      if (j.state === "queued" || j.state === "seen") {
+        advanceResume(j, clock());
+        continue;
+      }
+    }
     if (!["ready", "waiting"].includes(j.state) || j.due > clock()) continue;
-    if (j.mode === "auto" && (!rules.enabled || !rules[j.target.cause])) {
+    if (j.mode === "auto" && !allowedInDemo(rules, j.target)) {
       Object.assign(j, {
         state: "cancelled",
         note: "续跑规则已关闭",
         updated: clock(),
       });
+      continue;
+    }
+    if (j === demoResume) {
+      advanceResume(j, clock());
       continue;
     }
     if (j.mode === "notify") {
@@ -552,10 +620,15 @@ function processDue() {
     replyTo(j.target.id, [{ type: "text", text: j.text }]);
   }
 }
+let pluginState = "missing";
+function simulatedPlugin(verified = false) {
+  return {state:pluginState, verified, simulated:true, hasCli:true,
+    app:"示例目录 / KEDU", home:"示例用户 / .codex"};
+}
 function respond(ns, op, x) {
   if (ns === "source") return source(op, x);
   const t = clock();
-  processDue();
+  processDue(op, x);
   switch (op) {
     case "sync":
     case "scan":
@@ -646,7 +719,7 @@ function respond(ns, op, x) {
             (j) =>
               j.mode === "auto" &&
               j.state === "waiting" &&
-              (!x.enabled || !x[j.target.cause]),
+              !allowedInDemo(x, j.target),
           )
           .map((j) => ({
             name: j.target.name,
@@ -663,7 +736,7 @@ function respond(ns, op, x) {
         if (
           j.mode === "auto" &&
           j.state === "waiting" &&
-          (!rules.enabled || !rules[j.target.cause])
+          !allowedInDemo(rules, j.target)
         )
           Object.assign(j, {
             state: "cancelled",
@@ -689,6 +762,20 @@ function respond(ns, op, x) {
       const j = jobs.find((v) => v.key === x.key);
       if (j && op === "change") {
         const action = x.action;
+        if (j === demoResume) {
+          if (!["waiting", "ready", "paused", "queued", "seen"].includes(j.state))
+            return jobs;
+          if (action === "resume" && j.state !== "paused") return jobs;
+          if (!["pause", "cancel", "resume", "edit"].includes(action)) return jobs;
+          if (action === "edit" && j.queuedAt) return jobs;
+          if (action === "resume" && j.queuedAt) {
+            j.state = j.turnStartedAt ? "seen" : "queued";
+            j.note = j.turnStartedAt ? "已启动，等待示例会话回复。" : "已入队，等待原会话启动新轮次。";
+            j.updated = t;
+            return jobs;
+          }
+          if (action === "cancel") j.checkAt = null;
+        }
         if (action === "edit")
           Object.assign(j, { text: x.text ?? j.text, due: x.due || j.due });
         else
@@ -884,6 +971,18 @@ function respond(ns, op, x) {
     case "openUsage":
       goDemo("usage");
       return true;
+    case "bridgeInfo":
+    case "bridgeCheck":
+      return simulatedPlugin(op === "bridgeCheck" && pluginState === "enabled");
+    case "bridgePrepare":
+    case "bridgeEnable":
+      if (!x.confirmed || pluginState !== (op === "bridgePrepare" ? "missing" : "prepared"))
+        throw Error("请重新核对插件步骤。");
+      pluginState = op === "bridgePrepare" ? "prepared" : "enabled";
+      return simulatedPlugin(pluginState === "enabled");
+    case "bridgeFolder":
+      infoBox("桌面版会打开插件文件夹。双击 Bridge.cmd 可以安装或检查插件。");
+      return false;
     case "routeKey":
     case "key":
     case "rotate":
@@ -902,7 +1001,7 @@ const demoHost = {
   },
   postMessage(msg) {
     if (msg === "ready") {
-      listener({ data: { navigation: "home" } });
+      listener({ data: { navigation: firstRun ? "auto" : "activity", guide: firstRun } });
       return;
     }
     if (typeof msg !== "object") {

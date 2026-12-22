@@ -1,7 +1,7 @@
 // Each suite gets a fresh browser and a fresh, fully mocked origin.
 const { run } = require("./run.cjs");
 const suites =
-  "periodUI87 backfill86 compare86 portion85 layout85 midnight85 sizing overview83 layouts83 memberUI rolling83 sync flow hover84 realtime sampling kedu experience84 publicUI importUI sourceUI bridgeUI quitUI".split(
+  "periodUI87 backfill86 compare86 portion85 layout85 midnight85 sizing overview83 layouts83 memberUI rolling83 sync flow hover84 realtime sampling kedu experience84 publicUI importUI sourceUI bridgeUI quitUI continuity".split(
     " ",
   );
 const args = [...new Set(process.argv.slice(2))];

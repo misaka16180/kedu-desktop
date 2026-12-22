@@ -1,3 +1,4 @@
+import "./onboarding.css";
 import { useState, useRef, useEffect } from "react";
 import {
   ShieldCheck,
@@ -201,7 +202,7 @@ function Picker({
           <strong>全局规则</strong>
           <span className="grow" />
           <Badge tone={d.rules.enabled && !d.rules.held ? "green" : ""} dot>
-            {d.rules.enabled ? (d.rules.held ? "已暂停" : "开启") : "关闭"}
+            {a.draft ? "草稿" : d.rules.enabled ? (d.rules.held ? "已暂停" : "开启") : "关闭"}
           </Badge>
           <ChevronRight />
         </button>
@@ -505,7 +506,7 @@ function SettingsForm({ t, p, patch }) {
               title="自动续跑"
               value={p.enabled}
               onChange={(v) => patch({ enabled: v })}
-              hint="总开关。新旧普通主会话都适用，单独规则优先。"
+              hint="关闭后所有会话都不自动续跑。开启后按下方条件和单独规则执行。"
             />
             <div className="divide" />
           </>
@@ -596,14 +597,17 @@ function Inspection({ t, base }) {
     r = getRules(p, t),
     [label, color, j] = classify(t, p, a.live.jobs);
   const allowed = g?.eligible && g.turn === t.turn && !j;
-  let explanation = j?.note || g?.reason || t.errorReason;
+  const enabling = !p.enabled && base.enabled;
+  let explanation = j?.note || (!enabling && g?.reason) || t.errorReason;
   if (!explanation)
     explanation = t.missing
       ? "搜索完整 ID 并刷新，查看本轮状态。"
       : !t.autoConfig
         ? "子代理、Goal 和不可直接输入的会话不参与自动续跑。"
         : !p.enabled
-          ? "总开关已关闭。保存单独规则后，还需开启全局自动续跑。"
+          ? enabling
+            ? "草稿尚未生效。已有中断需单独接管。"
+            : "总开关已关闭。要自动续跑，请在全局规则中开启总开关。"
           : t.state === "尚无终态"
             ? "暂未确认本轮结束，不会把短暂无响应当成失败。"
             : "本轮没有符合条件的中断，不会发送消息。";
@@ -787,13 +791,198 @@ function clean(policy) {
     switchWorker: !!policy.legacyWorker,
   };
 }
+function isFirstSetup(p) {
+  return p.version === "" && !p.enabled && !p.quota && !p.network &&
+    !Object.keys(p.overrides).length;
+}
+
+function firstSingleId(saved, draft) {
+  if (!isFirstSetup(saved) || !draft.enabled || draft.quota || draft.network)
+    return null;
+  const ids = Object.keys(draft.overrides);
+  if (ids.length !== 1) return null;
+  const [id] = ids;
+  const r = getRules(draft, { id });
+  return r.quota || r.network ? id : null;
+}
+
+function SingleReview({ data, id, live }) {
+  const target = live.items.find((x) => x.id === id);
+  const rule = data.overrides[id];
+  const effective = getRules(data, target || { id });
+  const spread = rule.spread ?? data.spread;
+  const conditions = [
+    effective.quota && "额度恢复",
+    effective.network && "网络中断",
+  ].filter(Boolean).join(" 或 ");
+  const limits = windows(live.quota).map((key) => {
+    const floor = key === "short" ? effective.minShort : effective.minWeek;
+    return windowName(key) + " > " + floor + "%";
+  });
+  return (
+    <section className="keduSingleReview">
+      <div className="keduReviewTarget">
+        <strong>仅此会话 · {target?.name || rule.name || "未命名会话"}</strong>
+        <code>ID {id}</code>
+        <span>其他会话不自动续跑。</span>
+      </div>
+      <dl>
+        <dt>触发条件</dt>
+        <dd>{conditions}</dd>
+        {effective.quota && (
+          <>
+            <dt>额度门槛</dt>
+            <dd>
+              {target && third(target)
+                ? "第三方线路按渠道返回的恢复时间核验"
+                : "官方剩余额度 " + (limits.join(" 且 ") || "按适用周期核验")}
+            </dd>
+          </>
+        )}
+        {effective.network && (
+          <>
+            <dt>网络等待</dt>
+            <dd>确认中断后至少等 90 秒，留给客户端重连</dd>
+          </>
+        )}
+        <dt>随机等待</dt>
+        <dd>{spread.length ? "核验通过后再等 " + spread.join("–") + " 秒" : "关闭"}</dd>
+        <dt>入队后</dt>
+        <dd>
+          {data.openAfter ? "立即打开 Codex" : data.wakeStalled
+            ? "排队 20 秒仍未启动时打开一次 Codex" : "不切换窗口"}
+        </dd>
+        <dt>唤醒消息</dt>
+        <dd className="keduReviewText">{effective.text}</dd>
+      </dl>
+    </section>
+  );
+}
+
+
+function scopeSummary(p, includeId = false) {
+  if (!p.enabled) return "总开关关闭，所有会话均不自动续跑";
+  const ids = Object.keys(p.overrides);
+  if (p.quota || p.network)
+    return "符合条件的新旧主会话" + (ids.length ? " · " + ids.length + " 条单独规则优先" : "");
+  const active = ids.filter((id) => {
+    const r = getRules(p, { id });
+    return r.quota || r.network;
+  });
+  if (!active.length) return "尚未开启任何触发条件";
+  const id = active[0];
+  return active.length === 1
+    ? "仅此会话 · " + (p.overrides[id].name || "未命名") + (includeId ? " · " + id : "")
+    : "仅限单独开启的 " + active.length + " 条主会话";
+}
+
+function QuickStart({ t, base, select, showList, close }) {
+  const a = useApp(), p = a.live.rules;
+  const [all, setAll] = useState(false);
+  const [quota, setQuota] = useState(true);
+  const [network, setNetwork] = useState(false);
+  const fresh = !a.draft && isFirstSetup(p);
+  const single = firstSingleId(p, base);
+  const target = a.live.items.find((x) => x.id === t?.id && x.autoConfig);
+  const ready = fresh && !a.busy && (all || target) && (quota || network);
+  function prepare() {
+    if (!ready) return;
+    const triggers = { quota, network };
+    a.edit({
+      ...p,
+      enabled: true,
+      ...(all ? triggers : {
+        quota: false,
+        network: false,
+        overrides: {
+          [target.id]: { ...blank, name: target.name, ...triggers },
+        },
+      }),
+    });
+    select(all ? null : target);
+  }
+  return (
+    <section className="keduGuide">
+      <div className="row spread wrap">
+        <strong>自动续跑 · 快速设置</strong>
+        <Button variant="link" onClick={close}>收起引导</Button>
+      </div>
+      <small>无需安装插件。仅处理主会话的新中断，用户取消、子代理和 Goal 会跳过。</small>
+      {fresh ? (
+        <>
+          <strong>1 · 保护哪些会话？</strong>
+          <div className="keduScopes">
+            {[false, true].map((v) => (
+              <button key={String(v)} type="button" aria-pressed={all === v}
+                onClick={() => setAll(v)}>
+                {all === v && <Check size={15} />}
+                {v ? "全部符合条件的主会话" : "只保护一条已有主会话"}
+              </button>
+            ))}
+          </div>
+          {all ? (
+            <small>本账号现有和以后新建的主会话都会跟随全局规则。</small>
+          ) : (
+            <>
+              <div className="row wrap">
+                <Button icon={Search} onClick={showList}>{target ? "更换会话" : "选择已有会话"}</Button>
+                <small>{target ? "保存后只保护下方会话。" : "在列表筛选「可设置」，再点选一条主会话。"}</small>
+              </div>
+              {target && <small>{target.name || "未命名会话"}</small>}
+            </>
+          )}
+          <strong>2 · 何时继续？至少选一项</strong>
+          <Switch title="额度恢复" value={quota} onChange={setQuota}
+            hint="官方额度要高于门槛。第三方渠道需给出恢复时间。" />
+          <Switch title="网络中断" value={network} onChange={setNetwork}
+            hint="确认失败后至少等 90 秒，给客户端留出重连时间。" />
+          <div className="row wrap">
+            <Button variant="primary" icon={ArrowRight} disabled={!ready} onClick={prepare}>
+              {all ? "生成全局草稿" : "生成单会话草稿"}
+            </Button>
+            <small>{a.stale ? "额度待更新。发送前会重新核验。" : "仅填入设置，确认保存后才生效。"}</small>
+          </div>
+        </>
+      ) : (
+        <>
+          <strong>{a.draft ? "草稿范围" : "已保存范围"} · {scopeSummary(base)}</strong>
+          {single ? (
+            <small>其他会话不自动续跑。确认保存后生效。</small>
+          ) : (
+            <small>全局条件适用于未单独设置的主会话。只想保护一条时，请关闭两项全局条件，仅为目标会话开启所需条件，并保留总开关。</small>
+          )}
+          <div className="row wrap">
+            <Button onClick={() => select(null)}>查看全局规则</Button>
+            <Button onClick={showList}>选择会话单独设置</Button>
+          </div>
+          <small>点「核对并保存」查看触发条件、唤醒消息和待办影响。</small>
+        </>
+      )}
+      <small>保存后在「任务记录」查续跑结果。已有中断可在「已中断」中选择会话，核对后点「接管这一次中断」。</small>
+    </section>
+  );
+}
+
 export function Auto() {
   const a = useApp(),
     d = a.live,
     p = d.rules,
     base = a.draft || p;
   const [pick, choose] = useState(a.route.target),
-    [focused, open] = useState(!!a.route.target);
+    [focused, open] = useState(!!a.route.target || !!a.route.guide),
+    [guide, setGuide] = useState(!!a.route.guide);
+  const listRef = useRef();
+  function showList() {
+    open(false);
+    requestAnimationFrame(() => {
+      listRef.current?.closest(".master")?.querySelector("input")?.focus();
+    });
+  }
+  function startGuide() {
+    setGuide(true);
+    open(true);
+    pane.current.scrollTop = 0;
+  }
   const t = pick && (d.items.find((x) => x.id === pick.id) || pick);
   const pane = useRef();
   const dirty = !!a.draft;
@@ -814,6 +1003,7 @@ export function Auto() {
     if (updated) throw Error("已保存的规则发生变化，请先还原草稿。");
     const data = clean(base),
       { effects, reviewed } = await a.plan("review", data);
+    const single = firstSingleId(p, data);
     const changes = [
       ...new Set([...Object.keys(data.overrides), ...Object.keys(p.overrides)]),
     ].filter((id) => {
@@ -831,69 +1021,76 @@ export function Auto() {
     a.confirm(
       "核对续跑规则",
       <>
-        <KV label="全局自动续跑">{data.enabled ? "开启" : "关闭"}</KV>
-        <KV label="默认触发条件">
-          {[data.quota ? "额度恢复" : "", data.network ? "网络中断" : ""]
-            .filter(Boolean)
-            .join("、") || "仅限单独设置"}
-        </KV>
-        <KV label="官方额度">
-          {windows(d.quota)
-            .map(
-              (k) =>
-                windowName(k) +
-                " > " +
-                (k === "short" ? data.minShort : data.minWeek) +
-                "%",
-            )
-            .join(" · ")}
-        </KV>
-        <KV label="随机等待">
-          {data.spread.length
-            ? data.spread.join("–") + " 秒 · 新安排生效"
-            : "关闭"}
-        </KV>
-        <KV label="入队后唤醒">
-          {data.openAfter
-            ? "立即打开 Codex"
-            : data.wakeStalled
-              ? "排队 20 秒仍未启动时打开一次"
-              : "不切换窗口"}
-        </KV>
-        <pre>{data.text}</pre>
-        {changes.map((id) => {
-          const o = data.overrides[id],
-            r = getRules(data, { id });
-          return (
-            <div key={id} className="record">
-              <strong>{o?.name || p.overrides[id]?.name}</strong>
-              <small>
-                {o
-                  ? "额度" +
-                    (r.quota ? "开" : "关") +
-                    " · 网络" +
-                    (r.network ? "开" : "关") +
-                    " · 高于 " +
-                    r.minShort +
-                    "% / " +
-                    r.minWeek +
-                    "%"
-                  : "恢复跟随全局"}
-              </small>
-              {o && (
-                <small>
-                  随机等待：
-                  {o.spread == null
-                    ? "跟随全局"
-                    : o.spread.length
-                      ? o.spread.join("–") + " 秒"
-                      : "关闭"}
-                </small>
-              )}
-              {o?.text && <pre>{o.text}</pre>}
-            </div>
-          );
-        })}
+        {single ? (
+          <SingleReview data={data} id={single} live={d} />
+        ) : (
+          <>
+            <KV label="保存后范围"><span style={{ overflowWrap: "anywhere" }}>{scopeSummary(data, true)}</span></KV>
+            <KV label="全局自动续跑">{data.enabled ? "开启" : "关闭"}</KV>
+            <KV label="默认触发条件">
+              {[data.quota ? "额度恢复" : "", data.network ? "网络中断" : ""]
+                .filter(Boolean)
+                .join("、") || "仅限单独设置"}
+            </KV>
+            <KV label="官方额度">
+              {windows(d.quota)
+                .map(
+                  (k) =>
+                    windowName(k) +
+                    " > " +
+                    (k === "short" ? data.minShort : data.minWeek) +
+                    "%",
+                )
+                .join(" · ")}
+            </KV>
+            <KV label="随机等待">
+              {data.spread.length
+                ? data.spread.join("–") + " 秒 · 新安排生效"
+                : "关闭"}
+            </KV>
+            <KV label="入队后唤醒">
+              {data.openAfter
+                ? "立即打开 Codex"
+                : data.wakeStalled
+                  ? "排队 20 秒仍未启动时打开一次"
+                  : "不切换窗口"}
+            </KV>
+            <pre>{data.text}</pre>
+            {changes.map((id) => {
+              const o = data.overrides[id],
+                r = getRules(data, { id });
+              return (
+                <div key={id} className="record">
+                  <strong>{o?.name || p.overrides[id]?.name}</strong>
+                  <small>
+                    {o
+                      ? "额度" +
+                        (r.quota ? "开" : "关") +
+                        " · 网络" +
+                        (r.network ? "开" : "关") +
+                        " · 高于 " +
+                        r.minShort +
+                        "% / " +
+                        r.minWeek +
+                        "%"
+                      : "恢复跟随全局"}
+                  </small>
+                  {o && (
+                    <small>
+                      随机等待：
+                      {o.spread == null
+                        ? "跟随全局"
+                        : o.spread.length
+                          ? o.spread.join("–") + " 秒"
+                          : "关闭"}
+                    </small>
+                  )}
+                  {o?.text && <pre>{o.text}</pre>}
+                </div>
+              );
+            })}
+          </>
+        )}
         <div className={"notice " + (effects.length ? "amber" : "green")}>
           <strong>
             {effects.length
@@ -908,7 +1105,8 @@ export function Auto() {
         </div>
         <small>
           {p.legacyWorker && data.enabled ? "会尝试切换排班后台。" : ""}
-          适用于本账号官方及第三方线路。既往中断需单独接管。真实投递可能消耗额度并执行工具。
+          {single ? "此会话使用官方或第三方线路时均适用。" : "适用于本账号官方及第三方线路。"}
+          既往中断需单独接管。真实投递可能消耗额度并执行工具。
         </small>
       </>,
       "确认保存",
@@ -916,7 +1114,8 @@ export function Auto() {
         const rules = await a.plan("configure", { ...data, reviewed });
         a.patch({ rules });
         a.edit(null);
-        a.toast("续跑规则已保存");
+        setGuide(false);
+        a.toast(rules.enabled ? "续跑规则已保存，到续跑中心核对监听状态" : "已保存，自动续跑已关闭");
         return () => a.fetchPage();
       },
     );
@@ -926,17 +1125,31 @@ export function Auto() {
       detail={focused}
       cls="ruleSplit"
       list={
-        <Picker
-          auto
-          current={t}
-          choose={select}
-          global={() => select(null)}
-          policy={base}
-        />
+        <>
+          <div className="keduGuideEntry" ref={listRef}>
+            <Button variant="link" icon={ShieldCheck} onClick={startGuide}>快速设置自动续跑</Button>
+          </div>
+          <Picker
+            auto
+            current={t}
+            choose={select}
+            global={() => select(null)}
+            policy={base}
+          />
+        </>
       }
     >
       <div className="detailScroll" ref={pane}>
         <Back onClick={() => open(false)} />
+        {guide ? (
+          <QuickStart t={t} base={base} select={select} showList={showList}
+            close={() => setGuide(false)} />
+        ) : (
+          <div className="row spread wrap">
+            <Button variant="link" icon={ShieldCheck} onClick={startGuide}>打开快速设置</Button>
+            <small>保存后到「任务记录」查看结果</small>
+          </div>
+        )}
         {updated && (
           <div className="notice amber">规则已被其他窗口更改，请先还原。</div>
         )}
@@ -955,7 +1168,7 @@ export function Auto() {
                   p.enabled && p.status === "监听中" && !p.held ? "green" : ""
                 }
               >
-                {p.enabled ? p.status || "等待确认" : "已关闭"}
+                {dirty ? "草稿未保存" : p.enabled ? p.status || "等待确认" : "已关闭"}
               </Badge>
             </div>
             {p.enabled && p.channelsSince == null && (
@@ -987,7 +1200,9 @@ export function Auto() {
       <div className="footer">
         <small className="grow">
           {dirty
-            ? "修改仅在本窗口保留"
+            ? <span className="keduScopeNote">
+                {guide && firstSingleId(p, base) ? "单会话草稿 · 未保存" : "草稿 · " + scopeSummary(base)}
+              </span>
             : Object.keys(p.overrides).length + " 条单独规则"}
         </small>
         <Button disabled={!dirty} onClick={() => a.edit(null)}>

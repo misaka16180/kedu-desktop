@@ -1,9 +1,9 @@
 {
   "name": "kedu-desktop",
-  "version": "8.9.0-rc.3",
+  "version": "8.9.0-rc.4",
   "private": true,
   "license": "MIT",
-  "description": "Windows desktop for local Codex usage, quotas and resumable conversations",
+  "description": "Resume interrupted Codex conversations, schedule messages and forecast quota on Windows",
   "engines": {
     "node": ">=22"
   },

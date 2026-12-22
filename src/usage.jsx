@@ -824,7 +824,7 @@ export function Usage() {
         <div className="row spread">
           <div className="row">
             <h2>套餐用量</h2>
-            <Hint text="用量分析、排班动态、自动续跑和新建排班页可见时，以前台间隔更新。其他时候由后台采样补充读数。" />
+            <Hint text="用量分析、续跑中心、自动续跑和新建排班页可见时，以前台间隔更新。其他时候由后台采样补充读数。" />
           </div>
           <label className="row">
             <small>前台采样</small>

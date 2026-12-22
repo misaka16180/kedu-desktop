@@ -72,6 +72,8 @@ import {
   model,
 } from "./core";
 import { Meters } from "./usage";
+import "./continuity.css";
+import { BridgeGuide, BridgePrompt } from "./bridge";
 
 const jobTitle = (j) => j.target.name || "未命名会话";
 function byDue(a, b) {
@@ -145,75 +147,127 @@ function Remaining({ due }) {
     </div>
   );
 }
-function Next({ list }) {
+function protectionSummary(r) {
+  const exceptions = Object.values(r.overrides || {});
+  const triggers = [r.quota && "额度恢复", r.network && "网络中断"].filter(Boolean);
+  if (triggers.length) {
+    return "符合条件的主会话 · " + triggers.join("、") +
+      (exceptions.length ? " · " + exceptions.length + " 条单独规则优先" : " · 含新会话");
+  }
+  const selected = exceptions.filter((e) => e.quota || e.network);
+  if (selected.length === 1)
+    return "仅「" + (selected[0].name || "未命名会话") + "」 · " +
+      [selected[0].quota && "额度恢复", selected[0].network && "网络中断"].filter(Boolean).join("、");
+  return "仅单独开启的 " + selected.length + " 条主会话";
+}
+function continuityState(q, r, scheduled) {
+  if (q?.held || r.held)
+    return ["本机排班已暂停", "amber", "恢复后会重新核验到期任务，已入队的消息不受影响。"];
+  if (!q)
+    return ["后台状态未知", "", "暂时无法核对本机进程，请查看运行状态。"];
+  if (q.old || r.legacyWorker)
+    return ["旧版后台仍在运行", "amber", "请在自动续跑页核对后台版本。"];
+  if ((r.enabled || scheduled) && !q.worker)
+    return ["后台未运行", "red", "启动后台后才能核验任务。"];
+  if (!r.enabled)
+    return scheduled
+      ? ["仅排班", "", "当前账号未开启自动续跑，已有安排按各自条件核验。"]
+      : ["自动续跑未开启", "", "选择哪些中断可以自动接续。已有的中断需在规则中单独接管。"];
+  if (r.status?.startsWith("监听中"))
+    return ["正在监听会话中断", "green", protectionSummary(r)];
+  return [r.status || "等待后台确认", "amber", "请核对监听状态和当前账号的续跑规则。"];
+}
+
+function featuredTask(j) {
+  if (j.state === "unknown") return "投递结果未知 · 需核对";
+  if (j.state === "queued") return j.checkAt ? "已提交待确认" : "已入队 · 待唤醒";
+  if (j.state === "seen") return "已启动 · 等待结束";
+  if (j.state === "paused") return "任务已暂停";
+  if (actionNeeded(j)) return "需核对 · " + statusTitle(j.state);
+  return states[j.state];
+}
+
+function Next({ list, status }) {
   const a = useApp(),
     q = a.overview?.queue,
-    r = a.live.rules;
-  const suspended = q?.held || !q?.worker;
-  const j = list[0],
-    review = a.live.jobs.filter(actionNeeded).sort(byUpdate)[0],
-    grant = Object.keys(r.overrides || {}).length;
-  const message = q?.held
-    ? "本机排班已暂停"
-    : !q
-      ? "无法核对排班后台"
-      : suspended && (q.watch || j)
-        ? "排班后台未运行"
-        : j
-          ? jobTitle(j)
-          : review
-            ? "有任务需要核对"
-            : r.enabled
-              ? r.status === "监听中"
-                ? "正在监听会话中断"
-                : r.status || "等待后台确认"
-              : "暂无待执行任务";
-  const jump = () =>
-    j || review ? a.go("jobs", { job: (j || review).key }) : a.go("auto");
+    { jobs, rules: r } = a.live;
+  const [title, color, description] = status;
+  const review = jobs.filter(actionNeeded).sort(byUpdate);
+  const j = review.find((x) => x.state === "unknown") ||
+    jobs.filter(checking).sort(byUpdate)[0] || list[0] || review[0];
+  const rules = () => r.enabled ? a.go("auto") : a.go("auto", { guide: true });
+  const openJob = () => a.go("jobs", { job: j.key });
+  const inspect = !q || q.old || r.legacyWorker;
+  const blocked = inspect || q.held || r.held || !q.worker;
+  const primaryJob = r.enabled && j && !pending(j);
+  const scope = r.enabled ? "自动续跑已开启" : list.length ? "仅排班" : "自动续跑未开启";
+  const canControl = !inspect && !(r.held && !q.held) && queueState(q)[2];
+  const showProcess = inspect || (blocked && !canControl && (r.enabled || list.length > 0));
+  const taskButton = j && (
+    <Button variant={primaryJob ? "primary" : ""} onClick={openJob}>
+      {checking(j) ? "查看回执" : actionNeeded(j) ? "核对任务" : "查看安排"}
+    </Button>
+  );
   return (
-    <div className="next">
-      <div className="row">
+    <div className="next continuity">
+      <div className="row spread wrap">
         <div className="eyebrow">
-          <CalendarClock />
-          {j ? "下次核验 · " + date(j.due) : "当前账号"}
+          {color === "green" ? <Radio /> : <ShieldCheck />}
+          当前账号 · {blocked && title !== scope ? scope : "自动续跑与排班"}
         </div>
-        <span className="grow" />
-        {q && <Control />}
+        {canControl && <Control />}
       </div>
-      <button className="feature" onClick={jump}>
+      <button className="feature" onClick={inspect ? () => a.go("settings") : rules}>
         <div className="grow">
-          <div className="bigTitle trim" data-clipped={message}>
-            {message}
-          </div>
-          <span className="clamp">
-            {j
-              ? kind(j) + " · " + (j.note || states[j.state])
-              : review
-                ? jobTitle(review) + " · " + review.note
-                : r.enabled
-                  ? "出现符合条件的中断后，安排将显示在这里。"
-                  : "为已有会话安排消息，或设置中断后如何继续。"}
-          </span>
+          <div className={"bigTitle " + (color ? "ink " + color : "")}>{title}</div>
+          <span>{description}</span>
         </div>
-        {j && !suspended ? <Remaining due={j.due} /> : <ChevronRight />}
+        <ChevronRight />
       </button>
+      {j && (
+        <button className="continuityJob" onClick={openJob}>
+          <div className="grow">
+            <b className="trim" data-clipped={jobTitle(j)}>
+              {featuredTask(j)} · {jobTitle(j)}
+            </b>
+            <small className="trim">
+              {kind(j)} · {j.state === "unknown" ? "先查原回执，请勿重复提交" : pending(j)
+                ? (blocked ? "原定 " : "下次核验 ") + date(j.due)
+                : j.note || date(j.updated)}
+            </small>
+          </div>
+          {pending(j) && !blocked ? <Remaining due={j.due} /> : <ChevronRight />}
+        </button>
+      )}
       <div className="row wrap">
-        <Button variant="primary" icon={Plus} onClick={() => a.go("plan")}>
-          新建排班
-        </Button>
-        {j && <Button onClick={jump}>查看安排</Button>}
+        {primaryJob && taskButton}
         <Button
-          variant="ghost"
+          variant={!r.enabled || (!primaryJob && !blocked) ? "primary" : ""}
           icon={ShieldCheck}
-          onClick={() => a.go("auto")}
-          title={grant + " 个会话有单独规则"}
+          onClick={rules}
+          title={Object.keys(r.overrides || {}).length + " 个会话有单独规则"}
         >
           {r.enabled ? "续跑规则" : "设置自动续跑"}
+        </Button>
+        {!primaryJob && taskButton}
+        <Button icon={Plus} onClick={() => a.go("plan")}>新建排班</Button>
+        {showProcess && <Button onClick={() => a.go("settings")}>查看进程</Button>}
+      </div>
+      <div className="row wrap continuityLinks">
+        <Button variant="link" icon={MessagesSquare} onClick={() => a.go("chat")}>
+          接续已有会话
+        </Button>
+        <Button variant="link" icon={Bot} onClick={() => a.go("agents")}>
+          给子代理发消息
+        </Button>
+        <Button variant="link" icon={Cable} onClick={() => a.go("settings", { bridge: true })}>
+          配置 Bridge 插件
         </Button>
       </div>
     </div>
   );
 }
+
 const statusTitle = (s) => (s === "superseded" ? "已有新轮次" : states[s] || s);
 const displayState = (j) =>
   j.outcome?.code === "newer_turn" ? "superseded" : j.state;
@@ -500,12 +554,15 @@ export function Board() {
     js = a.live.jobs;
   const list = js.filter(pending).sort(byDue),
     r = a.live.rules;
+  const status = continuityState(q, r, list.length);
   const [bg, color] = queueState(q);
+  const paused = r.held || q?.held;
   return (
     <div className="scroll">
       <div className="dashboard">
         <div className="stack">
-          <Next list={list} />
+          <Next list={list} status={status} />
+          <BridgePrompt />
           <ActivityList />
         </div>
         <div className="stack">
@@ -517,7 +574,7 @@ export function Board() {
                 onClick={() => a.go("usage")}
                 icon={ChartNoAxesCombined}
               >
-                用量
+                额度预测
               </Button>
             </div>
             <Meters vertical />
@@ -533,12 +590,18 @@ export function Board() {
               />
             </div>
             {[
-              [Monitor, "本机排班", bg, color, "settings"],
+              [
+                Monitor,
+                "本机后台",
+                paused ? "已暂停" : !q || q.old ? bg : q.worker ? "运行中" : "未运行",
+                paused ? "amber" : color,
+                "settings",
+              ],
               [
                 Radio,
                 "自动续跑",
-                r.enabled ? (r.held ? "已暂停" : r.status || "开启") : "关闭",
-                r.enabled && !r.held && r.status === "监听中" ? "green" : "",
+                !r.enabled ? "未开启" : paused ? "已暂停" : status[1] === "green" ? "监听中" : status[0],
+                r.enabled ? status[1] : "",
                 "auto",
               ],
               [
@@ -564,6 +627,7 @@ export function Board() {
                 <ChevronRight />
               </button>
             ))}
+            <BridgePrompt compact />
           </div>
         </div>
       </div>
@@ -1111,23 +1175,22 @@ function Processes({ info }) {
   );
 }
 import { FeedCard } from "./subscriptionFeed";
+
 export function Settings() {
   const a = useApp(),
     o = a.overview;
   return (
     <div className="scroll">
       <div className="settings stack">
-        <div className="paper stack">
-          <h2>订阅折算数据</h2>
-          <FeedCard />
-        </div>
-        {o ? <Processes info={o} /> : <Load />}
+        <BridgeGuide />
         <div className="paper stack">
           <h2>窗口与托盘</h2>
           {o && (
             <SwitchRow
               title="随 Bridge 插件启动"
-              hint="加载插件时在系统托盘待命。不更改 Windows 开机启动项。"
+              hint={a.bridge.info.state === "enabled"
+                ? "Codex 加载此插件后，刻度会在系统托盘待命。不会设置 Windows 开机启动。"
+                : "已安装并启用 Bridge 后，Codex 加载它时刻度会在系统托盘待命。"}
               value={o.follow}
               onChange={() =>
                 a.confirm(
@@ -1162,8 +1225,13 @@ export function Settings() {
             <Button onClick={a.quit}>退出工作台</Button>
           </div>
         </div>
+        {o ? <Processes info={o} /> : <Load />}
         <div className="paper stack">
-          <h2>刻度 KEDU 8.9 · MIT</h2>
+          <h2>订阅折算数据</h2>
+          <FeedCard />
+        </div>
+        <div className="paper stack">
+          <h2>刻度 KEDU 8.9 RC4 · MIT</h2>
           <p>Ctrl + K 搜索会话　·　Ctrl + N 新建排班　·　Ctrl + Enter 发送</p>
           <small>
             续跑会向原会话提交一条新消息。入队、开始处理、轮次结束是三个不同状态。最终业务结果请在原会话核对。

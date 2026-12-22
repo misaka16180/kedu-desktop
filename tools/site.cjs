@@ -36,7 +36,7 @@ for (const file of ["README.md", "docs/windows.md", "site/index.html", "site/gui
 }
 const sums = {};
 const expected = [
-  "Kedu-8.9-Interactive.html",
+  "Kedu-" + version + "-Codex-Bridge.zip",
   "Kedu-" + version + "-Source.zip",
   "Kedu-" + version + "-Windows-x64.zip",
 ];
@@ -56,13 +56,10 @@ for (const line of fs
   sums[file] = h;
 }
 assert.deepEqual(Object.keys(sums).sort(), expected.sort());
-// The optional installer ships after the frozen desktop checksums. Check the
-// actual supplement against the separately documented digest before listing it.
-const addon = "Kedu-" + version + "-Codex-Bridge.zip";
-const digest = crypto.createHash("sha256").update(fs.readFileSync(path.join(release, addon))).digest("hex");
-assert(text("docs/bridge.md").split(/\r?\n/).includes(digest + "  " + addon));
-assert(text("site/index.html").includes("/releases/download/v" + version + "/" + addon));
-sums[addon] = digest;
+for (const file of expected)
+  assert(text("site/index.html").includes("/releases/download/v" + version + "/" + file));
+// Verify the installer inside both desktop and source downloads, plus the
+// separately downloadable copy. A mismatch would break the guided installation.
 // Compute component hashes from the already checked archives. Never execute
 // files from the ZIP or source signing keys from the local computer.
 const parts = JSON.parse(
@@ -76,6 +73,12 @@ const parts = JSON.parse(
       "-c",
       [
         "import sys, hashlib, zipfile, json",
+        "with zipfile.ZipFile(sys.argv[1]) as win, zipfile.ZipFile(sys.argv[2]) as src, zipfile.ZipFile(sys.argv[3]) as addon:",
+        "    assert win.read('KEDU/Source.zip') == open(sys.argv[2], 'rb').read()",
+        "    norm=lambda d: d.replace(bytes([13,10]), bytes([10]))",
+        "    for name in addon.namelist():",
+        "        path='LICENSE' if name == 'codex-plugin/LICENSE' else name",
+        "        assert norm(win.read('KEDU/'+path)) == norm(src.read('kedu-desktop/'+path)) == norm(addon.read(name))",
         "def checks(path, names):",
         "    with zipfile.ZipFile(path) as z:",
         "        out = {}",
@@ -87,6 +90,7 @@ const parts = JSON.parse(
       ].join("\n"),
       path.join(release, expected[2]),
       path.join(release, expected[1]),
+      path.join(release, expected[0]),
     ],
     { encoding: "utf8", windowsHide: true },
   ),
@@ -95,6 +99,8 @@ assert.deepEqual(Object.keys(parts).sort(), ["BridgeDesk.exe", "Build-KEDU.bat",
 fs.mkdirSync(out);
 for (const file of [
   "index.html",
+  "scenario.css",
+  "scenario.js",
   "landing.css",
   "landing.js",
   "appearance.css",
@@ -109,13 +115,25 @@ for (const file of [
 ])
   fs.copyFileSync(path.join(root, "site", file), path.join(out, file));
 fs.copyFileSync(path.join(root, "Codex Bridge/workbench/mark.svg"), path.join(out, "mark.svg"));
-for (const file of ["overview.png", "release-assets.png", "release-check.png", "quit-confirm.png"])
-  fs.copyFileSync(path.join(root, "docs", file), path.join(out, file));
+for (const file of ["resume.png", "first-rule.png", "bridge-guide.png", "bridge-activate.png", "bridge-verified.png", "overview.png", "release-assets.png", "release-check.png", "quit-confirm.png"])
+{
+  const picture = fs.readFileSync(path.join(root,"docs",file));
+  const size = [picture.readUInt32BE(16),picture.readUInt32BE(20)];
+  assert(text("site/guide.js").includes(JSON.stringify(file) + ": [" + size.join(", ") + "]"),
+    "Check guide image dimensions for " + file);
+  fs.writeFileSync(path.join(out,file),picture);
+}
+for(const [,file] of text("site/guide.js").matchAll(/shot\(\s*"([^"]+)"/g))
+  assert(fs.existsSync(path.join(out,file)), "Missing guide image: " + file);
 fs.copyFileSync(path.join(root, "LICENSE"), path.join(out, "LICENSE"));
-// Keep the exact RC3 app and fixtures. Extend the HTML shell only on Pages;
-// the downloadable archives and their published digests remain immutable.
+// Compile the web preview from the same source. There is no HTML download.
 const web = (name) => fs.readFileSync(path.join(root, "site", name), "utf8");
-let online = fs.readFileSync(path.join(release, "Kedu-8.9-Interactive.html"), "utf8");
+const node = (file, ...args) => require("node:child_process").execFileSync(
+  process.execPath, [path.join(root, file), ...args], { cwd: root, windowsHide: true },
+);
+node("build.cjs");
+node("tools/offline.cjs", path.join(out, "try.html"));
+let online = fs.readFileSync(path.join(out, "try.html"), "utf8");
 const at = (anchor, replacement) => {
   assert.equal(online.split(anchor).length, 2, "Review demo shell: " + anchor);
   online = online.replace(anchor, () => replacement);

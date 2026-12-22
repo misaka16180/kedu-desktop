@@ -26,7 +26,7 @@ const licenses = (
   get("Codex Bridge/workbench/LICENSES.txt")
 ).replaceAll("-->", "--&gt;");
 const shell =
-  '<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; media-src data:; connect-src \'none\'; object-src \'none\'; frame-src \'none\'; base-uri \'none\'; form-action \'none\'"><title>刻度 KEDU · Codex 会话与用量工作台 · 互动演示</title><link rel="icon" href="' +
+  '<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; media-src data:; connect-src \'none\'; object-src \'none\'; frame-src \'none\'; base-uri \'none\'; form-action \'none\'"><title>刻度 KEDU · Codex 自动续跑与会话助手 · 互动演示</title><link rel="icon" href="' +
   mark +
   '"><style>' +
   css;

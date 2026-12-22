@@ -103,5 +103,16 @@ class TrayExit(unittest.TestCase):
                 patch.dict(entry.__globals__, Lease=Mock(return_value=lease),
                            Application=Mock(return_value=app)):
             entry()
-        app.run.assert_called_once_with(0, False)
+        self.assertEqual(module["ROUTES"][0], "home")  # old analytics links keep working
+        self.assertEqual(module["ROUTES"][13], "activity")
+        app.run.assert_called_once_with(13, False)
         lease.close.assert_called_once()
+
+    def test_plugin_shortcut_opens_only_the_bundled_folder(self):
+        app = Application.__new__(Application)
+        with patch.object(os, "startfile") as open_folder:
+            with self.assertRaises(module["Problem"]):
+                app.dispatch("desk", "bridgeFolder", {"path": "other"})
+            open_folder.assert_not_called()
+            self.assertTrue(app.dispatch("desk", "bridgeFolder", {}))
+            open_folder.assert_called_once_with(str(module["ROOT"].parent / "codex-plugin"))

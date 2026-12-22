@@ -1,6 +1,6 @@
 {
   "name": "codex-bridge",
-  "version": "8.9.0-rc.3",
+  "version": "8.9.0-rc.4",
   "description": "Connect existing Codex conversations and assigned subagents to KEDU on this computer.",
   "license": "MIT",
   "homepage": "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin",

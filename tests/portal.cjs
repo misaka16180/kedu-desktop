@@ -8,7 +8,7 @@ const base = "https://kedu.invalid/kedu-desktop/";
 const mirrors = ["https://pan.quark.cn/s/438b7b6ae429", "https://pan.quark.cn/s/a70eed7bc798"];
 const files = ["Windows-x64.zip", "Source.zip"];
 const origin =
-  "https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-";
+  "https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-";
 const errors = [];
 function watch(p) {
   p.setDefaultTimeout(7000);
@@ -59,7 +59,7 @@ async function fits(p, label) {
     if (document.documentElement.scrollWidth > innerWidth + 1) bad.push("document");
     const controls = [
       ...document.querySelectorAll(
-        ".bar, .actions, .kd-question, .choices article, .plugin-row, .plugin-links, .btn, .choice-actions, .preview, .big, .guide-bar, #tour, #pager, .sources, .intro, .speed, .tray-stage, .tray-how, .tray-strip, .tray-context, .tray-confirm, .tray-window, .tray-how button, .tray-screen, .how-list, .build-route, [data-verify], .verify-picker, [data-verify] details code, .shot-pane.fit",
+        "#kedu-scenario, #kedu-scenario ol, #kedu-scenario .controls, .firstSteps, .mode, .bar, .actions, .kd-question, .choices article, .plugin-row, .plugin-links, .btn, .choice-actions, .preview, .big, .guide-bar, #tour, #pager, .sources, .intro, .speed, .tray-stage, .tray-how, .tray-strip, .tray-context, .tray-confirm, .tray-window, .tray-how button, .tray-screen, .how-list, .build-route, [data-verify], .verify-picker, [data-verify] details code, .shot-pane.fit",
       ),
     ];
     for (const item of controls) {
@@ -410,11 +410,10 @@ async function desktop(browser) {
     await themed(p, "dark");
     assert.equal(await p.locator('a[href*="Interactive.html"]').count(), 0);
     assert.equal(await p.locator(".actions .primary").getAttribute("href"), "try.html");
-    assert.equal(await p.locator(".actions .outline").getAttribute("href"), "#download");
+    assert.equal(await p.locator(".hero .actions .outline").getAttribute("href"), "#download");
     assert.equal(await p.locator("#download article").count(), 2);
     const plugin = p.locator("#download .plugin-links a");
-    assert.equal(await plugin.first().getAttribute("href"),
-      "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin");
+    assert.equal(await plugin.first().getAttribute("href"), "guide.html#bridge-1");
     assert.equal(await plugin.last().getAttribute("href"), origin + "Codex-Bridge.zip");
     for (const [i, reference] of mirrors.entries()) {
       const card = p.locator("#download article").nth(i);
@@ -422,6 +421,15 @@ async function desktop(browser) {
       assert.equal(await card.locator('a[rel~="sponsored"]').getAttribute("href"), reference);
     }
     assert.match(await p.locator("#disclosure").innerText(), /可能获得推广收益/);
+    const hero = p.locator("#kedu-scenario");
+    await hero.locator("[data-play]").click();
+    await hero.getByText("已入队，等待启动",{exact:true}).waitFor();
+    await hero.getByText("新轮次已开始",{exact:true}).waitFor();
+    await hero.getByText("网络中断",{exact:true}).click();
+    await hero.getByText(/90 秒/).waitFor();
+    await hero.locator("[data-play]").click();
+    await hero.getByText("额度不足",{exact:true}).click();
+    assert.equal(await hero.locator("[role=status]").innerText(),"等待额度恢复");
     assert.match(await p.locator("#balance").innerText(), /31%/);
     await p.locator("#rate").press("End");
     assert.match(await p.locator("#result").innerText(), /57 分钟/);
@@ -438,7 +446,7 @@ async function desktop(browser) {
     await themed(frame, "dark");
     assert(!(await frame.locator(".kd-question").isVisible()));
     console.log("PASS downloads, forecast, system appearance and reload");
-    for (const tab of ["home", "auto", "agents", "access", "plan", "home", "chat"]) {
+    for (const tab of ["activity", "auto", "jobs", "agents", "access", "plan", "home", "chat"]) {
       await p.locator('[data-key="' + tab + '"]').click();
       await frame.locator("#to-" + tab + '[aria-current="page"]').waitFor({ state: "attached" });
     }
@@ -458,8 +466,8 @@ async function desktop(browser) {
     await themed(p, "dark");
     assert.equal(await draft.inputValue(), "未发送的演示草稿");
     await p.locator("#restart").click();
-    await frame.locator('#to-home[aria-current="page"]').waitFor({ state: "attached" });
-    console.log("PASS six demo entries, non-destructive expansion, two-way appearance and reset");
+    await frame.locator('#to-activity[aria-current="page"]').waitFor({ state: "attached" });
+    console.log("PASS eight demo entries, non-destructive expansion, two-way appearance and reset");
     const q = await ctx.newPage();
     await q.goto(base + "try.html#chat");
     await themed(q, "dark");
@@ -485,6 +493,23 @@ async function desktop(browser) {
     assert(!(await q.locator(".kd-question").isVisible()));
     await choose(q, "light");
     await themed(q, "light");
+    for (const [mode, count] of [["resume",5],["bridge",3]]) {
+      await q.locator("#" + mode).click();
+      for (let step=1;step<=count;step++) {
+        if(step>1)await q.locator("#next").click();
+        await q.locator("#steps a[aria-current=step][href='#"+mode+"-"+step+"']").waitFor();
+        await fits(q,"guide " + mode + step);
+        if (mode === "bridge") {
+          const img = q.locator("#content img").first();
+          await img.waitFor();
+          assert.equal(await img.evaluate(async el => {
+            await el.decode();
+            return el.naturalWidth === +el.getAttribute("width") && el.naturalHeight === +el.getAttribute("height");
+          }), true);
+        }
+        assert.equal(await q.locator("#content").innerText().then(t=>t.includes("undefined")), false);
+      }
+    }
     for (const [i, kind] of ["win", "build"].entries()) {
       await q.locator("#" + kind).click();
       await q.locator("#steps a[aria-current=step][href='#" + kind + "-1']").waitFor();

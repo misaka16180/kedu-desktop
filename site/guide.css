@@ -1110,3 +1110,21 @@ html:has(#guide-shot[open]) {
     }
   }
 }
+
+.mode { flex-shrink: 0; }
+.mode a { white-space: nowrap; padding-inline: clamp(8px,1.4vw,18px); }
+#steps[data-size="3"] { grid-template-columns: 1fr; }
+#content .flow-jump { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0; }
+#content .flow-jump a { font-weight: 600; }
+#content .flow-jump .download { color: var(--kd-on); text-decoration: none; }
+@media(max-width: 850px) {
+  .intro { flex-direction: column; align-items: flex-start; gap: 12px; }
+  #steps[data-size="3"] { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media(max-width: 600px) {
+  .mode { width: 100%; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .mode a { font-size: clamp(12px,3.6vw,14px); padding-inline: 0; }
+}
+@media(max-width: 335px) {
+  .mode { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}

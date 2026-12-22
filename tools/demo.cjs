@@ -37,7 +37,7 @@ async function demo() {
     p.on("pageerror", (e) => errors.push(e.message));
     await p.goto(pathToFileURL(html).href);
     const wait = (n) => p.waitForTimeout(n);
-    await p.locator(".statTabs b").first().waitFor({ timeout: 12000 });
+    await p.locator(".dashboard .next").first().waitFor({ timeout: 12000 });
     await wait(350);
     if (capture) {
       const folder = path.join(root, "docs");
@@ -57,6 +57,9 @@ async function demo() {
           animations: "disabled",
         });
       }
+      await save("resume");
+      await p.locator("#to-home").click();
+      await p.locator(".statTabs b").first().waitFor();
       await save("overview");
       await p.locator("#to-chat").click();
       await p.locator(".master .entry").first().click();
@@ -68,6 +71,24 @@ async function demo() {
       await p.locator("#to-auto").click();
       await p.locator(".detailScroll textarea").first().waitFor();
       await save("rules");
+      await p.goto(pathToFileURL(html).href + "?intro#setup");
+      await p.locator(".keduGuide").waitFor();
+      await p.locator(".master .entry").first().click();
+      await p.getByRole("button", {name:"生成单会话草稿"}).waitFor();
+      await save("first-rule");
+      await p.goto(pathToFileURL(html).href + "?bridge#activity");
+      await p.getByRole("button", {name:"配置 Bridge 插件"}).click();
+      await p.locator(".bridgeGuide details[open]").waitFor();
+      await save("bridge-guide");
+      const button = name => p.getByRole("button", { name, exact: true });
+      await button("自动准备插件").click();
+      await button("确认准备").click();
+      await button("手动安装并启用").waitFor();
+      await save("bridge-activate");
+      await button("手动安装并启用").click();
+      await button("确认安装并启用").click();
+      await p.locator(".bridgeGuide").getByText("自检通过", { exact: true }).waitFor();
+      await save("bridge-verified");
       assert.deepEqual(errors, []);
       assert.deepEqual(attempts, []);
       console.log(

@@ -26,6 +26,20 @@ class Distribution(unittest.TestCase):
             with self.assertRaises(module["Problem"]):
                 app.dispatch("desk", "subscriptionGuide", {})
 
+    def test_download_progress_stays_within_the_reviewed_size(self):
+        import io
+        from contextlib import redirect_stdout
+        meter = runpy.run_path(str(ROOT/"tools"/"one_click.py"))["download_progress"]
+        output = io.StringIO()
+        with patch.dict(meter.__globals__, SIZE=4), redirect_stdout(output):
+            self.assertEqual(meter(io.BytesIO(b"demo")), b"demo")
+            self.assertIn("100.0%", output.getvalue())
+            self.assertEqual(meter(io.BytesIO(b"bad")), b"bad")
+            with self.assertRaises(ValueError):
+                meter(io.BytesIO(b"extra"))
+            with patch("time.monotonic", side_effect=[0, 601]), self.assertRaises(RuntimeError):
+                meter(io.BytesIO(b"demo"))
+
     def test_standalone_archive_uses_verified_runtime(self):
         packager = runpy.run_path(str(ROOT/"tools"/"portable.py"))
         verify = packager["verify_runtime"]

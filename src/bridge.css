@@ -1,0 +1,71 @@
+.bridgePrompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 13px 15px;
+  gap: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.bridgePrompt > svg { color: var(--blue); width: 18px; flex-shrink: 0; }
+.bridgePrompt .grow { flex: 1 1 208px; }
+.bridgePrompt small { display: block; margin-top: 3px; line-height: 1.6; overflow-wrap: anywhere; }
+.bridgePrompt > .row { margin-left: auto; }
+.bridgeSteps, .bridgePaths {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 12px;
+  background: var(--faint);
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.bridgePaths { gap: 4px; }
+.bridgePaths code + small { margin-top: 7px; }
+.bridgePaths code { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
+.bridgeGuide { overflow-wrap: anywhere; }
+.bridgeGuide ol.bridgeStepsBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 0 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+.bridgeGuide .bridgeStepsBar li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.bridgeStepsBar i {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--hover);
+  font-style: normal;
+  font-size: 12px;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+.bridgeStepsBar i svg { width: 14px; }
+.bridgeGuide .bridgeStepsBar li[aria-current] { color: var(--blue); font-weight: 600; }
+.bridgeStepsBar li[aria-current] i { color: var(--paper); background: var(--blue); }
+.bridgeGuide .bridgeStepsBar li.done { color: var(--positive); }
+.bridgeStepsBar .done i { background: var(--greenbg); }
+.bridgeSteps p > svg { color: var(--positive); vertical-align: middle; width: 16px; }
+.bridgeAction { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.bridgeAction > :first-child { flex: 1 1 200px; }
+.bridgeGuide .guideBody .btn { align-self: flex-start; }
+.bridgeFoot { border-top: 1px solid var(--line); padding-top: 8px; }
+.bridgeGuide .bridgeFoot .btn { padding-inline: 0; }
+@media (max-width: 580px) {
+  .bridgeGuide .bridgeStepsBar li { flex-direction: column; gap: 3px; font-size: 12px; }
+  .bridgeSteps { padding: 12px; }
+  .bridgeAction .btn { width: 100%; }
+  .bridgePrompt > .row { margin-left: 0; }
+}

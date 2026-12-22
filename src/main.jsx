@@ -53,6 +53,7 @@ import {
   Empty,
 } from "./core";
 import { Board, Jobs, Settings } from "./board";
+import { BridgePrompt, useBridgeStatus } from "./bridge";
 import { Auto, Composer } from "./rules";
 import { Usage } from "./usage";
 import { Chat, Agents, Access } from "./comms";
@@ -72,20 +73,20 @@ import "./dashboard.css";
 import "./inspection.css";
 import "./portion.css";
 const routes = {
-  home: ["用量总览", LayoutDashboard, Home],
-  realtime: ["实时用量", Activity, Realtime],
-  requests: ["请求日志", Rows3, Requests],
-  hours: ["时段分析", CalendarDays, Hours],
-  sessions: ["会话用量", ChartBar, Sessions],
-  models: ["模型与渠道", PieChart, Models],
-  usage: ["额度预测", ChartNoAxesCombined, Usage],
-  activity: ["排班动态", PanelsTopLeft, Board],
+  activity: ["续跑中心", PanelsTopLeft, Board],
   auto: ["自动续跑", ShieldCheck, Auto],
   jobs: ["任务记录", History, Jobs],
   plan: ["新建排班", Plus, Composer],
   chat: ["会话", MessagesSquare, Chat],
   agents: ["子代理", Bot, Agents],
   access: ["外部接入", Cable, Access],
+  usage: ["额度预测", ChartNoAxesCombined, Usage],
+  home: ["用量总览", LayoutDashboard, Home],
+  realtime: ["实时用量", Activity, Realtime],
+  sessions: ["会话用量", ChartBar, Sessions],
+  requests: ["请求日志", Rows3, Requests],
+  hours: ["时段分析", CalendarDays, Hours],
+  models: ["模型与渠道", PieChart, Models],
   settings: ["设置", Settings2, Settings],
   mini: ["刻度", Activity, Mini],
 };
@@ -173,7 +174,7 @@ function Quick() {
   );
 }
 function Root() {
-  const [route, setRoute] = useState({ page: "home", key: 0 }),
+  const [route, setRoute] = useState({ page: "activity", key: 0 }),
     page = route.page,
     ref = useRef(route);
   const [hidden, hide] = useState(true),
@@ -204,6 +205,7 @@ function Root() {
     mounted = useRef(false),
     hiddenRef = useRef(true);
   const actions = useRef({});
+  const bridge = useBridgeStatus(page, hidden);
   const ledger = useLedger(page, live?.scope, hidden, refreshKey, live?.quota);
   const feed = useSubscriptionFeed(ledger);
   // Keep this separate from live usage, which also feeds the rules UI.
@@ -219,7 +221,7 @@ function Root() {
     [live?.quota, live?.usage, live?.scope, ledger.data, ledger.error],
   );
   const mini = page === "mini",
-    prior = useRef("home"),
+    prior = useRef("activity"),
     [pinned, pin] = useState(false);
   const [sync, engine] = useLiveSync({
     page,
@@ -494,7 +496,7 @@ function Root() {
       },
       true,
     );
-  function navigate(key) {
+  function navigate(key, guide = false) {
     if (key === "hide") {
       hiddenRef.current = true;
       hide(true);
@@ -510,7 +512,7 @@ function Root() {
       if (wasHidden) fetchPage();
       return;
     }
-    go(key);
+    go(key, key === "auto" && guide ? { guide: true } : {});
   }
   actions.current = {
     navigate,
@@ -529,7 +531,7 @@ function Root() {
   };
   useEffect(() => {
     function listen(e) {
-      if (e.detail.navigation) actions.current.navigate(e.detail.navigation);
+      if (e.detail.navigation) actions.current.navigate(e.detail.navigation, e.detail.guide === true);
     }
     function keys(e) {
       if (locked.current || dlg.current || e.isComposing) return;
@@ -561,6 +563,7 @@ function Root() {
   }, [reduce]);
   const q = overview?.queue;
   const ctx = {
+    bridge,
     feed,
     ledger,
     forecast,
@@ -633,9 +636,9 @@ function Root() {
         <aside>
           <button
             className="brand"
-            aria-label="刻度 · 用量总览"
-            data-help={compact ? "用量总览" : undefined}
-            onClick={() => go("home")}
+            aria-label="刻度 · 续跑中心"
+            data-help={compact ? "续跑中心" : undefined}
+            onClick={() => go("activity")}
           >
             <img src="mark.svg" />
             <span>刻度</span>
@@ -659,7 +662,7 @@ function Root() {
                 p === "jobs" ? live?.jobs.filter(pending).length : null;
               return (
                 <div key={p} className={"navrow nr-" + p}>
-                  {["activity", "chat"].includes(p) && (
+                  {["chat", "usage", "settings"].includes(p) && (
                     <div className="navline" />
                   )}
                   <button
@@ -750,7 +753,7 @@ function Root() {
               variant="ghost"
               onClick={() => go(mini ? prior.current : "mini")}
             />
-            <Refresh busy={busy} onClick={() => fetchPage()} />
+            <Refresh busy={busy} onClick={() => { if (["settings", "activity", "agents"].includes(page)) bridge.refresh(); return fetchPage(); }} />
             <Button
               title="收进系统托盘"
               icon={ArrowDownToLine}
@@ -779,7 +782,7 @@ function Root() {
                 />
               ) : (
                 <Empty
-                  action={<Button onClick={() => fetchPage()}>重新读取</Button>}
+                  action={<div className="stack"><Button onClick={() => fetchPage()}>重新读取</Button><BridgePrompt /></div>}
                 >
                   暂时无法核对当前账号
                 </Empty>

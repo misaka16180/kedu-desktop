@@ -1,0 +1,90 @@
+.keduGuideEntry {
+  padding: 5px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.keduGuide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  background: var(--faint);
+  overflow-wrap: anywhere;
+}
+.keduScopes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr));
+  gap: 7px;
+}
+.keduScopes button {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  padding: 10px 6px;
+  font-weight: 600;
+  white-space: normal;
+}
+.keduScopes button[aria-pressed="true"] {
+  background: var(--active);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.keduScopes svg {
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.keduScopeNote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: var(--blue);
+}
+
+.keduSingleReview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.keduReviewTarget {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--faint);
+  border-left: 3px solid var(--positive);
+  border-radius: 6px;
+}
+.keduReviewTarget strong {
+  color: var(--positive);
+}
+.keduReviewTarget code {
+  font: 12px/1.5 Consolas, monospace;
+  color: var(--muted);
+  white-space: normal;
+  user-select: text;
+}
+.keduSingleReview dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 7px 14px;
+  margin: 0;
+}
+.keduSingleReview dt {
+  color: var(--muted);
+}
+.keduSingleReview dd {
+  margin: 0;
+  min-width: 0;
+}
+.keduReviewText {
+  white-space: pre-wrap;
+  user-select: text;
+  max-height: 9em;
+  overflow: auto;
+}

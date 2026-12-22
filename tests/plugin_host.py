@@ -114,7 +114,14 @@ def test(temp, windows_zip, plugin_zip, cli):
         return r.stdout.decode("utf8")
 
     assert "尚未安装" in manage("status", 2)
-    assert "自检通过" in menu("1")
+    assert "插件已准备好" in menu("1")
+    assert "尚未启用" in manage("status", 2)
+    assert "插件已准备好" in manage("prepare")
+    assert not tomllib.loads(config.read_text("utf8")).get("plugins")
+    assert not (home / "plugins/cache/kedu-local").exists()
+    assert "确认安装并启用" in menu("4\r\nN")
+    assert "尚未启用" in manage("status", 2)
+    assert "自检通过" in menu("4\r\nY")
     before = config.read_bytes()
     assert "自检通过" in manage("install") and before == config.read_bytes()
     assert "自检通过" in manage("status")
@@ -155,7 +162,45 @@ def test(temp, windows_zip, plugin_zip, cli):
     print("PASS old plugin, manual MCP, occupied marketplace all left intact", flush=True)
     if (app / "codex-plugin/Bridge.cmd").exists():
         config.write_text("", encoding="utf8")
-        assert "自检通过" in menu("1", True)
+        def desktop(op, data=None, fail=False):
+            code = ("import sys, runpy, json; "
+                    "f=runpy.run_path(sys.argv[1])['plugin_request']; "
+                    "r=f(sys.argv[2], json.loads(sys.argv[3])); print(json.dumps(r))")
+            r = sp.run([str(py), "-I", "-B", "-X", "utf8", "-c", code, str(app/"Codex Bridge/Bridge.pyw"),
+                        op, json.dumps(data or {})], env=env, cwd=temp, capture_output=True, timeout=60,
+                       creationflags=sp.CREATE_NO_WINDOW)
+            if fail:
+                assert r.returncode != 0, op
+                return
+            assert not r.returncode, (op, r.stderr[-360:])
+            return json.loads(r.stdout.splitlines()[-1])
+
+        assert desktop("bridgeInfo")["state"] == "missing"
+        desktop("bridgePrepare", {}, True)
+        desktop("bridgePrepare", {"confirmed":1}, True)
+        desktop("bridgePrepare", {"confirmed":True,"path":"C:"}, True)
+        assert config.read_bytes() == b""
+        assert desktop("bridgePrepare", {"confirmed":True})["state"] == "prepared"
+        before = config.read_bytes()
+        assert desktop("bridgeCheck")["state"] == "prepared"
+        desktop("bridgeEnable", {}, True)
+        assert config.read_bytes() == before and not tomllib.loads(before.decode()).get("plugins")
+        r = desktop("bridgeEnable", {"confirmed":True})
+        assert r["state"] == "enabled" and r["verified"]
+        assert desktop("bridgeInfo")["state"] == "enabled"
+        assert desktop("bridgeCheck")["verified"]
+        assert "enabled = true" in config.read_text("utf8")
+        # Simulate the user's switch in the disposable client, never force it back on.
+        config.write_text(config.read_text("utf8").replace("enabled = true", "enabled = false"), "utf8")
+        disabled = config.read_bytes()
+        assert desktop("bridgeInfo")["state"] == "disabled"
+        desktop("bridgeEnable", {"confirmed":True}, True)
+        assert config.read_bytes() == disabled
+        assert "已移除" in menu("3\r\nY", True)
+        assert desktop("bridgeInfo")["state"] == "missing"
+        assert "插件已准备好" in menu("1", True)
+        assert "自检通过" in menu("4\r\nY", True)
+        print("PASS desktop startup, explicit preparation, no implicit activation, enable, selftest, disabled and removed")
         assert "自检通过" in menu("2", True)
         assert "已移除" in menu("3\r\nY", True)
         print("PASS desktop-bundled double-click route")

@@ -1,24 +1,52 @@
 # 刻度 · Codex 桥接插件
 
-让 Codex 在加载插件时接入刻度，查看本机消息桥的状态，让已指派的子代理领取消息、答复或按规则转交。**只看用量、在工作台发消息或安排续跑，无需安装插件。**
+**刻度已附带这套插件。** 如果只想让 Codex 在额度或网络恢复后自动继续，打开刻度的 **续跑中心**，按[续跑指南](https://misaka16180.github.io/kedu-desktop/guide.html#resume-1)设置即可。
 
-[下载插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Codex-Bridge.zip) · [下载刻度及核对文件](https://misaka16180.github.io/kedu-desktop/#download) · [查看桥接引擎](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
+要让 Codex 加载消息桥，或让已分配的子代理领取消息、答复或按规则转交，请安装 Bridge。安装后仍需单独选择会话和授权范围。
 
-## 已有刻度 8.9 RC3
+[插件图解](https://misaka16180.github.io/kedu-desktop/guide.html#bridge-1) · [下载含插件的完整工作台](https://misaka16180.github.io/kedu-desktop/#download) · [单独下载 RC4 插件](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Codex-Bridge.zip) · [桥接引擎源码](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
 
-1. **保留现有工作台**。先把刻度放在准备长期使用的位置。无论从 GitHub 还是夸克下载，只要能打开同版的 **KEDU.exe**，就无需重装。已有可用的旧版 Bridge 或手动配置的 MCP 时，请跳到下面的「已有接入」。
-2. **解压插件 ZIP**。在解压出的 `codex-plugin` 文件夹中双击 **Bridge.cmd**。如果弹出文件选择框，选平时使用的 **KEDU.exe**。也可以把这个 EXE 拖到 **Bridge.cmd** 上。无需管理员权限或另装 Python。
-3. **核对两个目录**。窗口会显示工作台位置和 Codex 配置目录。确认无误后输入 **1** 回车。选错可以直接回车退出。请保留工作台目录，日后移动前先卸载插件。
-4. **保存手头工作，重新打开 Codex**。到插件管理中查看本机来源 **刻度 KEDU** 下的 **刻度 · Codex Bridge**。已有会话可能需要重新打开才能看到新工具。加载时机由 Codex 决定。
+## 安装和启用
 
-> 第一次安装不会新增绑定、创建会话或发送测试消息。**如果之前启用了接入或排班，插件加载后可以恢复它们**。若暂时不希望投递，请先在刻度中暂停排班并停用相关入口。
+Windows 免安装包和源码构建结果都带插件。先把程序放在固定位置，在 **续跑中心 → 配置 Bridge 插件** 查看检测结果。只要本机已经有能用的旧插件或手动 MCP 接入，就不必再装一份。
 
-## 怎么确认能用
+### 从刻度安装
 
-- 再次打开 **Bridge.cmd → 2 检查**。它核对 Codex 登记的服务、运行目录和配置位置，并在临时空白配置中完成四个工具的自检。不会消耗模型额度。
-- 要看当前会话是否加载，请在 Codex 中查看可用工具。`bridge_status` 查看接入状态，`bridge_settings` 打开刻度设置。**接口未启用**表示还没开启对应的本机接入。
+1. **准备插件**　看到「未安装」时，点 **自动准备插件**，核对工作台位置和 Codex 配置目录，选 **确认准备**。刻度会用临时空白配置自检，再向 Codex 添加本机插件源。此时插件尚未启用。
+2. **手动启用**　打开 **Codex → 插件**，在 **刻度 KEDU · 本机** 找到 **刻度 · Codex Bridge**，安装并确认开关已打开。也可以留在刻度，点 **手动安装并启用 → 确认安装并启用**。两种方式选一种即可。
+3. **核对工具**　回到刻度，点 **重新检测** 或 **运行自检**。自检通过后，可在「子代理」查看收件箱，在「外部接入」选择具体目标和权限。
+
+[在线演练](https://misaka16180.github.io/kedu-desktop/try.html#settings)使用虚构数据，刷新即可重来。
+
+> **安装和启用的区别**　准备只会添加本机插件源。在本版测试的 Codex CLI 中，执行安装命令会同时启用插件，所以最后一步需要你手动确认。加载后可以恢复你原先开启的接入和排班。暂时不希望投递时，请先在刻度中暂停排班并停用相关入口。安装不会新增绑定或发送测试消息。
+
+### 用脚本手动安装
+
+进入 **KEDU → codex-plugin**，双击 **Bridge.cmd**。如果使用单独的插件 ZIP，先全部解压，再按提示选择同版的 **KEDU.exe**。核对显示的两个目录。选错时直接回车退出。
+
+| 输入 | 作用 |
+| --- | --- |
+| **1** | 准备本机插件源。下一步到 Codex 手动安装并启用。 |
+| **2** | 检查登记。已启用时验证服务位置并在空白配置中自检。 |
+| **3**，再输入 **Y** | 移除此插件和专用插件源，保留授权和排班。 |
+| **4**，再输入 **Y** | 通过 Codex 安装并启用。可直接选此项，不用先选 1。 |
+
+## 检测结果怎么读
+
+| 看到的状态 | 下一步 |
+| --- | --- |
+| 未安装 | 需要收件时再准备。点「暂不安装」后仍可从设置进入。 |
+| 待手动启用 | 本机插件源已就绪。还要手动安装并启用。 |
+| 已停用 | 在 Codex 的「插件 → 已安装」中打开开关。刻度不会擅自打开。 |
+| 已启用 | 已核对配置和本机插件文件。点「运行自检」检查服务和四个工具。 |
+| 自检通过 | 本机登记和独立测试通过。请在当前 Codex 会话的可用工具中确认是否加载。 |
+| 需核对 | 可能已配置其他版本、手动服务或旧目录。先核对来源，避免重复安装。 |
+
+回到刻度会再次读取本机配置。若原会话仍看不到工具，保存手头工作，再重新打开 Codex。会话加载时机由 Codex 决定。
+
+- `bridge_status` 查看本机接入状态，`bridge_settings` 打开刻度设置。**接口未启用**表示还没开启相应的本机接入。
 - 子代理通过 `bridge_receive` 和 `bridge_decide` 处理分配给自己的消息。需要宿主提供会话身份，休眠中的子代理未必立即响应。桌面收件箱只支持答复。
-- 外部程序要给已有主会话发消息，请在刻度的**外部接入**核对目标、按需授权。端口、权限和回执见[接入说明](https://github.com/misaka16180/kedu-desktop/blob/main/docs/bridge.md)。请勿把绑定密钥贴到聊天里。
+- 外部程序要给已有主会话发消息，请在刻度的 **外部接入** 核对目标、按需授权。端口、权限和回执见[接入说明](https://github.com/misaka16180/kedu-desktop/blob/main/docs/bridge.md)。请勿把绑定密钥贴到聊天里。
 
 ## 已有接入
 
@@ -32,6 +60,9 @@
 插件与工作台共用一份 [MCP 实现](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)。独立 ZIP 仅含开源的注册工具、清单模板、本文和 MIT 许可。使用 Windows x64 和支持 `codex plugin` 的 Codex CLI。构建后的源码目录也可使用以下命令。
 
 ```powershell
+# 只准备本机插件源。若在 Codex 中手动启用，可跳过下一条 install。
+python -I -B -X utf8 .\codex-plugin\manage.py prepare
+# 安装时会同时启用，请确认后执行。
 python -I -B -X utf8 .\codex-plugin\manage.py install
 python -I -B -X utf8 .\codex-plugin\manage.py status
 python -I -B -X utf8 .\codex-plugin\manage.py remove
@@ -39,7 +70,7 @@ python -I -B -X utf8 .\codex-plugin\manage.py remove
 
 安装器把 `marketplace.json`、`plugin.json`、`stdio.json` 渲染到本机的 `%CODEX_HOME%\kedu-bridge-plugin`。默认配置根目录为 `%USERPROFILE%\.codex`。安装时才填入本机的解释器和程序绝对路径。请勿分享生成的目录。源码仓库本身需要先构建，不能直接当作已安装的本机插件源。
 
-安装和移除均通过 [Codex 插件命令](https://developers.openai.com/plugins/build/plugins) 完成。仅在原目录丢失且已确认来源为本插件时，才需要手动移除登记。
+本机插件源使用 [Codex 插件源命令](https://developers.openai.com/plugins/build/plugins) 登记。也可以在 [Codex 插件页](https://learn.chatgpt.com/docs/plugins) 手动安装。仅在原目录丢失且已确认来源为本插件时，才需要手动移除登记。
 
 ```powershell
 codex plugin remove codex-bridge@kedu-local

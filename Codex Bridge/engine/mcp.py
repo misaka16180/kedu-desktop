@@ -131,7 +131,7 @@ def window(root,silent=False):
             "-X",
             "utf8",
             str(HERE.parent / "Bridge.pyw"),
-            "home" if silent else "settings",
+            "activity" if silent else "settings",
             *(["--tray"] if silent else []),
         ],
         cwd=str(HERE),
@@ -195,7 +195,7 @@ def serve(cfg):
                 res["result"] = {
                     "protocolVersion": version,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.3"},
+                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.4"},
                 }
             elif method == "tools/call" and params.get("name") in (
                 "bridge_receive",
