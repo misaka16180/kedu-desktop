@@ -1,0 +1,1 @@
+window.KEDU_SUMS={"Kedu-8.9.0-rc.2-Windows-x64.zip":"2a4efbed6e57369307ca394e0a51e798d341717e4ec7b8087f2047ccf04d48b8","Kedu-8.9.0-rc.2-Source.zip":"2c95d82ff47ae7439dcdc4ef363f262e9b517086ae5b0f7be07dbb311336a934","Kedu-8.9-Interactive.html":"7455e8e8ca045f26fe77f4b1437ac67118707e550b99961c8dec03eeaa772a0e"};
