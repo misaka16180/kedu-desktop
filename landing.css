@@ -759,6 +759,28 @@ code,
   font-size: 14px;
   margin: 0;
 }
+.plugin-row,
+.plugin-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.plugin-row {
+  justify-content: space-between;
+  margin-top: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--kd-line);
+  color: var(--kd-body);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.plugin-row strong {
+  font-size: 16px;
+}
+.plugin-links a {
+  padding-block: 6px;
+}
 .notice {
   margin-top: 22px;
   display: flex;
@@ -789,6 +811,9 @@ code,
 .check > :first-child p {
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+.check > :first-child .text-link:first-of-type {
+  margin-right: 16px;
 }
 .check > :first-child .text-link {
   font-size: 14px;
