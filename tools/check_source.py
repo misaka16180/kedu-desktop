@@ -22,7 +22,7 @@ GENERATED = {
         "BridgeDesk.exe", "Bridge.ico", "Microsoft.Web.WebView2.Core.dll",
         "Microsoft.Web.WebView2.WinForms.dll", "WebView2Loader.dll", "LICENSE.txt", "NOTICE.txt")
 }
-PICTURES = {"docs/overview.png", "docs/conversations.png", "docs/rules.png"}
+PICTURES = {"docs/overview.png", "docs/conversations.png", "docs/rules.png", "docs/quit-confirm.png"}
 SUFFIXES = {".md", ".txt", ".svg", ".py", ".pyw", ".cjs", ".js", ".jsx", ".css", ".html", ".cs", ".cmd", ".bat"}
 RAWFILES = {"LICENSE", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "Codex Bridge/engine/planner/radar.json"}
 PATTERNS = {

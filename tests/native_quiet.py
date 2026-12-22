@@ -65,6 +65,12 @@ def main():
                 proc.wait(timeout=5)
                 raise
         assert proc.returncode==0
+        trailing = []
+        while True:
+            row = output.get(timeout=5)
+            if row is None:break
+            trailing.append(row)
+        assert sum(row.get("event")=="closing" for row in trailing)==1,trailing
         print("PASS real WebView2 startup, valid window handle, tray source notifications, hidden state and clean exit. No backend connected.")
 
 

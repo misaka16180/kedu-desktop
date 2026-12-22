@@ -81,7 +81,7 @@ def include(source):
     for n, data in source.items():
         if (n.startswith(("licenses/", "Codex Bridge/engine/", "Codex Bridge/workbench/"))
             or n in ("Codex Bridge/Bridge.pyw", "Codex Bridge/使用说明.md", "SECURITY.md",
-                     "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
+                     "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "docs/quit-confirm.png", "LICENSE", "THIRD_PARTY_NOTICES.md",
                      "src/pricelist.js", "src/valuation.js", "package-lock.json")):
             files[n] = data
     files["support/check.py"] = source["tools/portable_check.py"]

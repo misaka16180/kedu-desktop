@@ -91,7 +91,7 @@ class Codex:
 
     def __enter__(self):
         try:
-            self.call('initialize', clientInfo={'name':'local_codex_bridge','version':'8.9.0-rc.2'},
+            self.call('initialize', clientInfo={'name':'local_codex_bridge','version':'8.9.0-rc.3'},
                       capabilities={'experimentalApi': True})
             self._write({'method':'initialized'})
             return self

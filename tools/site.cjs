@@ -18,8 +18,8 @@ const crypto = require("node:crypto");
 const sums = {};
 const expected = [
   "Kedu-8.9-Interactive.html",
-  "Kedu-8.9.0-rc.2-Source.zip",
-  "Kedu-8.9.0-rc.2-Windows-x64.zip",
+  "Kedu-8.9.0-rc.3-Source.zip",
+  "Kedu-8.9.0-rc.3-Windows-x64.zip",
 ];
 for (const line of fs
   .readFileSync(path.join(release, "SHA256SUMS.txt"), "utf8")
@@ -37,6 +37,23 @@ for (const line of fs
   sums[file] = h;
 }
 assert.deepEqual(Object.keys(sums).sort(), expected.sort());
+// Compute component hashes from the already checked archives. Never execute
+// files from the ZIP or source signing keys from the local computer.
+const parts = JSON.parse(require("node:child_process").execFileSync("python", [
+  "-I", "-B", "-X", "utf8", "-c", [
+    "import sys, hashlib, zipfile, json",
+    "def checks(path, names):",
+    "    with zipfile.ZipFile(path) as z:",
+    "        out = {}",
+    "        for name in names:",
+    "            data = z.read(name)",
+    "            out[name.split('/')[-1]] = hashlib.sha256(data).hexdigest()",
+    "        return out",
+    "print(json.dumps({**checks(sys.argv[1], ['KEDU/KEDU.exe', 'KEDU/Codex Bridge/desktop/BridgeDesk.exe']), **checks(sys.argv[2], ['kedu-desktop/Build-KEDU.bat'])}))",
+  ].join("\n"),
+  path.join(release, expected[2]), path.join(release, expected[1]),
+], {encoding:"utf8", windowsHide:true}));
+assert.deepEqual(Object.keys(parts).sort(), ["BridgeDesk.exe", "Build-KEDU.bat", "KEDU.exe"]);
 fs.mkdirSync(out);
 for (const file of ["index.html", "landing.css", "landing.js"])
   fs.copyFileSync(path.join(root, "site", file), path.join(out, file));
@@ -51,7 +68,8 @@ fs.copyFileSync(
 );
 fs.writeFileSync(
   path.join(out, "checksums.js"),
-  "window.KEDU_SUMS=" + JSON.stringify(sums) + ";\n",
+  "window.KEDU_SUMS=" + JSON.stringify(sums) + ";\n" +
+  "window.KEDU_PARTS=" + JSON.stringify(parts) + ";\n",
 );
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 console.log("Static site built with verified release checksums.");

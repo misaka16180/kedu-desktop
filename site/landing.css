@@ -410,6 +410,54 @@ h3 {
 .warn {
   color: #ffb58e;
 }
+.check {
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  margin-bottom: 36px;
+}
+.check-box { padding-left: 7%; }
+#status.good, #status.warn { font-size: 13px; line-height: 1.8; }
+#next-action {
+  margin: 0;
+  color: var(--fg);
+  font-size: 14px;
+  flex-basis: 100%;
+}
+.help {
+  display: grid;
+  grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+  gap: 6%;
+  border-top: 1px solid var(--line);
+  padding: 44px 0 70px;
+  scroll-margin-top: 12px;
+}
+.help h2 { font-size: clamp(25px, 2.5vw, 34px); }
+.help p { margin: 10px 0; line-height: 1.75; }
+.solutions details { border-bottom: 1px solid var(--line); }
+.solutions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  cursor: pointer;
+  line-height: 1.5;
+  font-weight: 600;
+  list-style: none;
+}
+.solutions summary::after { content: "+"; color: var(--mint); font: 20px/1.1 Consolas,monospace; }
+.solutions summary::-webkit-details-marker { display: none; }
+.solutions details[open] summary::after { content: "−"; }
+.solutions summary:hover, .solutions details[open] summary { color: var(--lime); }
+.solutions summary:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.solutions p { max-width: none; margin: 0 0 14px; font-size: 15px; color: #c6d1d2; }
+.solutions a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 800px) {
+  .help { display: block; padding: 28px 0 40px; }
+  .solutions { margin-top: 16px; }
+  .solutions summary { font-size: 15px; }
+  .check-box { padding-left: 0; }
+  .check { gap: 20px; }
+}
 footer {
   border-top: 1px solid var(--line);
   gap: 20px;

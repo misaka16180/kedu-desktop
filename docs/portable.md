@@ -4,7 +4,7 @@
 
 - 需要 Microsoft Edge WebView2 运行时。系统中缺少时，可从[微软官方下载页](https://developer.microsoft.com/microsoft-edge/webview2/)安装 Evergreen Runtime。
 - 需要已登录的 Codex 与本机 Codex CLI。先打开 Codex 并登录，或确保系统能够找到 `codex.exe`。
-- 本包未做发布者代码签名。请核对来源和发布的 SHA-256。遇到系统安全提示时，先核实文件，切勿关闭安全防护。
+- 本包未做发布者代码签名。仅有陌生应用提醒时，[核对文件](https://misaka16180.github.io/kedu-desktop/#verify)且信任来源后可选「更多信息 → 仍要运行」。也可[自己构建](windows.md#build)。若出现具体威胁或 EXE 消失，先查保护历史，按[分情况说明](windows.md)处理。
 
 [逐步下载、核对与构建说明](windows.md) · [在线演示](https://misaka16180.github.io/kedu-desktop/) · [核对本版文件](https://misaka16180.github.io/kedu-desktop/#verify)
 

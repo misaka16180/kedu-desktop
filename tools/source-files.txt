@@ -57,6 +57,7 @@ docs/conversations.png
 docs/estimates.md
 docs/overview.png
 docs/portable.md
+docs/quit-confirm.png
 docs/rules.png
 docs/windows.md
 licenses/WebView2-LICENSE.txt
@@ -139,6 +140,7 @@ tests/portion85.cjs
 tests/predict.py
 tests/public.cjs
 tests/publicUI.cjs
+tests/quitUI.cjs
 tests/real_paths.py
 tests/realtime.cjs
 tests/rolling83.cjs
@@ -153,6 +155,7 @@ tests/sync.cjs
 tests/telemetry.cjs
 tests/test_adopt.py
 tests/test_channels.py
+tests/test_desktop_exit.py
 tests/test_diagnostics.py
 tests/test_distribution.py
 tests/test_history86.py

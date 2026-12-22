@@ -1,6 +1,6 @@
 {
   "name": "kedu-desktop",
-  "version": "8.9.0-rc.2",
+  "version": "8.9.0-rc.3",
   "private": true,
   "license": "MIT",
   "description": "Windows desktop for local Codex usage, quotas and resumable conversations",

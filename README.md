@@ -1,10 +1,10 @@
 # 刻度 KEDU
 
-**Codex 会话与用量工作台** · Windows x64 · 8.9.0-rc.2
+**Codex 会话与用量工作台** · Windows x64 · 8.9.0-rc.3
 
 看清还剩多少额度，找到需要接手的会话，让符合规则的中断任务在原会话里继续。
 
-[**直接在线体验**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载 Windows x64**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Windows-x64.zip)　·　[**下载一键构建源码**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.2/Kedu-8.9.0-rc.2-Source.zip)　·　[**核对文件**](https://misaka16180.github.io/kedu-desktop/#verify)
+[**直接在线体验**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载 Windows x64**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip)　·　[**下载一键构建源码**](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip)　·　[**核对文件**](https://misaka16180.github.io/kedu-desktop/#verify)
 
 [下载与 Windows 提示](docs/windows.md) · [Windows 免安装](docs/portable.md) · [连接 ModelDial](docs/estimates.md#连接-modeldial) · [试用演示](#本地演示) · [桌面构建](#运行桌面版) · [操作手册](Codex%20Bridge/使用说明.md) · [Bridge 接口](docs/bridge.md) · [隐私与安全](SECURITY.md)
 
@@ -31,7 +31,7 @@
 ## 第一次使用
 
 - **先试再装**　打开 [互动体验页](https://misaka16180.github.io/kedu-desktop/)，选择「接续对话」，在采访短片会话里发「继续」，再点「查回执」。所有记录和回复都来自浏览器中的演示脚本。不会连接账号、调用模型或真的发出消息。
-- **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.2) 获取 Windows ZIP。当前未做发布者数字签名。遇到系统警告，请先停止并阅读[核对和处理步骤](docs/windows.md)。
+- **下载即用**　在 [GitHub Releases](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3) 获取 Windows ZIP。当前未做发布者数字签名。仅遇到未知应用提醒时，核对一致且信任来源可选择「更多信息 → 仍要运行」。不想用预编译文件就[双击构建](docs/windows.md#build)。文件被隔离或删除？查看[保护历史与误报处理](docs/windows.md)。
 - **自行编译**　完整解压 Source ZIP，双击根目录的 **Build-KEDU.bat**。首次联网获取并校验构建工具。完成后打开「构建结果」，里面有 KEDU.exe 所在的完整文件夹和免安装 ZIP。
 
 ### 启动

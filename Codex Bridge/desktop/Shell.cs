@@ -19,7 +19,7 @@ sealed class Shell: Form {
     readonly string origin="https://bridge.local.invalid/index.html";
     NotifyIcon icon;
     ContextMenuStrip menu;
-    bool ready,quiet,finish;
+    bool ready,quiet,finish,closingSent;
     int initial;
     public Shell(string directory,int start,bool hidden){
         profile=directory;initial=start;quiet=hidden;
@@ -49,7 +49,7 @@ sealed class Shell: Form {
         icon=new NotifyIcon{Text="刻度 · Codex 工作台",Icon=new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Bridge.ico"),16,16),ContextMenuStrip=menu,Visible=true};
         icon.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Jump(9);};
         Resize+=(s,e)=>{if(ready&&Visible&&WindowState==FormWindowState.Minimized)Event("hide");else if(ready&&Visible&&quiet==false)Event("visible");};
-        Shown+=async(s,e)=>{try{await Run();}catch(Exception){if(!quiet&&!IsDisposed)MessageBox.Show("无法打开工作台。请检查 WebView2 和程序文件。","刻度 · Codex 工作台");End();}};
+        Shown+=async(s,e)=>{try{await Run();}catch(Exception){if(!quiet&&!finish&&!IsDisposed)MessageBox.Show("无法打开工作台。请检查 WebView2 和程序文件。","刻度 · Codex 工作台");End();}};
     }
     bool mini;
     Rectangle normal;
@@ -94,6 +94,10 @@ sealed class Shell: Form {
             args.Cancel=true;quiet=true;Event("hide");Hide();return;
         }
         base.OnFormClosing(args);
+        if(!args.Cancel&&ready&&!closingSent){
+            closingSent=true;
+            try{output.WriteLine("{\"id\":0,\"event\":\"closing\"}");}catch(IOException){}
+        }
     }
     protected override void OnFormClosed(FormClosedEventArgs e){
         ready=false;icon.Visible=false;icon.Dispose();menu.Dispose();base.OnFormClosed(e);
@@ -138,7 +142,7 @@ sealed class Shell: Form {
         while(!IsDisposed){
             var line=await input.ReadLineAsync();
             if(line==null){End();return;}
-            if(!IsDisposed&&web.Source==origin)web.PostWebMessageAsJson(line);
+            if(!finish&&!IsDisposed&&web.Source==origin)web.PostWebMessageAsJson(line);
         }
     }
     [STAThread] static void Main(string[] args){

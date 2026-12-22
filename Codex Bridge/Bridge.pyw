@@ -1,5 +1,5 @@
 """Single desktop lifetime. No per-page windows, navigation files or HTTP management endpoints."""
-import sys,os,json,threading,subprocess,ctypes as ct,time
+import sys,os,json,threading,subprocess,ctypes as ct,time,errno
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from ctypes import wintypes as wt
@@ -21,10 +21,13 @@ OPS={
  'desk':set('sourceLicense subscriptionGuide overview timeline control list pin history send delivery state switch bind remove rotate key web agents tree childHistory simulate routeCreate routeEdit routeKey routeSwitch routeRemove dmView dmSend dmCancel dmNudge childRequestInfo childPreview childRequest childRequestStatus'.split()),
  'plan':set('ccfeed pulse ledger sync readMeter scan board review activity meter sampleInterval jobs rules configure save change default receipt diagnostic adopt tokens open openUsage radar radarLocal pauseAll'.split())}
 
-def activate(root,index):
+def activate(root,index,lock):
+    # During a fast re-open the previous controller may still be draining
+    # work even though the window no longer exists. Retry the same lease.
     user=ct.windll.user32
     user.PostMessageW.argtypes=(wt.HWND,wt.UINT,wt.WPARAM,wt.LPARAM)
-    for _ in range(35):
+    for _ in range(65):
+        if lock.acquire():return False
         info=identity(root/'surface.process.json')
         if info:
             try:
@@ -33,7 +36,7 @@ def activate(root,index):
                 user.GetWindowThreadProcessId(wt.HWND(hwnd),ct.byref(pid))
                 if pid.value==info['pid']:
                     user.AllowSetForegroundWindow(info['pid'])
-                    if user.PostMessageW(hwnd,0x8000+117,index,0):return
+                    if user.PostMessageW(hwnd,0x8000+117,index,0):return True
             except (OSError,ValueError):pass
             found=[]
             @ct.WINFUNCTYPE(wt.BOOL,wt.HWND,wt.LPARAM)
@@ -48,9 +51,18 @@ def activate(root,index):
             user.EnumWindows(match,0)
             if found:
                 user.AllowSetForegroundWindow(info['pid'])
-                if user.PostMessageW(found[0],0x8000+117,index,0):return
+                if user.PostMessageW(found[0],0x8000+117,index,0):return True
         time.sleep(.08)
-    raise RuntimeError('instance not ready')
+    raise TimeoutError('instance not ready')
+
+def close_host_input(stream):
+    # A buffered write can fail again on close() after Windows has already
+    # closed the other end. Only tolerate disconnected-pipe errors here.
+    try:stream.close()
+    except OSError as exc:
+        if (exc.errno not in (errno.EPIPE,errno.EINVAL,errno.ECONNRESET)
+                and getattr(exc,'winerror',None) not in (109,232,233)):
+            raise
 
 class Application:
     def __init__(self,root):
@@ -61,6 +73,7 @@ class Application:
         self.feed=SubscriptionFeed(root)
         self.pipe=threading.Lock()
         self.stopped=False
+        self.ready=False
     def dispatch(self,ns,op,data):
         if not isinstance(data,dict) or op not in OPS.get(ns,()):raise Problem('操作不受支持。')
         if ns=='source':return self.feed.handle(op,data)
@@ -90,6 +103,38 @@ class Application:
     def changes(self):
         with Bell(self.root/'planner','changed') as bell:
             while not self.stopped and bell.wait(4000000):self.emit(dict(changed=True))
+    def receive(self,plan,desk,meter,subscription,source):
+        try:
+            for line in self.host.stdout:
+                if len(line)>19000000:continue
+                try:req=json.loads(line)
+                except ValueError:continue
+                if not isinstance(req,dict) or type(req.get('id'))!=int:continue
+                if req['id']==0:
+                    if req.get('event')=='closing':break
+                    if type(req.get('window'))==int:
+                        self.ready=True
+                        replace(self.root/'desktop-v5.hwnd',str(req['window']).encode())
+                    continue
+                if req.get('ns')=='plan':lane=subscription if req.get('op')=='readMeter' else meter if req.get('op') in ('pulse','ccfeed','ledger','tokens','radar','radarLocal') else plan
+                elif req.get('ns')=='source':lane=source
+                else:lane=desk
+                lane.submit(self.serve,req)
+        finally:
+            # Stop writes BEFORE executor shutdown waits for in-flight
+            # operations. A late reply must not flush to a closed WebView.
+            self.stopped=True
+    def shutdown(self):
+        from contextlib import ExitStack
+        self.stopped=True
+        with ExitStack() as stack:
+            stack.callback(self.host.wait,timeout=5)
+            stack.callback(self.host.stdout.close)
+            if hasattr(self.rt,'reception'):stack.callback(self.rt.close)
+            stack.callback(self.desk.close)
+            stack.callback(close_host_input,self.host.stdin)
+            stack.callback(self.plans.sampler.close)
+            stack.callback(self.feed.stop)
     def run(self,index,quiet):
         exe=ROOT/'desktop/BridgeDesk.exe'
         self.host=subprocess.Popen([str(exe),str(self.root/'surface-v5'),str(index),'quiet' if quiet else 'show'],cwd=exe.parent,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
@@ -101,21 +146,12 @@ class Application:
             threading.Thread(target=self.changes,daemon=True).start()
             threading.Thread(target=self.feed.watch,args=(self.emit,),daemon=True).start()
             with ThreadPoolExecutor(1) as plan,ThreadPoolExecutor(3) as desk,ThreadPoolExecutor(1) as meter,ThreadPoolExecutor(1) as subscription,ThreadPoolExecutor(1) as source:
-                for line in self.host.stdout:
-                    if len(line)>19000000:continue
-                    try:req=json.loads(line)
-                    except ValueError:continue
-                    if not isinstance(req,dict) or type(req.get('id'))!=int:continue
-                    if req.get('id')==0 and type(req.get('window'))==int:
-                        replace(self.root/'desktop-v5.hwnd',str(req['window']).encode())
-                        continue
-                    if req.get('ns')=='plan':lane=subscription if req.get('op')=='readMeter' else meter if req.get('op') in ('pulse','ccfeed','ledger','tokens','radar','radarLocal') else plan
-                    elif req.get('ns')=='source':lane=source
-                    else:lane=desk
-                    lane.submit(self.serve,req)
+                self.receive(plan,desk,meter,subscription,source)
         finally:
-            self.stopped=True;self.feed.stop();self.plans.sampler.close();self.host.stdin.close();self.desk.close();self.rt.close()
-            self.host.wait(timeout=5)
+            self.shutdown()
+
+class InstanceBusy(Exception):pass
+class DesktopFailure(Exception):pass
 
 def main():
     root=(Path(os.getenv('CODEX_HOME') or Path.home()/'.codex')/'kedu-desktop').resolve()
@@ -124,11 +160,23 @@ def main():
     quiet='--tray' in sys.argv
     lock=Lease(root/'desktop-v5.lock')
     if not lock.acquire():
-        if not quiet:activate(root,ROUTES.index(name))
-        return
-    try:Application(root).run(ROUTES.index('home' if name=='restore' else name),quiet)
+        if quiet:return
+        try:
+            if activate(root,ROUTES.index(name),lock):return
+        except TimeoutError as exc:
+            raise InstanceBusy from exc
+    try:
+        app=Application(root)
+        try:app.run(ROUTES.index('home' if name=='restore' else name),quiet)
+        except Exception as exc:
+            if app.ready:raise DesktopFailure from exc
+            raise
     finally:lock.close()
 if __name__=='__main__':
     try:main()
-    except Exception:
-        if '--tray' not in sys.argv:ct.windll.user32.MessageBoxW(None,'无法打开刻度，请检查程序文件与 WebView2。','刻度 · Codex 工作台',16)
+    except Exception as exc:
+        if '--tray' not in sys.argv:
+            if isinstance(exc,InstanceBusy):msg='上一个工作台仍在启动或退出。请稍等几秒，再打开刻度。'
+            elif isinstance(exc,DesktopFailure):msg='工作台连接异常，窗口已关闭。请重新打开刻度，并在任务记录中核对最近的操作。'
+            else:msg='无法打开刻度，请检查程序文件与 WebView2。'
+            ct.windll.user32.MessageBoxW(None,msg,'刻度 · Codex 工作台',16)
