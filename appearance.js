@@ -35,7 +35,7 @@
     root.dataset.preference = mode;
     document
       .querySelector("meta[name=theme-color]")
-      ?.setAttribute("content", value === "dark" ? "#111516" : "#f8faf5");
+      ?.setAttribute("content", value === "dark" ? "#0b1010" : "#f8faf5");
     if (button) {
       const title = "切换配色，当前" + labels[mode];
       button.title = title;

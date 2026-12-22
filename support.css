@@ -57,6 +57,9 @@ dialog.kd-note {
   text-wrap: balance;
   color: var(--kd-body);
 }
+.kd-note #kd-intro p:last-child {
+  text-wrap: pretty;
+}
 .kd-note #kd-intro span {
   white-space: nowrap;
 }
@@ -137,6 +140,9 @@ dialog.kd-note {
     padding-inline: 8px;
     gap: 5px;
   }
+}
+@media (max-width: 315px) {
+  .kd-note #kd-intro span { white-space: normal; }
 }
 @media (max-width: 386px) {
   #kd-signoff {
