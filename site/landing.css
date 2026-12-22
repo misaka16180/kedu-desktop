@@ -36,7 +36,7 @@ figure {
 }
 button,
 a,
-summary,
+.solutions summary,
 input {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -47,7 +47,7 @@ a {
 }
 button,
 input,
-summary {
+.solutions summary {
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -61,8 +61,7 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-summary:focus-visible,
-.picker:focus-within {
+.solutions summary:focus-visible {
   outline: 3px solid var(--kd-outline);
   outline-offset: 4px;
 }
@@ -479,62 +478,6 @@ h1 em {
   width: 18px;
   height: 18px;
 }
-.landing .kd-question {
-  background: transparent;
-  border: 0;
-  gap: 9px;
-  font-size: 13px;
-  padding: 0;
-  flex-direction: row;
-  justify-content: flex-start;
-  color: var(--kd-sub);
-  white-space: nowrap;
-}
-.landing .kd-question button {
-  font-size: 13px;
-  padding: 5px 8px;
-  gap: 4px;
-  min-height: 30px;
-  border-radius: 7px;
-}
-.landing .kd-question .kd-dismiss {
-  width: 27px;
-  height: 30px;
-  position: static;
-  color: var(--kd-sub);
-  padding: 0;
-}
-.landing .kd-question button svg {
-  width: 15px;
-  height: 15px;
-}
-.landing .kd-question button[aria-pressed="true"] {
-  background: var(--kd-quiet);
-  box-shadow: none;
-}
-.landing .kd-question.chooser-popup {
-  position: absolute;
-  top: calc(100% - 5px);
-  right: 0;
-  padding: 15px 16px;
-  background: var(--kd-panel);
-  border: 1px solid var(--kd-line);
-  border-radius: 12px;
-  box-shadow: 0 8px 30px #091a1221;
-  z-index: 2;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-.landing .chooser-popup .kd-dismiss {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-}
-.mobile-preference:not(:empty) .kd-question {
-  margin-top: 16px;
-}
-
 .section {
   padding-block: var(--pad);
 }
@@ -567,7 +510,7 @@ h3 {
 }
 .heading p,
 .choices p,
-.check p,
+.check > :first-child p,
 .support p {
   font-size: 15px;
   line-height: 1.82;
@@ -597,8 +540,7 @@ h3 {
   margin-bottom: 10px;
 }
 #journeys button,
-#expand,
-.picker {
+#expand {
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -613,8 +555,7 @@ h3 {
   border-radius: 9px;
 }
 #journeys button:hover,
-#expand:hover,
-.picker:hover {
+#expand:hover {
   background: var(--kd-hover);
   color: var(--kd-contrast);
 }
@@ -732,11 +673,17 @@ article:first-child .choice-icon svg {
   stroke-width: 0;
 }
 .choice-body {
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.choices p {
+.download-block .heading p,
+.choices p,
+.support p,
+.notice span,
+.check > :first-child p,
+.solutions summary {
   text-wrap: balance;
 }
 .choices h3 {
@@ -794,21 +741,17 @@ code,
 }
 .support {
   display: flex;
-  gap: 14px 20px;
-  align-items: baseline;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
   margin: 0 0 22px;
-  padding: 15px 20px;
+  padding: 10px 16px;
   background: var(--kd-quiet);
   border-radius: 11px;
-  font-size: 15px;
 }
 .support p {
   font-size: 14px;
   margin: 0;
-}
-.support strong {
-  color: var(--kd-contrast);
-  flex: none;
 }
 .notice {
   margin-top: 22px;
@@ -837,51 +780,13 @@ code,
   align-items: center;
   scroll-margin-top: 5px;
 }
-.check p {
+.check > :first-child p {
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-.check .text-link {
+.check > :first-child .text-link {
   font-size: 14px;
   margin-top: 14px;
-}
-.check-box {
-  padding: 20px 24px;
-  background: var(--kd-base);
-  border: 1px dashed color-mix(in srgb, var(--kd-line), var(--kd-fg) 25%);
-  border-radius: 12px;
-}
-.picker {
-  position: relative;
-  overflow: hidden;
-  padding: 9px 15px;
-  font-size: 14px;
-  color: var(--kd-contrast);
-  background: var(--kd-sel);
-  font-weight: 650;
-  border-radius: 8px;
-}
-.picker input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  font-size: 0;
-}
-#status {
-  margin-top: 9px;
-  white-space: pre-wrap;
-  font-size: 14px;
-}
-#status.good {
-  color: var(--kd-accent);
-}
-#status.warn {
-  color: var(--warn);
-}
-#next-action {
-  font-weight: 600;
 }
 .help {
   display: grid;
@@ -899,10 +804,10 @@ code,
   border-top: 1px solid var(--kd-line);
   min-width: 0;
 }
-details {
+.solutions details {
   border-bottom: 1px solid var(--kd-line);
 }
-summary {
+.solutions summary {
   list-style: none;
   display: flex;
   align-items: center;
@@ -913,30 +818,46 @@ summary {
   font-weight: 600;
   line-height: 1.55;
 }
-summary::-webkit-details-marker {
+.solutions summary::-webkit-details-marker {
   display: none;
 }
-summary:after {
+.solutions summary:after {
   content: "+";
   font: normal 22px/1 var(--mono);
   color: var(--kd-sub);
 }
-details[open] summary:after {
+.solutions details[open] summary:after {
   content: "−";
 }
-details[open] summary,
-summary:hover,
-summary:hover:after {
+.solutions details[open] summary,
+.solutions summary:hover,
+.solutions summary:hover:after {
   color: var(--kd-accent);
 }
-details p {
+.solutions details p {
   font-size: 15px;
   line-height: 1.95;
   color: var(--kd-body);
   margin: 0 25px 12px 0;
   overflow-wrap: anywhere;
 }
-details p:last-child {
+.solutions .app-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  vertical-align: middle;
+  margin-inline: 5px;
+  color: var(--kd-fg);
+  font-weight: 650;
+}
+.solutions strong {
+  color: var(--kd-fg);
+  font-weight: 650;
+}
+.solutions p {
+  text-wrap: pretty;
+}
+.solutions details p:last-child {
   padding-bottom: 13px;
 }
 footer {
@@ -1057,9 +978,6 @@ footer {
   .bar nav {
     gap: 17px;
   }
-  .landing .kd-question:not(.chooser-popup) button[data-choice="system"] svg {
-    display: none;
-  }
   #journeys button {
     font-size: 14px;
     padding: 9px;
@@ -1082,11 +1000,7 @@ footer {
     gap: 18px;
   }
   .support {
-    display: block;
-    padding: 13px 16px;
-  }
-  .support p {
-    margin-top: 4px;
+    padding: 11px 14px;
   }
 }
 @media (max-width: 800px) {
@@ -1139,9 +1053,6 @@ footer {
   }
   .check {
     gap: 22px;
-  }
-  .check-box {
-    padding: 17px;
   }
 }
 @media (max-width: 730px) {
@@ -1231,16 +1142,6 @@ footer {
   .demo {
     padding-top: 32px;
   }
-  .landing .kd-question {
-    gap: 4px;
-    justify-content: space-between;
-  }
-  .landing .kd-question button {
-    padding-inline: 6px;
-  }
-  .landing .kd-question .kd-choices {
-    gap: 1px;
-  }
   .intro .kicker {
     font-size: 13px;
   }
@@ -1278,7 +1179,7 @@ footer {
   }
   .choices,
   .check {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .choices h3 {
     font-size: 21px;
@@ -1306,12 +1207,12 @@ footer {
     margin-top: 25px;
     gap: 16px;
   }
-  summary {
+  .solutions summary {
     font-size: 16px;
     gap: 12px;
     padding-block: 17px;
   }
-  details p {
+  .solutions details p {
     font-size: 14px;
     margin-right: 8px;
   }
@@ -1321,6 +1222,17 @@ footer {
   }
   .foot nav {
     gap: 20px;
+  }
+}
+@media (max-width: 540px) {
+  .support {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px 18px;
+  }
+  .support button[data-support] {
+    min-height: 40px;
   }
 }
 @media (max-width: 470px) {
@@ -1340,14 +1252,6 @@ footer {
   .bar {
     gap: 6px;
   }
-  .landing .kd-question:not(.chooser-popup) {
-    font-size: 12px;
-    gap: 1px;
-  }
-  .landing .kd-question:not(.chooser-popup) button {
-    font-size: 12px;
-    padding-inline: 5px;
-  }
   .guide-bar {
     align-items: center;
   }
@@ -1357,11 +1261,9 @@ footer {
   .choices article {
     padding: 18px;
   }
-  .check-box {
-    padding: 16px;
-  }
   .support p {
     font-size: 13px;
+    line-height: 1.6;
   }
   .foot nav {
     font-size: 13px;
@@ -1403,8 +1305,8 @@ footer {
   .axis {
     font-size: 11px;
   }
-  .landing .kd-question:not(.chooser-popup) .kd-choices button svg {
-    display: none;
+  .choices h3 {
+    font-size: 19px;
   }
   .choices article {
     padding: 16px;
@@ -1428,8 +1330,7 @@ footer {
   .text-link,
   #journeys button,
   .site-tools a,
-  summary,
-  .picker,
+  .solutions summary,
   #expand {
     transition:
       background-color 0.13s,
@@ -1466,7 +1367,6 @@ footer {
   #projection {
     stroke: Highlight;
   }
-  .kd-question button[aria-pressed="true"],
   #journeys button[aria-pressed="true"] {
     border: 2px solid Highlight;
   }
@@ -1493,25 +1393,6 @@ footer {
   }
 }
 
-@media (max-width: 1140px) {
-  .mobile-preference:not(:empty) .kd-question:not([hidden]) {
-    max-width: 402px;
-    justify-content: space-between;
-  }
-}
-@media (min-width: 731px) and (max-width: 940px) {
-  .landing .kd-question:not(.chooser-popup) {
-    gap: 3px;
-    font-size: 12px;
-  }
-  .landing .kd-question:not(.chooser-popup) button {
-    font-size: 12px;
-    padding-inline: 5px;
-  }
-  .landing .kd-question:not(.chooser-popup) .kd-choices button svg {
-    display: none;
-  }
-}
 @media (min-width: 731px) and (max-width: 860px) {
   h1 {
     font-size: 39px;

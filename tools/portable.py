@@ -81,7 +81,7 @@ def include(source):
     for n, data in source.items():
         if (n.startswith(("licenses/", "Codex Bridge/engine/", "Codex Bridge/workbench/"))
             or n in ("Codex Bridge/Bridge.pyw", "Codex Bridge/使用说明.md", "SECURITY.md",
-                     "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "docs/quit-confirm.png", "docs/release-assets.png", "docs/release-check.png",
+                     "docs/bridge.md", "docs/estimates.md", "docs/windows.md", "docs/system-tray.png", "docs/quit-confirm.png", "docs/release-assets.png", "docs/release-check.png",
                      "LICENSE", "THIRD_PARTY_NOTICES.md",
                      "src/pricelist.js", "src/valuation.js", "package-lock.json")):
             files[n] = data
@@ -90,7 +90,8 @@ def include(source):
     files["README.md"] = (source["docs/portable.md"].replace(b"](../", b"](")
                           .replace(b"](estimates.md)", b"](docs/estimates.md)")
                           .replace(b"](bridge.md)", b"](docs/bridge.md)")
-                          .replace(b"](windows.md)", b"](docs/windows.md)"))
+                          .replace(b"](windows.md)", b"](docs/windows.md)")
+                          .replace(b"](windows.md#", b"](docs/windows.md#"))
     for n in sorted(gate.GENERATED):
         gate.require((ROOT/n).is_file() and not gate.link(ROOT/n), "Missing build output, run npm run build")
         files[n] = (ROOT/n).read_bytes()

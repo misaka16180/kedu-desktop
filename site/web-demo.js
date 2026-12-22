@@ -28,8 +28,7 @@
     toolbar.setAttribute("data-palette", "");
     toolbar.setAttribute("aria-label", "切换配色");
     tour.insertBefore(toolbar, downloads);
-    const prompt = document.createElement("div");
-    prompt.hidden = true;
+    const prompt = document.createElement("dialog");
     prompt.setAttribute("data-appearance", "");
     tour.after(prompt);
   }

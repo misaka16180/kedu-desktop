@@ -9,11 +9,36 @@ const release = path.resolve(args[0]),
   out = path.resolve(args[1]);
 assert(path.relative(root, out).startsWith(".." + path.sep) && !fs.existsSync(out));
 const crypto = require("node:crypto");
+// Check reader-facing labels and download targets before generating Pages.
+const { version } = require("../package.json");
+const label = version.replace(/(?:\.0)?-rc\.(\d+)$/, " RC$1");
+const text = (file) => fs.readFileSync(path.join(root, file), "utf8");
+for (const file of [
+  "docs/windows.md",
+  "Codex Bridge/使用说明.md",
+  "site/index.html",
+  "site/guide.html",
+]) {
+  const labels = text(file).match(/\b\d+\.\d+(?:\.\d+)? RC\d+\b/g) || [];
+  assert(
+    text(file).includes(label) && labels.every((v) => v === label),
+    file + ": expected " + label,
+  );
+}
+for (const file of ["README.md", "docs/windows.md", "site/index.html", "site/guide.js"]) {
+  assert(
+    text(file).includes("/releases/download/v" + version + "/") &&
+      [...text(file).matchAll(/\/releases\/(?:tag|download)\/v([\d.]+(?:-rc\.\d+)?)/g)].every(
+        (match) => match[1] === version,
+      ),
+    file + ": review release links",
+  );
+}
 const sums = {};
 const expected = [
   "Kedu-8.9-Interactive.html",
-  "Kedu-8.9.0-rc.3-Source.zip",
-  "Kedu-8.9.0-rc.3-Windows-x64.zip",
+  "Kedu-" + version + "-Source.zip",
+  "Kedu-" + version + "-Windows-x64.zip",
 ];
 for (const line of fs
   .readFileSync(path.join(release, "SHA256SUMS.txt"), "utf8")
@@ -67,6 +92,10 @@ for (const file of [
   "landing.js",
   "appearance.css",
   "appearance.js",
+  "support.css",
+  "support.js",
+  "verify.css",
+  "verify.js",
   "guide.html",
   "guide.css",
   "guide.js",
@@ -90,7 +119,7 @@ const style = web("appearance.css") + "\n" + web("web-demo.css");
 assert(!/<\/script/i.test(boot + adapter) && !/<\/style/i.test(style));
 at(
   "</head>",
-  '<meta name="theme-color" content="#f8faf5"><script>' +
+  '<meta name="theme-color" content="#111516"><script>' +
     boot +
     "</script><style>" +
     style +

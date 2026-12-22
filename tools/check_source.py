@@ -23,7 +23,7 @@ GENERATED = {
         "Microsoft.Web.WebView2.WinForms.dll", "WebView2Loader.dll", "LICENSE.txt", "NOTICE.txt")
 }
 PICTURES = {"docs/overview.png", "docs/conversations.png", "docs/rules.png", "docs/quit-confirm.png",
-            "docs/release-assets.png", "docs/release-check.png"}
+            "docs/release-assets.png", "docs/release-check.png", "docs/system-tray.png"}
 SUFFIXES = {".md", ".txt", ".svg", ".py", ".pyw", ".cjs", ".js", ".jsx", ".css", ".html", ".cs", ".cmd", ".bat"}
 RAWFILES = {"LICENSE", ".gitignore", ".gitattributes", "package.json", "package-lock.json", "Codex Bridge/engine/planner/radar.json"}
 PATTERNS = {
@@ -144,6 +144,10 @@ def source():
             "9653ff2e3b0ccb2187fd04990ab87a8f4510d185e4506651a63c41adc83476e2", "review MIT license text and attribution")
     require(lock["packages"][""]["version"] == package["version"], "root version mismatch")
     require(package["version"] == lock["version"] and package["name"] == lock["name"], "lock metadata mismatch")
+    label = re.sub(r"(?:\.0)?-rc\.(\d+)$", r" RC\1", package["version"])
+    for path in ("Codex Bridge/使用说明.md", "docs/windows.md"):
+        heading = files[path].decode("utf8").split("## ", 1)[0]
+        require(f"**刻度 {label}**" in heading, f"{path}: expected {label} in the introduction")
     for name,row in lock["packages"].items():
         if not name:
             continue

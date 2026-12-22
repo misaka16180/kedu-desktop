@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,11 +7,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Windows 实操指南 · 刻度 KEDU</title>
   <link rel="icon" href="mark.svg">
-  <meta name="theme-color" content="#f8faf5">
+  <meta name="theme-color" content="#111516">
   <script src="appearance.js"></script>
   <link rel="stylesheet" href="appearance.css">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="verify.css">
+  <script defer src="checksums.js"></script>
+  <script defer src="verify.js"></script>
   <script defer src="guide.js"></script>
+  <link rel="stylesheet" href="support.css">
+  <script defer src="support.js"></script>
 </head>
 <body>
   <header>
@@ -23,7 +28,7 @@
       <button type="button" data-palette aria-label="切换配色"></button>
     </nav>
   </header>
-  <div data-appearance hidden></div>
+  <dialog data-appearance></dialog>
   <main>
     <div class="intro">
       <div><p class="meta">WINDOWS 10 / 11 &nbsp;·&nbsp; x64 &nbsp; / &nbsp; 8.9 RC3</p><h1>第一次使用刻度</h1></div>
@@ -40,13 +45,13 @@
         <p id="counter" class="meta"></p>
         <h2 id="title" tabindex="-1"></h2>
         <div id="content"></div>
-        <div id="pager"><a id="prev" href="#win-1">← 上一步</a><a id="next" href="#win-2"></a></div>
+        <div id="pager"><a id="prev" href="#win-1">← 上一步</a><button type="button" id="retry-file" hidden>重新选文件</button><a id="next" href="#win-2"></a></div>
       </article>
     </div>
     <noscript>请开启浏览器的 JavaScript，或阅读 <a href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md">文字版 Windows 指南</a>。</noscript>
   </main>
   <footer>本页展示 RC3 的下载实测与操作示例。切换步骤不会执行程序、更改系统设置或发送消息。</footer>
-  <dialog aria-label="查看原图">
+  <dialog id="guide-shot" aria-label="查看原图">
     <form method="dialog"><button aria-label="关闭原图">关闭 ×</button></form>
     <img id="large" alt="">
   </dialog>

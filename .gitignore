@@ -49,6 +49,7 @@ settings.local.json
 !/docs/quit-confirm.png
 !/docs/release-assets.png
 !/docs/release-check.png
+!/docs/system-tray.png
 
 # Local IDE and OS files
 .vscode/

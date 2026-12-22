@@ -1,18 +1,22 @@
-// Run before the first paint. Never store demo data or a user's files here.
+// The very first paint is dark unless the visitor already chose a preference.
 (() => {
   "use strict";
   const root = document.documentElement;
   const key = "kedu.site.appearance.v1";
   const media = matchMedia("(prefers-color-scheme: dark)");
-  const options = { system: "跟随系统", light: "浅色", dark: "深色" };
-  const valid = (v) => Object.hasOwn(options, v);
+  const labels = { dark: "深色", light: "浅色", system: "跟随系统" };
+  const valid = (v) => Object.hasOwn(labels, v);
   const embedded = window !== window.parent;
-  let initial;
-  try {
-    initial = window.localStorage.getItem(key);
-  } catch {}
-  let mode = valid(initial) ? initial : "system";
-  let asked = valid(initial);
+  function savedMode() {
+    for (const name of ["localStorage", "sessionStorage"]) {
+      try {
+        const v = window[name].getItem(key);
+        if (valid(v)) return v;
+      } catch {}
+    }
+  }
+  const initial = savedMode();
+  let mode = initial || "dark";
   let button, panel;
   const icons = {
     light:
@@ -33,111 +37,150 @@
       .querySelector("meta[name=theme-color]")
       ?.setAttribute("content", value === "dark" ? "#111516" : "#f8faf5");
     if (button) {
-      const title = "切换配色，当前" + options[mode];
+      const title = "切换配色，当前" + labels[mode];
       button.title = title;
       button.setAttribute("aria-label", title);
       button.innerHTML = icon(value);
-      panel.querySelectorAll("[data-choice]").forEach((el) => {
-        el.setAttribute("aria-pressed", String(el.dataset.choice === mode));
-      });
     }
     window.dispatchEvent(new CustomEvent("kedu-appearance", { detail: { mode, value } }));
   }
-  function show(open) {
-    if (!button) return;
-    panel.hidden = !open;
-    button.setAttribute("aria-expanded", String(open));
-    root.toggleAttribute("data-choosing", open);
+  function hide() {
+    if (!panel?.open) return;
+    panel.close();
+    panel.replaceChildren();
+    button.setAttribute("aria-expanded", "false");
+    root.removeAttribute("data-choosing");
   }
   function choose(value, store = true) {
     if (!valid(value)) return;
     mode = value;
-    asked = true;
     if (store) {
-      try {
-        window.localStorage.setItem(key, mode);
-      } catch {}
+      for (const name of ["localStorage", "sessionStorage"]) {
+        try {
+          window[name].setItem(key, mode);
+          break;
+        } catch {}
+      }
     }
-    show(false);
+    hide();
     apply();
   }
+  function sample(value, text) {
+    return (
+      '<button type="button" data-choice="' +
+      value +
+      '">' +
+      '<span aria-hidden="true" class="kd-mini"><i></i><b></b><svg viewBox="0 0 106 19" preserveAspectRatio="none">' +
+      '<path d="M1 15 14 13 22 14 33 8 42 10 52 5 64 8" fill="none"/><path d="m64 8 41 -6" stroke-dasharray="3 4" fill="none"/><circle cx="64" cy="8" r="1.8"/></svg></span>' +
+      "<span>" +
+      icon(value) +
+      text +
+      "</span></button>"
+    );
+  }
   function mount() {
+    if (embedded) return;
     button = document.querySelector("[data-palette]");
-    panel = document.querySelector("[data-appearance]");
-    if (!button || !panel || embedded) {
-      button = null;
-      return;
-    }
+    panel = document.querySelector("dialog[data-appearance]");
+    if (!button || !panel) return;
     panel.id = "site-appearance";
-    panel.className = "kd-question";
-    panel.setAttribute("role", "group");
-    panel.setAttribute("aria-label", "页面配色");
-    panel.innerHTML =
-      '<span>哪种配色看着更舒服？</span><div class="kd-choices">' +
-      ["light", "dark", "system"]
-        .map(
-          (v) =>
-            '<button type="button" data-choice="' + v + '">' + icon(v) + options[v] + "</button>",
-        )
-        .join("") +
-      '</div><button type="button" class="kd-dismiss" aria-label="收起，保留当前配色" title="保留当前配色">' +
+    panel.setAttribute("aria-labelledby", "kd-theme-title");
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.setAttribute("aria-expanded", "false");
+    const close =
+      '<button type="button" class="kd-dismiss" aria-label="关闭，保留当前配色" title="保留当前配色">' +
       icon("close") +
       "</button>";
-    const inline = document.querySelector(".mobile-preference");
-    const compact = matchMedia("(max-width: 1140px)");
     function position() {
-      if (!inline) return;
-      if (compact.matches && !panel.classList.contains("chooser-popup")) inline.append(panel);
-      else document.querySelector(".bar .brand").after(panel);
+      if (!panel.open || !panel.classList.contains("chooser-popup")) return;
+      const r = button.getBoundingClientRect();
+      if (r.bottom <= 0 || r.top >= innerHeight) return hide();
+      const width = document.documentElement.clientWidth;
+      panel.style.top =
+        Math.max(8, Math.min(r.bottom + 9, innerHeight - panel.offsetHeight - 8)) + "px";
+      panel.style.right =
+        Math.max(10, Math.min(width - panel.offsetWidth - 10, width - r.right)) + "px";
     }
-    position();
-    compact.addEventListener("change", position);
-    if (inline) {
-      document.addEventListener("pointerdown", (e) => {
-        if (panel.hidden || !panel.classList.contains("chooser-popup")) return;
-        if (!panel.contains(e.target) && !button.contains(e.target)) choose(mode);
-      });
-      document.addEventListener("focusin", (e) => {
-        if (panel.hidden || !panel.classList.contains("chooser-popup")) return;
-        if (!panel.contains(e.target) && !button.contains(e.target)) choose(mode);
-      });
+    function welcome() {
+      panel.className = "kd-question kd-float kd-welcome";
+      panel.setAttribute("aria-describedby", "kd-hint");
+      panel.innerHTML =
+        '<strong id="kd-theme-title" tabindex="-1" autofocus>这个亮度合适吗？</strong>' +
+        '<p id="kd-hint">选个舒服的背景，随时可以在右上角切换。</p>' +
+        '<div class="kd-answers">' +
+        sample("dark", "保留深色") +
+        sample("light", "换成浅色") +
+        "</div>" +
+        close;
+      root.setAttribute("data-choosing", "welcome");
+      button.setAttribute("aria-expanded", "true");
+      panel.showModal();
     }
-    button.setAttribute("aria-controls", panel.id);
-    button.addEventListener("click", () => {
-      if (!panel.hidden && (!inline || !compact.matches || panel.classList.contains("chooser-popup")))
-        return choose(mode);
-      if (inline) {
-        panel.classList.add("chooser-popup");
-        position();
-        document.getElementById("navigation")?.classList.remove("menu-open");
-        const toggle = document.getElementById("nav-toggle");
-        toggle?.setAttribute("aria-expanded", "false");
-        toggle?.setAttribute("aria-label", "展开导航");
-      }
-      show(true);
-      if (button.matches(":focus-visible"))
-        panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    function menu() {
+      if (panel.open) return hide();
+      panel.className = "kd-question kd-float chooser-popup";
+      panel.removeAttribute("aria-describedby");
+      panel.innerHTML =
+        '<strong id="kd-theme-title">页面配色</strong><div class="kd-choices">' +
+        Object.keys(labels)
+          .map(
+            (v) =>
+              '<button type="button" data-choice="' +
+              v +
+              '" aria-pressed="' +
+              (v === mode) +
+              '">' +
+              icon(v) +
+              labels[v] +
+              "</button>",
+          )
+          .join("") +
+        "</div>" +
+        close;
+      root.setAttribute("data-choosing", "menu");
+      button.setAttribute("aria-expanded", "true");
+      panel.show();
+      position();
+      panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    }
+    function dismiss() {
+      if (root.dataset.choosing === "welcome") choose("dark");
+      else hide();
+    }
+    button.addEventListener("click", menu);
+    panel.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      dismiss();
     });
     panel.addEventListener("click", (e) => {
       const el = e.target.closest("button");
-      if (!el) return;
-      choose(el.dataset.choice || mode);
-      if (e.detail === 0) button.focus({ preventScroll: true });
+      if (el) return el.dataset.choice ? choose(el.dataset.choice) : dismiss();
+      if (e.target !== panel) return;
+      const r = panel.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+        dismiss();
     });
+    function outside(e) {
+      if (root.dataset.choosing !== "menu") return;
+      if (!panel.contains(e.target) && !button.contains(e.target)) hide();
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
     document.addEventListener("keydown", (e) => {
-      if (
-        e.key === "Escape" &&
-        !panel.hidden &&
-        !e.defaultPrevented &&
-        !document.querySelector("dialog[open]")
-      ) {
-        const restore = panel.contains(document.activeElement);
-        choose(mode);
-        if (restore) button.focus({ preventScroll: true });
+      if (e.key === "Escape" && root.dataset.choosing === "menu") {
+        e.preventDefault();
+        hide();
       }
     });
-    show(!asked);
+    addEventListener("resize", position);
+    // Opening the dialog can itself produce a scroll event in Chromium.
+    addEventListener("scroll", position, { passive: true });
+    addEventListener("blur", () => {
+      if (root.dataset.choosing === "menu" && document.activeElement?.tagName === "IFRAME") hide();
+    });
     apply();
+    if (!initial && !savedMode()) welcome();
   }
   apply();
   window.KeduAppearance = Object.freeze({
@@ -149,15 +192,12 @@
     if (mode === "system") apply();
   });
   addEventListener("storage", (e) => {
-    if (e.key === key && valid(e.newValue) && (!asked || mode !== e.newValue))
-      choose(e.newValue, false);
+    if (e.key === key && valid(e.newValue)) choose(e.newValue, false);
   });
   addEventListener("pageshow", (e) => {
     if (!e.persisted) return;
-    try {
-      const saved = window.localStorage.getItem(key);
-      if (valid(saved)) choose(saved, false);
-    } catch {}
+    const saved = savedMode();
+    if (saved) choose(saved, false);
   });
   document.addEventListener("DOMContentLoaded", mount, { once: true });
 })();

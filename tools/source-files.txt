@@ -61,6 +61,7 @@ docs/quit-confirm.png
 docs/release-assets.png
 docs/release-check.png
 docs/rules.png
+docs/system-tray.png
 docs/windows.md
 licenses/WebView2-LICENSE.txt
 licenses/WebView2-NOTICE.txt
@@ -79,9 +80,13 @@ site/index.html
 site/landing.css
 site/landing.js
 site/simulator.js
+site/support.css
+site/support.js
 site/tour.css
 site/tour.html
 site/tour.js
+site/verify.css
+site/verify.js
 site/web-demo.css
 site/web-demo.js
 src/allowance.jsx

@@ -2,36 +2,40 @@
 
 [在线试用](https://misaka16180.github.io/kedu-desktop/try.html) · [本版发布页](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3) · [在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify) · [项目主页](https://github.com/misaka16180/kedu-desktop)
 
-刻度是独立开源项目，当前为 **8.9 RC3 预发布版**。适用于 Windows 10 / 11 x64。工作台能向真实会话发送消息并可能消耗额度。想先看看操作流程，可以直接用网页里的示例账号体验。网页回复来自预设脚本，刷新即可重置。请不要输入真实的密钥或私人信息。
+**刻度 8.9 RC3** 是独立开源的 Windows 10 / 11 x64 预发布版。桌面版可以向真实会话发消息，可能消耗额度。
 
-**大多数人**选 Windows 免安装包。如果希望自己生成程序，直接跳到[一键构建](#build)。[跟着图解走一遍](https://misaka16180.github.io/kedu-desktop/guide.html) · [切到源码构建路线](https://misaka16180.github.io/kedu-desktop/guide.html#build-1)。
+- **想先试用**　[打开网页工作台](https://misaka16180.github.io/kedu-desktop/try.html)直接操作。会话和回复都是示例，刷新后重置。请勿输入密钥或隐私信息。
+- **想直接用**　[跟着免安装图解走一遍](https://misaka16180.github.io/kedu-desktop/guide.html#win-1)。
+- **想自己构建 EXE**　查看[构建图解](https://misaka16180.github.io/kedu-desktop/guide.html#build-1)或下方的[一键构建说明](#build)。
+- **想找回窗口或退出**　[试试系统托盘操作](https://misaka16180.github.io/kedu-desktop/guide.html#win-5)。
 
 ## 1　选对下载文件
-
-只想体验功能？[打开网页工作台](https://misaka16180.github.io/kedu-desktop/try.html)即可，不需要下载。
 
 | 选择一个版本 | GitHub | 夸克网盘 | 解压后打开 |
 | --- | --- | --- | --- |
 | **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
 | **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
 
-如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。
+如果你也用夸克，欢迎转存后下载。符合平台规则时，我可能获得一小笔推广收益。你的支持是我持续更新刻度的最大动力。GitHub 也能直接下载，选你方便的就好。
 
-从网盘下载时，请进入中文文件夹，选择里面的 ZIP。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
+- **夸克网盘**　打开对应的中文文件夹，选里面的 ZIP。
+- **GitHub 发布页**　展开 **Assets**。免安装版认准 **Windows-x64.zip**，一键构建版认准 **Source.zip**。跳过 GitHub 自动生成的 Source code。
+- **手动校验**　可另取 [SHA256SUMS.txt](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt)。
 
-如果你从 GitHub 发布页手动选择，请展开 **Assets**。免安装版以 **Windows-x64.zip** 结尾，一键构建版以 **Source.zip** 结尾。请勿误选 GitHub 自动生成的 Source code。需要手动核对时，可取用 [SHA256SUMS.txt](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/SHA256SUMS.txt)。
+![GitHub 发布页实拍，免安装版的文件名以 Windows-x64.zip 结尾](release-assets.png)
 
-下图是本版 GitHub 发布页的附件列表。普通使用选以 Windows-x64.zip 结尾的那一行。
-
-![GitHub 发布页实拍，Windows 免安装包在第三行](release-assets.png)
-
+<a id="verify"></a>
 ## 2　核对文件，只需要浏览器
 
-从[本项目的核对区](https://misaka16180.github.io/kedu-desktop/#verify)选择文件。**核对原始 Windows ZIP 最方便**，整个压缩包里的文件都在核对范围内。网盘下载也适用。结果只在你的浏览器中计算，网页收不到你的文件。
+在[官网核对区](https://misaka16180.github.io/kedu-desktop/#verify)、[免安装指南](https://misaka16180.github.io/kedu-desktop/guide.html#win-2)或[构建指南](https://misaka16180.github.io/kedu-desktop/guide.html#build-2)都能直接核对。文件只在浏览器里读取，不上传。
 
-1. 点「选择文件核对」，选本版 Windows ZIP 或源码 ZIP。解压后也可以单独选 `KEDU.exe`、`BridgeDesk.exe` 和 `Build-KEDU.bat`。
-2. **校验一致**时，检查页面显示的实际文件名，再照下方提示操作。它只说明所选文件和本次发布内容一致，单独核对一个 EXE 不会检查同目录的其他文件。
-3. **校验不一致**时，核对版本。重新打包、自己编译、GitHub 自动生成的 Source code 和旧版的摘要通常不同。使用本版原始文件再次尝试，仍不一致就不要运行。
+1. 点 **选择文件核对**，选刚下载的 **原始 ZIP**。网盘下载的副本也适用。
+2. **校验一致**　看一眼匹配的文件名，再进入解压或构建步骤。要查看完整摘要，可展开 **查看完整 SHA-256**。
+3. **校验不一致**　先不要运行。核实版本和来源，重新下载同一版本。旧版、重新打包的文件和自行构建的程序，摘要通常不同。
+
+> **手册和文件名的版本号不同？** 最初发布的两个 RC3 压缩包中，操作手册开头误写为 RC1。原始 ZIP 校验一致就无需重新下载。[查看更正后的操作手册](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/使用说明.md)
+
+也能单独核对 `KEDU.exe`、`BridgeDesk.exe` 和 `Build-KEDU.bat`。单独核对只能确认所选文件的内容，不能检查旁边的其他组件。
 
 ![实测下载的 Windows ZIP 与发布页一致，校验区显示了下一步](release-check.png)
 
@@ -48,7 +52,9 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Kedu-8.9.0-rc.3-Windows-x64.zip'
 
 ## 3　看到 Windows 提示，选你遇到的那一项
 
-本版启动器和工作台暂未做发布者代码签名。**如果只是陌生应用提醒，核对一致且信任来源，可以继续。不想直接运行下载的 EXE，就选[本机一键构建](#build)。** 如果有具体威胁名称，按照第 ③ 项处理。文件校验一致也不能单独证明安全。
+本版启动器和工作台暂未做发布者代码签名。**仅有陌生应用提醒**时，核对一致且信任来源后可继续。也可以选择[本机一键构建](#build)。
+
+看到**具体威胁名称**，请先按第 ③ 项处理。文件校验一致本身不能证明安全。
 
 ### ① 下载时提示「不常下载」
 
@@ -72,13 +78,32 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Kedu-8.9.0-rc.3-Windows-x64.zip'
 
 [智能应用控制不提供单个应用的例外](https://support.microsoft.com/zh-cn/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)。受管理的电脑请交由管理员审核。可以直接使用网页体验，无需关闭防护。自建文件没有自动获得可信签名，也可能受设备策略限制。
 
-## 4　双击打开，试着收起和退出
+## 4　打开刻度，认识系统托盘
 
-1. 在资源管理器右键 Windows ZIP，选「全部解压」。选择自己有写入权限的本机目录。请先退出 ZIP 预览，再进入解压出的 **KEDU** 文件夹。
-2. 双击 **KEDU.exe**，保留整个目录。不要单独拖走 EXE。需要桌面入口时，右键它，在「显示更多选项」里选「发送到 → 桌面快捷方式」。
-3. 第一次打开，检查总览中的套餐和用量，再看「会话」。需要本机已登录的 Codex 和可用的 Codex CLI。缺少 WebView2 时可从[微软获取 Evergreen Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。套餐只有周额度时只显示周额度。订阅成本为估算。
-4. 点右上角 **×**，工作台收到 Windows 托盘。点任务栏右下角的上箭头展开隐藏图标，左键点绿色 K 图标回到原窗口。再次打开桌面快捷方式也能唤回窗口。
-5. 要退出窗口和托盘，右键绿色 K → **退出工作台…** → **退出工作台**。如果选「取消」，窗口和托盘都会保留。**独立排班仍会工作**。希望暂停投递，先在用量总览点「暂停排班」，核对状态后再退出。
+1. **解压**　右键 Windows ZIP，选 **全部解压**，指定能写入的本机目录。关闭 ZIP 预览，进入解压后的 **KEDU** 文件夹。
+2. **打开**　双击 **KEDU.exe**。请保留整个目录，运行时需要旁边的组件。
+3. **核对**　在 **用量总览** 看套餐和用量，再到 **会话** 找已有对话。账号只返回周额度时，页面只显示周额度。订阅成本为估算。
+
+需要已登录的 Codex 和本机可用的 Codex CLI。系统缺少 WebView2 时，可从[微软官网](https://developer.microsoft.com/microsoft-edge/webview2/)安装 Evergreen Runtime。
+
+**添加桌面入口**　右键 KEDU.exe，选 **发送到 → 桌面快捷方式**。看不到「发送到」时，先点「显示更多选项」。
+
+### 窗口收起后，去哪里找？
+
+点右上角的 **×** 只会收起窗口。在屏幕右下角时钟旁的**系统托盘**找刻度图标。没看到时，点 **∧** 展开隐藏图标。[微软的系统托盘说明](https://support.microsoft.com/zh-cn/windows/experience/personalization/customize-the-taskbar-in-windows)
+
+[![系统托盘操作示意，左键单击刻度图标恢复窗口，右键显示菜单](system-tray.png)](https://misaka16180.github.io/kedu-desktop/guide.html#win-5)
+
+[在网页里练习托盘操作](https://misaka16180.github.io/kedu-desktop/guide.html#win-5) · 练习不会操作电脑上的程序。
+
+| 你想做什么 | 操作 |
+| --- | --- |
+| **恢复窗口** | 左键单击刻度图标，或再次打开桌面快捷方式。 |
+| **退出工作台** | 保存草稿，右键单击刻度图标，选 **退出工作台…** 并确认。选「取消」会保留窗口和托盘图标。 |
+| **找不到图标时退出** | 重新打开 KEDU.exe，选 **设置 → 窗口与托盘 → 退出工作台**。 |
+| **暂停投递** | 在 **用量总览 → 暂停排班** 确认暂停。这个操作对本机所有账号生效，已入队的消息不受影响。 |
+
+**退出工作台后，已启用的独立排班仍会运行。** 想暂停后续投递，请在退出前暂停排班。
 
 ![工作台内的退出确认框，取消会保留窗口，确认退出不停止独立后台](quit-confirm.png)
 
@@ -97,14 +122,20 @@ KEDU
 
 </details>
 
-配置和个人数据保存在所选 Codex 目录里的 `kedu-desktop`。请勿把它上传到仓库、网盘或问题报告。在线订阅参考需主动选择「连接 ModelDial」，可单次读取或允许每天更新。「自动续跑」和「外部接入」按需要启用。发送给真实会话的内容可能消耗额度。
+**个人数据**　配置保存在所选 Codex 目录里的 `kedu-desktop`。请勿把它上传到仓库、网盘或问题报告。
+
+**可选功能**　订阅参考需主动选择「连接 ModelDial」，可单次读取或允许每天更新。「自动续跑」和「外部接入」按需要启用。
 
 <a id="build"></a>
 ## 5　自己构建 EXE，不用输入代码
 
-1. 从表格下载 **带版本号的 Source.zip**，完成核对。右键「全部解压」，建议选较短的本机路径。进入 `kedu-desktop`，找到与 README.md 同层的 **Build-KEDU.bat**，保留整份源码。
-2. 审阅并信任源码后双击脚本，不需要预先安装 Python 或 Node.js。首次联网获取固定版本的依赖并校验，来源包括 python.org、nodejs.org、registry.npmjs.org 和 api.nuget.org。电脑需要 Edge、WebView2 和系统的 .NET Framework 4.x 编译器。
-3. 保持构建窗口打开，等到 **[6/6] 构建完成**。程序会打开「构建结果」下本次的独立文件夹。进入 KEDU，双击 **KEDU.exe**。同层 ZIP 可留作备份。重复构建不会覆盖上次结果。
+1. **下载并核对**　选择带版本号的 **Source.zip**，右键「全部解压」。建议选较短的本机路径，保留整份源码。
+2. **双击脚本**　进入 `kedu-desktop`，找到与 README.md 同层的 **Build-KEDU.bat**。审阅并信任源码后双击脚本，保持窗口打开。
+3. **等待完成**　看到 **[6/6] 构建完成** 后，在自动打开的结果目录里进入 **KEDU**，双击 **KEDU.exe**。同层 ZIP 可留作备份。
+
+**首次需要联网**。脚本会下载并核验固定版本的依赖，无需预装 Python 或 Node.js。来源包括 python.org、nodejs.org、registry.npmjs.org 和 api.nuget.org。请保留 Edge、WebView2 和系统的 .NET Framework 4.x 编译器。
+
+每次构建使用单独的目录。没有自动弹出窗口时，从 **构建结果 → 本次生成的目录 → KEDU** 找到程序。
 
 | 卡在哪一步 | 接下来检查什么 |
 | --- | --- |
@@ -122,7 +153,9 @@ KEDU
 
 ## 6　更新或移除
 
-先核对待执行消息、暂停排班、退出工作台，并确认引用该目录的插件或后台已经停用。免安装版没有单独卸载程序。将旧程序目录移到备份位置，解压新版本到独立目录。核对原任务和规则后按需恢复排班。请勿删除整个 Codex 目录。旧版 Bridge 的专有配置不会自动迁移，不要让两个版本同时管理同一批会话。
+1. **退出前**　核对待执行消息，暂停排班，保存草稿并退出工作台。确认引用程序目录的插件和后台已停用。
+2. **保留旧版**　免安装版没有单独卸载程序。将旧程序目录移到备份位置，解压新版到独立目录。请勿删除整个 Codex 目录。
+3. **启用新版**　先检查任务和规则，再按需恢复排班。旧版 Bridge 专有配置不会自动迁移。避免让两个版本同时管理同一批会话。
 
 遇到问题，请记下版本、文件名、操作步骤和提示原文。截图时遮住个人路径、账号、会话标题及密钥。普通安装问题可到 [Issues](https://github.com/misaka16180/kedu-desktop/issues) 反馈，安全问题请先读[安全说明](../SECURITY.md)。
 

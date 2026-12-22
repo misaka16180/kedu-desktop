@@ -6,14 +6,14 @@
 
 [**刻度官网**](https://misaka16180.github.io/kedu-desktop/)　·　[**在线体验工作台**](https://misaka16180.github.io/kedu-desktop/try.html)　·　[**下载与安装**](https://misaka16180.github.io/kedu-desktop/#download)　·　[**版本说明**](https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.3)
 
-打开网页即可试用，无需注册、下载文件或连接 Codex。首页、工作台演示和使用指南都支持浅色、深色和跟随系统，浏览器只记住配色选择。
+打开网页即可试用，无需注册、下载文件或连接 Codex。首次访问默认使用深色，可以切换到浅色，或在右上角选择跟随系统。官网、演示和指南共用配色偏好。浏览器只记住你选的配色和是否还需要显示「作者有话说」。
 
 | 选择一个版本 | GitHub | 夸克网盘 | 解压后打开 |
 | --- | --- | --- | --- |
 | **Windows 免安装版**（推荐） | [直接下载](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Windows-x64.zip) | [01 免安装版](https://pan.quark.cn/s/438b7b6ae429) | 进入 KEDU，双击 KEDU.exe |
 | **源码版** | [下载源码](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.3/Kedu-8.9.0-rc.3-Source.zip) | [02 自己构建](https://pan.quark.cn/s/a70eed7bc798) | 进入 kedu-desktop，双击 Build-KEDU.bat |
 
-如果刻度帮到了你，欢迎从夸克网盘下载。符合平台规则时，我可能获得推广收益，用于后续开发。GitHub 也能直接下载，选你方便的就好。
+如果你也用夸克，欢迎转存后下载。符合平台规则时，我可能获得一小笔推广收益。你的支持是我持续更新刻度的最大动力。GitHub 也能直接下载，选你方便的就好。
 
 从网盘下载时，请进入中文文件夹，选择里面的 ZIP。下载后可[在浏览器核对文件](https://misaka16180.github.io/kedu-desktop/#verify)，无需安装校验工具。
 
@@ -83,7 +83,8 @@ npm run build
 
 - 本版把新设置、排班和绑定放在 `%CODEX_HOME%\kedu-desktop`，未设 `CODEX_HOME` 时使用 `%USERPROFILE%\.codex\kedu-desktop`。不迁移旧版 Bridge 数据。工作台仍连接所选 Codex 环境，**能向该环境的真实会话投递消息**。请勿让两个版本同时守护同一会话。
 - 默认为未绑定状态。普通用量查看无需启用 Bridge 接口或安装 CC Switch。只有需要外部程序或子代理收件时才配置 [本机接入](docs/bridge.md)。
-- 自动续跑会按已保存规则追加消息，默认文案为「继续」，可能产生用量并触发工具操作。重要写入、购买或发布任务应由用户检查后再继续。关闭窗口会收进系统托盘，停止后续调度请先暂停排班、核对任务并关闭相应规则。仅退出工作台不会停止独立排班后台。
+- 自动续跑会按已保存规则追加消息，默认文案为「继续」，可能产生用量并触发工具操作。重要写入、购买或发布任务应由用户检查后再继续。
+- **收起和退出**　点 **×** 会收进[系统托盘](https://misaka16180.github.io/kedu-desktop/guide.html#win-5)。左键单击刻度图标恢复窗口，右键打开退出菜单。**退出后独立排班仍会运行**，要暂停投递，请先在 **用量总览 → 暂停排班** 确认。
 
 ## 如何理解数字
 
