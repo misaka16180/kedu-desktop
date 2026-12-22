@@ -18,7 +18,7 @@ def owned(pid):
   u.GetWindowThreadProcessId(h,ct.byref(pk))
   if pk.value==pid:
    title=ct.create_unicode_buffer(150);u.GetWindowTextW(w.HWND(h),title,150)
-   if title.value=='刻度 · Codex 工作台':out.append(h)
+   if title.value=='ChatContinue':out.append(h)
   return True
  u.EnumWindows(match,0);return out
 def expect(op):

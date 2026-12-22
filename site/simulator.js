@@ -623,7 +623,7 @@ function processDue(op, x) {
 let pluginState = "missing";
 function simulatedPlugin(verified = false) {
   return {state:pluginState, verified, simulated:true, hasCli:true,
-    app:"示例目录 / KEDU", home:"示例用户 / .codex"};
+    app:"示例目录 / ChatContinue", home:"示例用户 / .codex"};
 }
 function respond(ns, op, x) {
   if (ns === "source") return source(op, x);

@@ -1189,15 +1189,15 @@ export function Settings() {
             <SwitchRow
               title="随 Bridge 插件启动"
               hint={a.bridge.info.state === "enabled"
-                ? "Codex 加载此插件后，刻度会在系统托盘待命。不会设置 Windows 开机启动。"
-                : "已安装并启用 Bridge 后，Codex 加载它时刻度会在系统托盘待命。"}
+                ? "Codex 加载插件后，ChatContinue 会在托盘待命。不会随 Windows 开机启动。"
+                : "先安装并启用插件。Codex 加载它时，工作台会在托盘待命。"}
               value={o.follow}
               onChange={() =>
                 a.confirm(
                   o.follow ? "关闭随插件启动？" : "随插件启动？",
                   <p>
-                    需要先在本机配置刻度的 Bridge MCP
-                    服务。下次加载时生效，排班规则不变。
+                    {o.follow ? "关闭后，工作台不再随插件启动。" : "请先在本机启用 ChatContinue Bridge。"}
+                    下次加载插件时生效，排班规则不变。
                   </p>,
                   "确认",
                   async () => {
@@ -1231,10 +1231,13 @@ export function Settings() {
           <FeedCard />
         </div>
         <div className="paper stack">
-          <h2>刻度 KEDU 8.9 RC4 · MIT</h2>
+          <div className="row spread wrap">
+            <h2>ChatContinue</h2>
+            <small>8.9 RC5 · MIT</small>
+          </div>
           <p>Ctrl + K 搜索会话　·　Ctrl + N 新建排班　·　Ctrl + Enter 发送</p>
           <small>
-            续跑会向原会话提交一条新消息。入队、开始处理、轮次结束是三个不同状态。最终业务结果请在原会话核对。
+            续跑会向原会话发送一条新消息。入队后还要等 Codex 开始处理。轮次结束后，请回原会话核对结果。
           </small>
         </div>
       </div>

@@ -1,40 +1,40 @@
 :root {
   color-scheme: light;
-  --kd-base: #f8faf5;
+  --kd-base: #f8fbf9;
   --kd-panel: #fff;
-  --kd-fg: #16231e;
-  --kd-body: #42544d;
-  --kd-sub: #55685f;
-  --kd-line: #d9e1da;
-  --kd-quiet: #edf2eb;
-  --kd-hover: #e6eee3;
-  --kd-accent: #116347;
-  --kd-on: #172815;
-  --kd-button: #b8ef73;
-  --kd-bright: #a9e75b;
-  --kd-mint: #056a54;
-  --kd-sel: #dff1d4;
-  --kd-contrast: #0b4936;
-  --kd-outline: #207c5a;
+  --kd-fg: #132826;
+  --kd-body: #374947;
+  --kd-sub: #516664;
+  --kd-line: #cfdedb;
+  --kd-quiet: #eef6f3;
+  --kd-hover: #e8f5f1;
+  --kd-accent: #056a55;
+  --kd-on: #fff;
+  --kd-button: #056a55;
+  --kd-bright: #05775f;
+  --kd-mint: #056a55;
+  --kd-sel: #d7f3e9;
+  --kd-contrast: #064f40;
+  --kd-outline: #056a55;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --kd-base: #111516;
-  --kd-panel: #181e1f;
-  --kd-fg: #f3f6f4;
-  --kd-body: #ccd3d5;
-  --kd-sub: #a8b4b7;
-  --kd-line: #303a3a;
-  --kd-quiet: #1c2525;
-  --kd-hover: #26382e;
-  --kd-accent: #bfee80;
-  --kd-on: #152711;
-  --kd-button: #bfee80;
-  --kd-bright: #c8ff8d;
-  --kd-mint: #6fe2bd;
-  --kd-sel: #243424;
-  --kd-contrast: #bfee80;
-  --kd-outline: #a8e978;
+  --kd-base: #0e1415;
+  --kd-panel: #161e1f;
+  --kd-fg: #f0f6f4;
+  --kd-body: #d2dcda;
+  --kd-sub: #afbbb9;
+  --kd-line: #293433;
+  --kd-quiet: #121919;
+  --kd-hover: #1c2928;
+  --kd-accent: #61e6be;
+  --kd-on: #0a2821;
+  --kd-button: #61e6be;
+  --kd-bright: #91f5d7;
+  --kd-mint: #61e6be;
+  --kd-sel: #1c3c33;
+  --kd-contrast: #91f5d7;
+  --kd-outline: #61e6be;
 }
 
 [data-palette]:empty,
@@ -162,7 +162,7 @@ dialog.kd-welcome::backdrop {
   gap: 7px;
 }
 .kd-answers button[data-choice="dark"] {
-  border-color: #97c962;
+  border-color: #056a55;
 }
 .kd-answers button[data-choice="dark"] svg {
   color: var(--kd-accent);
@@ -175,8 +175,8 @@ dialog.kd-welcome::backdrop {
   height: 17px;
 }
 .kd-answers button:hover {
-  background: #2a3834;
-  border-color: #bfee80;
+  background: #1c3c33;
+  border-color: #61e6be;
 }
 .kd-mini {
   position: relative;
@@ -184,15 +184,15 @@ dialog.kd-welcome::backdrop {
   min-height: 60px;
   border-radius: 7px;
   display: block;
-  background: #101616;
+  background: #0e1415;
   --mini-ink: #d7e0dc;
-  --mini-bar: #bfee80;
-  --mini-line: #6fe2bd;
+  --mini-bar: #61e6be;
+  --mini-line: #91f5d7;
 }
 [data-choice="light"] .kd-mini {
-  background: #f5f8f3;
+  background: #f8fbf9;
   --mini-ink: #24332b;
-  --mini-bar: #11704a;
+  --mini-bar: #056a55;
   --mini-line: #078460;
 }
 .kd-mini i,

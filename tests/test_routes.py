@@ -21,7 +21,7 @@ def record(m,turn_id):
         for kind,payload in [('session_meta',dict(id=tid)),('turn_context',dict(turn_id=turn_id,model=m))]:
             print(json.dumps(dict(type=kind,payload=payload,timestamp='2026-12-13T00:00:00Z')),file=f)
 
-with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp,patch.object(Fake,'provider','custom'),patch.object(Fake,'call',call),patch.object(Fake,'writes',[]),patch.object(s,'now',return_value=1000) as clock:
+with tempfile.TemporaryDirectory(prefix="chatcontinue-routes-") as tmp,patch.object(Fake,'provider','custom'),patch.object(Fake,'call',call),patch.object(Fake,'writes',[]),patch.object(s,'now',return_value=1000) as clock:
     root=Path(tmp).resolve();home=root/'.codex';cc=root/'.cc-switch';cc.mkdir();(home/'sessions').mkdir(parents=True)
     path=home/'sessions'/('rollout-2026-12-13T00-00-00-'+tid+'.jsonl')
     cat=home/'cc-switch-model-catalog.json'

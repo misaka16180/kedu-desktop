@@ -27,10 +27,10 @@ TOOLS = [
     }
     for i, (name, desc) in enumerate(
         [
-            ("bridge_status", "查询刻度的本机 Bridge 接口是否运行。不读取会话或密钥。"),
+            ("bridge_status", "查询 ChatContinue 的本机 Bridge 接口是否运行。不读取会话或密钥。"),
             (
                 "bridge_settings",
-                "仅在用户明确要求时打开本机刻度 KEDU 设置窗口。授权在本机界面完成。",
+                "仅在用户明确要求时打开本机 ChatContinue 设置窗口。授权在本机界面完成。",
             ),
         ]
     )
@@ -195,7 +195,7 @@ def serve(cfg):
                 res["result"] = {
                     "protocolVersion": version,
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.4"},
+                    "serverInfo": {"name": "codex-bridge", "version": "8.9.0-rc.5"},
                 }
             elif method == "tools/call" and params.get("name") in (
                 "bridge_receive",

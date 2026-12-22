@@ -1,6 +1,6 @@
 {
   "name": "kedu-local",
-  "interface": { "displayName": "刻度 KEDU · 本机" },
+  "interface": { "displayName": "ChatContinue · 本机" },
   "plugins": [
     {
       "name": "codex-bridge",

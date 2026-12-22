@@ -88,7 +88,7 @@ const routes = {
   hours: ["时段分析", CalendarDays, Hours],
   models: ["模型与渠道", PieChart, Models],
   settings: ["设置", Settings2, Settings],
-  mini: ["刻度", Activity, Mini],
+  mini: ["ChatContinue", Activity, Mini],
 };
 const isPlan = (p) =>
   [...analysisPages, "activity", "auto", "plan", "jobs", "usage"].includes(p);
@@ -636,13 +636,12 @@ function Root() {
         <aside>
           <button
             className="brand"
-            aria-label="刻度 · 续跑中心"
+            aria-label="ChatContinue · 续跑中心"
             data-help={compact ? "续跑中心" : undefined}
             onClick={() => go("activity")}
           >
-            <img src="mark.svg" />
-            <span>刻度</span>
-            <span className="wordmark">KEDU</span>
+            <img src="mark.svg" alt="" />
+            <span className="wordmark">Chat<span>Continue</span></span>
           </button>
           <div className="railTop">
             <Button

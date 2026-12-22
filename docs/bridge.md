@@ -1,14 +1,14 @@
-# 刻度的 Bridge 接口
+# ChatContinue 的 Bridge 接口
 
-Bridge 是刻度连接已有会话和代理收件箱的组件。会话名称可以重复，启用前请在工作台核对会话 ID 和工作目录。
+Bridge 是 ChatContinue 连接已有会话和代理收件箱的组件。会话名称可以重复，启用前请在工作台核对会话 ID 和工作目录。
 
 ## Codex 桥接插件
 
-**每个 RC4 桌面包都附带插件。** 在 **续跑中心 → 配置 Bridge 插件** 可以查看本机状态。若使用源码版，请先构建，再到生成的 KEDU 目录操作。
+**每个 RC5 桌面包都附带插件。** 在 **续跑中心 → 配置 Bridge 插件** 可以查看本机状态。若使用源码版，请先构建，再到生成的 ChatContinue 目录操作。
 
 | 想做什么 | 需要什么 |
 | --- | --- |
-| 主会话因额度或网络中断后继续 | 在刻度保存续跑规则，确认后台监听。无需注册插件。 |
+| 主会话因额度或网络中断后继续 | 在 ChatContinue 保存续跑规则，确认后台监听。无需注册插件。 |
 | 让外部程序给已有主会话发消息 | 在工作台按目标开启接入，保持工作台或已加载的桥接服务可用。 |
 | 让 Codex 加载消息桥、让已指派的子代理领取和回复消息 | 安装本插件，或使用下方的手动 MCP 配置，二选一。 |
 
@@ -18,11 +18,11 @@ Bridge 是刻度连接已有会话和代理收件箱的组件。会话名称可�
 
    ![工作台中检测到未安装](bridge-guide.png)
 
-2. **启用**　打开 Codex 的「插件」，在「刻度 KEDU · 本机」找到「刻度 · Codex Bridge」并安装。也可以在刻度里点「手动安装并启用」，核对后确认。任选一种。加载后可能恢复已开启的排班和接入。
+2. **启用**　打开 Codex 的「插件」，在「ChatContinue · 本机」找到「ChatContinue Bridge」并安装。也可以在 ChatContinue 里点「手动安装并启用」，核对后确认。任选一种。加载后可能恢复已开启的排班和接入。
 
    ![两种手动启用方式](bridge-activate.png)
 
-3. **核对**　回到刻度，点「重新检测」或「运行自检」。如已停用，请在 Codex 的「插件 → 已安装」打开开关。旧会话未加载工具时，保存手头工作再重开 Codex。
+3. **核对**　回到 ChatContinue，点「重新检测」或「运行自检」。如已停用，请在 Codex 的「插件 → 已安装」打开开关。旧会话未加载工具时，保存手头工作再重开 Codex。
 
    ![在空白配置中检查工具](bridge-verified.png)
 
@@ -30,7 +30,7 @@ Bridge 是刻度连接已有会话和代理收件箱的组件。会话名称可�
 
 [插件配置图解](https://misaka16180.github.io/kedu-desktop/guide.html#bridge-1) · [安装、检查与卸载](../codex-plugin/README.md) · [查看 MCP 源码](https://github.com/misaka16180/kedu-desktop/blob/main/Codex%20Bridge/engine/mcp.py)
 
-**单独补齐文件**　下载 [RC4 插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Codex-Bridge.zip)，在[官网核对](https://misaka16180.github.io/kedu-desktop/#verify)或使用[校验清单](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/SHA256SUMS.txt)。单独安装时请选同版本的 KEDU.exe。旧版使用[对应版本的发行附件](https://github.com/misaka16180/kedu-desktop/releases)。
+**单独补齐文件**　下载 [RC5 插件 ZIP](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-Bridge.zip)，在[官网核对](https://misaka16180.github.io/kedu-desktop/#verify)或使用[校验清单](https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/SHA256SUMS.txt)。单独安装时请选同版本的 ChatContinue.exe。旧版使用[对应版本的发行附件](https://github.com/misaka16180/kedu-desktop/releases)。
 
 ## 按需要授权
 

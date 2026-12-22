@@ -37,7 +37,7 @@ class Fixture:
 class Adoption(unittest.TestCase):
     def setUp(self):
         self.env=ExitStack();self.addCleanup(self.env.close);enter=self.env.enter_context
-        self.folder=Path(enter(tempfile.TemporaryDirectory(dir=Path(__file__).parent)))/'planner'
+        self.folder=Path(enter(tempfile.TemporaryDirectory(prefix="chatcontinue-adopt-")))/'planner'
         self.clock=enter(patch.object(s,'now',return_value=stamp));self.f=f=Fixture();self.account='A';self.q=limits()
         for mod in (app,s):
             enter(patch.object(mod,'Codex',return_value=f));enter(patch.object(mod,'quota',side_effect=lambda _: (self.account,self.q)))

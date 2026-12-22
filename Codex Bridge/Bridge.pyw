@@ -46,7 +46,7 @@ def activate(root,index,lock):
                 if pid.value==info['pid']:
                     title=ct.create_unicode_buffer(128)
                     user.GetWindowTextW(wt.HWND(hwnd),title,128)
-                    if title.value=='刻度 · Codex 工作台':found.append(hwnd)
+                    if title.value=='ChatContinue':found.append(hwnd)
                 return True
             user.EnumWindows(match,0)
             if found:
@@ -79,8 +79,8 @@ def plugin_request(op,data):
     try:
         path=ROOT.parent/'codex-plugin'/'manage.py'
         if not path.is_file() or path.resolve()!=path:
-            if op=='bridgeInfo':return dict(state='incomplete',message='未找到随附的 Bridge。请重新完整解压刻度，保留 codex-plugin 文件夹。')
-            raise Problem('未找到随附的 Bridge，请完整解压刻度。')
+            if op=='bridgeInfo':return dict(state='incomplete',message='未找到随附的 Bridge。请重新完整解压 ChatContinue，保留 codex-plugin 文件夹。')
+            raise Problem('未找到随附的 Bridge，请完整解压 ChatContinue。')
         spec=importlib.util.spec_from_file_location('_kedu_bridge_manager',path)
         manager=importlib.util.module_from_spec(spec)
         spec.loader.exec_module(manager)
@@ -92,7 +92,7 @@ def plugin_request(op,data):
             raise Problem(str(e)) from None
     except Problem:raise
     except Exception:
-        msg='无法核对插件，请检查 Codex 配置、刻度文件和版本，再重新检测。'
+        msg='无法核对插件，请检查 Codex 配置、ChatContinue 文件和版本，再重新检测。'
         if op=='bridgeInfo':return dict(state='unavailable',message=msg)
         raise Problem(msg) from None
     finally:
@@ -118,9 +118,9 @@ class Application:
             path=ROOT.parent/'codex-plugin'
             try:
                 if path.resolve()!=path or not (path/'Bridge.cmd').is_file():
-                    raise Problem('未找到插件。请完整解压新版刻度，保留 codex-plugin 文件夹。')
+                    raise Problem('未找到插件。请完整解压新版 ChatContinue，保留 codex-plugin 文件夹。')
                 os.startfile(str(path))
-            except OSError:raise Problem('请在刻度主目录中打开 codex-plugin 文件夹。')
+            except OSError:raise Problem('请在 ChatContinue 主目录中打开 codex-plugin 文件夹。')
             return True
         if ns=='desk' and op in ('subscriptionGuide','sourceLicense'):
             if data:raise Problem('只接受固定的订阅参考页面。')
@@ -221,7 +221,7 @@ if __name__=='__main__':
     try:main()
     except Exception as exc:
         if '--tray' not in sys.argv:
-            if isinstance(exc,InstanceBusy):msg='上一个工作台仍在启动或退出。请稍等几秒，再打开刻度。'
-            elif isinstance(exc,DesktopFailure):msg='工作台连接异常，窗口已关闭。请重新打开刻度，并在任务记录中核对最近的操作。'
-            else:msg='无法打开刻度，请检查程序文件与 WebView2。'
-            ct.windll.user32.MessageBoxW(None,msg,'刻度 · Codex 工作台',16)
+            if isinstance(exc,InstanceBusy):msg='上一个工作台仍在启动或退出。请稍等几秒，再打开 ChatContinue。'
+            elif isinstance(exc,DesktopFailure):msg='工作台连接异常，窗口已关闭。请重新打开 ChatContinue，并在任务记录中核对最近的操作。'
+            else:msg='无法打开 ChatContinue，请检查程序文件与 WebView2。'
+            ct.windll.user32.MessageBoxW(None,msg,'ChatContinue',16)

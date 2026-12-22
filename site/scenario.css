@@ -40,7 +40,7 @@
 #kedu-scenario button[aria-pressed="true"] {
   background: var(--kd-panel);
   color: var(--kd-mint);
-  box-shadow: 0 1px 4px #10271a1a;
+  box-shadow: 0 1px 4px #071f1a20;
 }
 #kedu-scenario button:focus-visible {
   outline: 2px solid var(--kd-outline);
@@ -93,8 +93,8 @@
   border-color: var(--kd-mint);
 }
 #kedu-scenario li[data-state="current"]::before {
-  background: var(--kd-button);
-  border-color: var(--kd-accent);
+  background: var(--kd-panel);
+  border-color: var(--kd-mint);
   box-shadow: 0 0 0 4px var(--kd-sel);
 }
 #kedu-scenario li[data-state="current"],

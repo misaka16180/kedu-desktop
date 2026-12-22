@@ -233,7 +233,7 @@ class Store(Policy):
                 if self.save_if_current(j,'notified','已发出本机提醒。'):
                     import subprocess
                     subprocess.Popen([__import__('sys').executable,'-I','-c',
-                        'import ctypes;ctypes.windll.user32.MessageBoxW(None,"额度已恢复，请在任务记录中打开原会话。","刻度 KEDU",0x40040)'],
+                        'import ctypes;ctypes.windll.user32.MessageBoxW(None,"额度已恢复，请在任务记录中打开原会话。","ChatContinue",0x40040)'],
                         creationflags=subprocess.CREATE_NO_WINDOW)
                 return
             # Commit the irreversible boundary before I/O. Never automatically replay an ambiguous write.

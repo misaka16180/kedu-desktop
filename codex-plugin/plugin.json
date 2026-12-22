@@ -1,16 +1,16 @@
 {
   "name": "codex-bridge",
-  "version": "8.9.0-rc.4",
-  "description": "Connect existing Codex conversations and assigned subagents to KEDU on this computer.",
+  "version": "8.9.0-rc.5",
+  "description": "Connect existing Codex conversations and assigned subagents to ChatContinue on this computer.",
   "license": "MIT",
   "homepage": "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "刻度 · Codex Bridge",
-    "shortDescription": "查看本机消息桥状态，让已指派的子代理收件和回复。",
-    "longDescription": "与刻度工作台共用本机配置。外部接入和授权由你在工作台里管理。仅已指派的子代理能处理自己的收件箱。",
+    "displayName": "ChatContinue Bridge",
+    "shortDescription": "在 Codex 中检查本机接入，让已指派的子代理收件和回复。",
+    "longDescription": "与 ChatContinue 工作台共用本机配置。外部接入和授权由你在工作台里管理。仅已指派的子代理能处理自己的收件箱。",
     "capabilities": ["Interactive", "Read"],
-    "defaultPrompt": ["查看刻度消息桥的状态", "打开刻度的本机设置"],
+    "defaultPrompt": ["查看 ChatContinue 消息桥的状态", "打开 ChatContinue 的本机设置"],
     "logo": "./mark.svg"
   }
 }

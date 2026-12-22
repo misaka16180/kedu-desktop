@@ -119,16 +119,16 @@ def main():
         print("  [4/6] 编译桌面工作台，生成图标。请保留系统自带的 Edge。", flush=True)
         run(*npm,"run","build")
         print("  [5/6] 打包并在空配置下自检。", flush=True)
-        arc = temp/"KEDU-Windows-x64.zip"
+        arc = temp/"ChatContinue-Windows-x64.zip"
         run(sys.executable,"-I","-B","-X","utf8","tools/portable.py",arc)
-        out = Path(tempfile.mkdtemp(prefix="KEDU-", dir=folder))
+        out = Path(tempfile.mkdtemp(prefix="ChatContinue-", dir=folder))
         with ZipFile(arc) as z:
             z.extractall(out)
         shutil.copyfile(arc,out/arc.name)
-        exe = out/"KEDU"/"KEDU.exe"
-        print("  [6/6] 构建完成。请打开 KEDU 文件夹，双击 KEDU.exe。", flush=True)
+        exe = out/"ChatContinue"/"ChatContinue.exe"
+        print("  [6/6] 构建完成。请打开 ChatContinue 文件夹，双击 ChatContinue.exe。", flush=True)
         print("        保留整个文件夹，或带走本次生成的 ZIP。", flush=True)
-        if not os.environ.get("KEDU_TEST"):
+        if not os.environ.get("CHATCONTINUE_TEST"):
             print("        "+str(exe), flush=True)
             try:
                 os.startfile(out)

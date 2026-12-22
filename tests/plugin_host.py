@@ -89,10 +89,10 @@ def test(temp, windows_zip, plugin_zip, cli):
     config = home / "config.toml"
     config.write_text('model_reasoning_effort = "low"\n', encoding="utf8")
     folder = temp / "工作台 & 多字节"
-    app = folder / "KEDU"
+    app = folder / "ChatContinue"
     script = temp / "插件 单独解压" / "codex-plugin"
     with ZipFile(windows_zip) as z:
-        assert "KEDU/runtime/python.exe" in z.namelist() and z.testzip() is None
+        assert "ChatContinue/runtime/python.exe" in z.namelist() and z.testzip() is None
         z.extractall(folder)
     with ZipFile(plugin_zip) as z:
         z.extractall(script.parent)
@@ -107,7 +107,7 @@ def test(temp, windows_zip, plugin_zip, cli):
 
     def menu(answer, bundled=False):
         wd = app / "codex-plugin" if bundled else script
-        command = ["Bridge.cmd"] if bundled else ["Bridge.cmd", str(app / "KEDU.exe")]
+        command = ["Bridge.cmd"] if bundled else ["Bridge.cmd", str(app / "ChatContinue.exe")]
         r = sp.run([env["COMSPEC"], "/d", "/c", *command], cwd=wd, env=env, capture_output=True,
                    input=(answer + "\r\n\r\n").encode(), timeout=75, creationflags=sp.CREATE_NO_WINDOW)
         assert r.returncode == 0, (r.returncode, r.stdout[-420:].decode("utf8", "replace"), r.stderr[:280])
@@ -210,12 +210,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("windows_zip", type=Path)
     parser.add_argument("plugin_zip", type=Path)
-    parser.add_argument("--windows-sha256", default="0ab4ec8a4a1ba90640dcadf764fd983d76b7f9fc7db6110c5752fcfe06e35f9a")
+    parser.add_argument("--windows-sha256", required=True, help="SHA-256 of the reviewed Windows archive")
     args = parser.parse_args()
     if os.name != "nt" or not __debug__ or not shutil.which("codex.exe"):
         raise SystemExit("Requires Windows, local codex.exe and Python assertions")
     if hashlib.sha256(args.windows_zip.read_bytes()).hexdigest() != args.windows_sha256:
-        raise SystemExit("Expected the RC3 release or an explicitly reviewed build")
+        raise SystemExit("Windows archive differs from the reviewed build")
     if args.plugin_zip.read_bytes() != bridge_addon.build(check_source.source()):
         raise SystemExit("Plugin archive differs from reviewed sources")
     cli = Path(shutil.which("codex.exe")).resolve()

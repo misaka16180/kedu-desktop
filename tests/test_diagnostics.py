@@ -30,7 +30,7 @@ def ref(part, data, ordinal=0):
 class Sample(unittest.TestCase):
     def setUp(self):
         self.env=ExitStack();self.addCleanup(self.env.close)
-        self.home=Path(self.env.enter_context(tempfile.TemporaryDirectory(dir=Path(__file__).parent))).resolve()
+        self.home=Path(self.env.enter_context(tempfile.TemporaryDirectory(prefix="chatcontinue-diagnostics-"))).resolve()
         self.folder=self.home/'sessions'/'2026'/'12'/'13';self.folder.mkdir(parents=True)
         self.tid=uid();self.part=uid();self.other=uid();self.a=uid();self.b=uid();self.last=uid()
         self.t=dict(id=self.tid,path=str(self.path(self.tid)))

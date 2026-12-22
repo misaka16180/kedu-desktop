@@ -161,7 +161,20 @@ def source():
     label = re.sub(r"(?:\.0)?-rc\.(\d+)$", r" RC\1", package["version"])
     for path in ("Codex Bridge/使用说明.md", "docs/windows.md"):
         heading = files[path].decode("utf8").split("## ", 1)[0]
-        require(f"**刻度 {label}**" in heading, f"{path}: expected {label} in the introduction")
+        require(f"**ChatContinue {label}**" in heading, f"{path}: expected {label} in the introduction")
+    require(market["interface"]["displayName"] == "ChatContinue · 本机"
+            and plugin["interface"]["displayName"] == "ChatContinue Bridge"
+            and "Build-ChatContinue.bat" in files and package["name"] == "chatcontinue-desktop",
+            "desktop and Bridge must use the same public identity")
+    for name in ("README.md", "docs/bridge.md", "docs/windows.md", "codex-plugin/README.md",
+                 "site/index.html", "site/guide.html", "site/guide.js", "site/tour.html",
+                 "src/kedu.css", "src/board.jsx", "Codex Bridge/使用说明.md",
+                 "Codex Bridge/engine/bridge_core.py", "Codex Bridge/engine/mcp.py"):
+        text = files[name].decode("utf8")
+        for tag in re.findall(r"(?:\bRC|rc\.)([0-9]+)\b", text):
+            require(package["version"].endswith("-rc." + tag), name + ": inconsistent release version")
+        require(not re.search(r"(?:Kedu-[0-9]|KEDU\.exe|Build-KEDU\.bat)", text, re.I),
+                name + ": check application and download names")
     for name,row in lock["packages"].items():
         if not name:
             continue

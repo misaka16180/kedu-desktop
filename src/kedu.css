@@ -1,43 +1,15 @@
 :root {
-  --ink: #162720;
-  --muted: #61716d;
-  --blue: #18704a;
-  --positive: #14775d;
-  --primary: #166744;
-  --active: #dff2e6;
-  --rail: #f6f8f5;
-  --bg: #f1f4f2;
-  --line: #dee5e0;
-  --edge: #cbd6cf;
-  --faint: #f6f8f7;
-  --hover: #eaf0eb;
   --c1: #2081a0;
   --c2: #8d70c8;
   --c3: #cc8028;
   --c4: #278e68;
   --c0: var(--blue);
-  --btnText: white;
   --pad: clamp(13px, 1.4vw, 24px);
   --gap: clamp(12px, 1.4vw, 24px);
   --r: 11px;
   font-size: 13.5px;
 }
 :root[data-theme="dark"] {
-  --paper: #191d1e;
-  --ink: #f0f3ee;
-  --muted: #a0aaa8;
-  --line: #2c3333;
-  --edge: #3c4646;
-  --faint: #202626;
-  --bg: #111515;
-  --rail: #161a1b;
-  --hover: #252d2c;
-  --blue: #bbef80;
-  --primary: #baf17d;
-  --btnText: #102506;
-  --positive: #72dfb2;
-  --greenbg: #1c382f;
-  --active: #273625;
   --c1: #7bc8ea;
   --c2: #ad9aef;
   --c3: #edb563;
@@ -62,20 +34,23 @@ header .btn {
   height: 55px;
   flex: none;
   justify-content: start;
-  padding: 0 19px;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 19px;
-  letter-spacing: 0.035em;
+  padding: 0 10px;
+  gap: 8px;
 }
 .brand img {
-  width: 29px;
+  width: 28px;
+  height: 28px;
+  flex: none;
 }
 .brand .wordmark {
-  font: 600 10.5px "Segoe UI";
-  color: var(--muted);
-  letter-spacing: 0.18em;
-  margin-top: 4px;
+  flex: none;
+  white-space: nowrap;
+  font: 700 17px/1.1 "Segoe UI", sans-serif;
+  letter-spacing: -0.65px;
+  color: var(--ink);
+}
+.brand .wordmark span {
+  color: var(--blue);
 }
 .railTop {
   height: 46px;
@@ -88,12 +63,14 @@ header .btn {
   padding: 5px 12px;
 }
 .railEnd .row:before {
-  content: "v8.9";
+  content: "8.9 RC5";
+  white-space: nowrap;
   font-size: 11px;
   color: var(--muted);
   margin-left: 8px;
 }
 .railEnd .row {
+  gap: 4px;
   flex-direction: row-reverse;
 }
 .engine {

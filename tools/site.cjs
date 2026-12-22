@@ -18,6 +18,9 @@ for (const file of [
   "Codex Bridge/使用说明.md",
   "site/index.html",
   "site/guide.html",
+  "README.md",
+  "src/board.jsx",
+  "src/kedu.css",
 ]) {
   const labels = text(file).match(/\b\d+\.\d+(?:\.\d+)? RC\d+\b/g) || [];
   assert(
@@ -34,11 +37,14 @@ for (const file of ["README.md", "docs/windows.md", "site/index.html", "site/gui
     file + ": review release links",
   );
 }
+for (const file of ["Codex Bridge/workbench/index.html", "Codex Bridge/desktop/Shell.cs", "Codex Bridge/Bridge.pyw", "site/guide.js", "site/tour.html", "tools/Portable.cs", "site/index.html", "site/guide.html"]) {
+  assert(text(file).includes("ChatContinue") || text(file).includes("Chat<span>Continue"), file + ": check application name");
+}
 const sums = {};
 const expected = [
-  "Kedu-" + version + "-Codex-Bridge.zip",
-  "Kedu-" + version + "-Source.zip",
-  "Kedu-" + version + "-Windows-x64.zip",
+  "ChatContinue-" + version + "-Bridge.zip",
+  "ChatContinue-" + version + "-Source.zip",
+  "ChatContinue-" + version + "-Windows-x64.zip",
 ];
 for (const line of fs
   .readFileSync(path.join(release, "SHA256SUMS.txt"), "utf8")
@@ -74,11 +80,11 @@ const parts = JSON.parse(
       [
         "import sys, hashlib, zipfile, json",
         "with zipfile.ZipFile(sys.argv[1]) as win, zipfile.ZipFile(sys.argv[2]) as src, zipfile.ZipFile(sys.argv[3]) as addon:",
-        "    assert win.read('KEDU/Source.zip') == open(sys.argv[2], 'rb').read()",
+        "    assert win.read('ChatContinue/Source.zip') == open(sys.argv[2], 'rb').read()",
         "    norm=lambda d: d.replace(bytes([13,10]), bytes([10]))",
         "    for name in addon.namelist():",
         "        path='LICENSE' if name == 'codex-plugin/LICENSE' else name",
-        "        assert norm(win.read('KEDU/'+path)) == norm(src.read('kedu-desktop/'+path)) == norm(addon.read(name))",
+        "        assert norm(win.read('ChatContinue/'+path)) == norm(src.read('kedu-desktop/'+path)) == norm(addon.read(name))",
         "def checks(path, names):",
         "    with zipfile.ZipFile(path) as z:",
         "        out = {}",
@@ -86,7 +92,7 @@ const parts = JSON.parse(
         "            data = z.read(name)",
         "            out[name.split('/')[-1]] = hashlib.sha256(data).hexdigest()",
         "        return out",
-        "print(json.dumps({**checks(sys.argv[1], ['KEDU/KEDU.exe', 'KEDU/Codex Bridge/desktop/BridgeDesk.exe']), **checks(sys.argv[2], ['kedu-desktop/Build-KEDU.bat'])}))",
+        "print(json.dumps({**checks(sys.argv[1], ['ChatContinue/ChatContinue.exe', 'ChatContinue/Codex Bridge/desktop/BridgeDesk.exe']), **checks(sys.argv[2], ['kedu-desktop/Build-ChatContinue.bat'])}))",
       ].join("\n"),
       path.join(release, expected[2]),
       path.join(release, expected[1]),
@@ -95,7 +101,7 @@ const parts = JSON.parse(
     { encoding: "utf8", windowsHide: true },
   ),
 );
-assert.deepEqual(Object.keys(parts).sort(), ["BridgeDesk.exe", "Build-KEDU.bat", "KEDU.exe"]);
+assert.deepEqual(Object.keys(parts).sort(), ["BridgeDesk.exe", "Build-ChatContinue.bat", "ChatContinue.exe"]);
 fs.mkdirSync(out);
 for (const file of [
   "index.html",
@@ -172,7 +178,7 @@ for (const name of ["index.html", "guide.html"]) {
   const file = path.join(out, name);
   const doc = fs
     .readFileSync(file, "utf8")
-    .replace(/((?:src|href)=")([a-z-]+\.(?:js|css)|try\.html)"/g, (match, prefix, resource) => {
+    .replace(/((?:src|href)=")([a-z-]+\.(?:js|css|svg)|try\.html)"/g, (match, prefix, resource) => {
       if (resource === "try.html" && prefix === 'href="') return match;
       const version = crypto
         .createHash("sha256")

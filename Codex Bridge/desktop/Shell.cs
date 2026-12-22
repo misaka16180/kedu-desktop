@@ -23,7 +23,7 @@ sealed class Shell: Form {
     int initial;
     public Shell(string directory,int start,bool hidden){
         profile=directory;initial=start;quiet=hidden;
-        Text="刻度 · Codex 工作台";StartPosition=FormStartPosition.CenterScreen;
+        Text="ChatContinue";StartPosition=FormStartPosition.CenterScreen;
         BackColor=Color.FromArgb(22,25,26);
         Icon=new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Bridge.ico"),32,32);
         var rect=Screen.FromPoint(Cursor.Position).WorkingArea;
@@ -35,7 +35,7 @@ sealed class Shell: Form {
         surface.DefaultBackgroundColor=BackColor;surface.Dock=DockStyle.Fill;Controls.Add(surface);
         if(quiet)Opacity=0;
         menu=new ContextMenuStrip();
-        menu.Items.Add("打开刻度",null,(s,e)=>Jump(9));
+        menu.Items.Add("打开 ChatContinue",null,(s,e)=>Jump(9));
         menu.Items.Add("续跑中心",null,(s,e)=>Jump(13));
         menu.Items.Add("自动续跑",null,(s,e)=>Jump(1));
         menu.Items.Add("任务记录",null,(s,e)=>Jump(3));
@@ -47,10 +47,10 @@ sealed class Shell: Form {
         menu.Items.Add("迷你面板",null,(s,e)=>Jump(10));
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("退出工作台…",null,(s,e)=>{Jump(9);Event("quit");});
-        icon=new NotifyIcon{Text="刻度 · Codex 工作台",Icon=new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Bridge.ico"),16,16),ContextMenuStrip=menu,Visible=true};
+        icon=new NotifyIcon{Text="ChatContinue",Icon=new Icon(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"Bridge.ico"),16,16),ContextMenuStrip=menu,Visible=true};
         icon.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Jump(9);};
         Resize+=(s,e)=>{if(ready&&Visible&&WindowState==FormWindowState.Minimized)Event("hide");else if(ready&&Visible&&quiet==false)Event("visible");};
-        Shown+=async(s,e)=>{try{await Run();}catch(Exception){if(!quiet&&!finish&&!IsDisposed)MessageBox.Show("无法打开工作台。请检查 WebView2 和程序文件。","刻度 · Codex 工作台");End();}};
+        Shown+=async(s,e)=>{try{await Run();}catch(Exception){if(!quiet&&!finish&&!IsDisposed)MessageBox.Show("无法打开工作台。请检查 WebView2 和程序文件。","ChatContinue");End();}};
     }
     bool mini;
     Rectangle normal;

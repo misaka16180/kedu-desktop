@@ -111,7 +111,7 @@ def download(config, tag=""):
     name, path = endpoint(url)
     mime = "text/html" if page else "application/json"
     limit = HTML_LIMIT if page else JSON_LIMIT
-    headers = {"User-Agent": "KEDU-Desktop/8.9 (local subscription comparison)",
+    headers = {"User-Agent": "ChatContinue-Desktop/8.9 (local subscription comparison)",
                "Accept": mime, "Accept-Encoding": "identity", "Connection": "close"}
     if page:
         headers["Accept-Language"] = "zh-CN,zh;q=0.9"

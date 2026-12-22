@@ -35,8 +35,8 @@ async function main() {
     });
     await p.goto(base + "/index.html#sample");
     await p.locator("#login").waitFor({ state: "visible", timeout: 4000 });
-    assert.match(await p.title(), /刻度 KEDU/);
-    assert.equal(await p.locator("#login .brand").innerText(), "刻度 KEDU");
+    assert.match(await p.title(), /ChatContinue/);
+    assert.equal(await p.locator("#login .brand").innerText(), "ChatContinue");
     assert.equal(await p.locator("#login .brand svg").count(), 1);
     assert.equal(await p.locator("#alias").inputValue(), "sample");
     assert.equal(await p.locator("#secret").getAttribute("type"), "password");
@@ -56,7 +56,7 @@ async function main() {
     assert.deepEqual(errors, []);
     assert.deepEqual(other, []);
     console.log(
-      "PASS KEDU Bridge identity, alias, empty credential, local validation and responsive login.",
+      "PASS ChatContinue Bridge identity, alias, empty credential, local validation and responsive login.",
     );
   } finally {
     await browser.close();

@@ -5,8 +5,8 @@ using System.IO;
 using System.Reflection;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("刻度 KEDU")]
-[assembly: AssemblyProduct("KEDU")]
+[assembly: AssemblyTitle("ChatContinue")]
+[assembly: AssemblyProduct("ChatContinue")]
 [assembly: AssemblyVersion("8.9.0.0")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 KEDU contributors")]
 
@@ -40,7 +40,7 @@ internal static class Portable {
             }
             return 0;
         } catch (Exception) {
-            if(!check && !tray) MessageBox.Show("请先完整解压到本机文件夹，再双击 KEDU.exe。请保留 runtime 和 Codex Bridge 两个目录，并确认已安装 Microsoft Edge WebView2。","刻度 KEDU",MessageBoxButtons.OK,MessageBoxIcon.Error);
+            if(!check && !tray) MessageBox.Show("请先完整解压到本机文件夹，再双击 ChatContinue.exe。请保留 runtime 和 Codex Bridge 两个目录，并确认已安装 Microsoft Edge WebView2。","ChatContinue",MessageBoxButtons.OK,MessageBoxIcon.Error);
             return 1;
         }
     }

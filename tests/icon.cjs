@@ -21,11 +21,10 @@ const { chromium } = require("playwright");
         'width="64" height="64"',
         'width="' + n + '" height="' + n + '"',
       );
+      // Align the pause bar and play triangle to the 16px tray pixel grid.
       if (n <= 24)
-        svg = svg
-          .replace(/<path d="M23 52[^>]*\/>/, "")
-          .replace('5.2" stroke-linecap', '6" stroke-linecap')
-          .replace('r="5.5"', 'r="6.2"');
+        svg = svg.replace(/<path d="M21 23[^>]*\/>/,
+          '<path d="M20 20h8v20h-8z M32 20L49 30 32 41Z" fill="#61E6BE"/>');
       const data = await page.evaluate(
         async ({ svg, n }) => {
           const img = new Image();

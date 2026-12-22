@@ -11,7 +11,7 @@ def uid():return str(uuid.uuid4())
 class Channels(unittest.TestCase):
     def setUp(self):
         stack=ExitStack();self.addCleanup(stack.close);enter=stack.enter_context
-        self.root=Path(enter(tempfile.TemporaryDirectory(dir=Path(__file__).parent))).resolve()
+        self.root=Path(enter(tempfile.TemporaryDirectory(prefix="chatcontinue-channels-"))).resolve()
         enter(patch.dict(os.environ,{'CODEX_HOME':str(self.root)}))
         self.config()
         self.clock=enter(patch.object(s,'now',return_value=1000))

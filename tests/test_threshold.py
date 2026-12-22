@@ -24,7 +24,7 @@ def protected():
     new(err403);turns[tid]['error']['message']=msg
     return row(tid)
 
-with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp,patch.object(s,'now',return_value=1000) as clock,patch.object(Fake,'writes',[]):
+with tempfile.TemporaryDirectory(prefix="chatcontinue-threshold-") as tmp,patch.object(s,'now',return_value=1000) as clock,patch.object(Fake,'writes',[]):
     store=s.Store(Path(tmp)/'test'/'planner');new(net)
     assert store.rules('A')['minShort']==5
     legacy=blank('A');del legacy['minShort'],legacy['minWeek']

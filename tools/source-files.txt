@@ -1,6 +1,6 @@
 .gitattributes
 .gitignore
-Build-KEDU.bat
+Build-ChatContinue.bat
 CONTRIBUTING.md
 Codex Bridge/Bridge.pyw
 Codex Bridge/Launch.cmd

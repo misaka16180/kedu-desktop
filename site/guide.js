@@ -2,14 +2,14 @@
 const page = (id) => document.getElementById(id);
 const project = "https://github.com/misaka16180/kedu-desktop";
 const website = new URL("./", location.href).href;
-const release = project + "/releases/tag/v8.9.0-rc.4";
-const base = project + "/releases/download/v8.9.0-rc.4/";
+const release = project + "/releases/tag/v8.9.0-rc.5";
+const base = project + "/releases/download/v8.9.0-rc.5/";
 const help = project + "/blob/main/docs/windows.md";
 const link = (url, text, cls = "") =>
   '<a target="_blank" rel="noopener" class="' + cls + '" href="' + url + '">' + text + "</a>";
 const shotSize = {
-  "release-assets.png": [1182, 292],
-  "release-check.png": [1356, 258],
+  "release-assets.png": [1555, 411],
+  "release-check.png": [1550, 249],
   "overview.png": [1336, 886],
   "resume.png": [1336, 886],
   "first-rule.png": [1336, 886],
@@ -73,19 +73,19 @@ const trayPicture = () => {
     '<span aria-hidden="true">' +
     shield +
     "</span>" +
-    '<button class="tray-k" type="button" data-tray="window" aria-label="刻度图标，左键恢复窗口，右键显示菜单" title="刻度 · Codex 工作台"><img class="tray-mark" src="mark.svg" width="24" height="24" alt="" draggable="false"></button>' +
+    '<button class="tray-k" type="button" data-tray="window" aria-label="ChatContinue 图标，左键恢复窗口，右键显示菜单" title="ChatContinue"><img class="tray-mark" src="mark.svg" width="24" height="24" alt="" draggable="false"></button>' +
     '<span aria-hidden="true">' +
     cloud +
     "</span>" +
     "</div>" +
-    '<span class="tray-point" data-scene="icons">刻度</span>' +
+    '<span class="tray-point" data-scene="icons">ChatContinue</span>' +
     '<span class="tray-point tray-point-more" data-scene="hidden" hidden>显示隐藏的图标</span>' +
     '<div class="tray-context" data-scene="menu" hidden>' +
-    '<button type="button" data-tray="window">打开刻度</button><span aria-label="省略其他菜单项">···</span>' +
+    '<button type="button" data-tray="window">打开 ChatContinue</button><span aria-label="省略其他菜单项">···</span>' +
     '<button type="button" data-tray="confirm">退出工作台…</button></div>' +
-    '<div class="tray-window" data-scene="window" hidden><div><img src="mark.svg" alt="">刻度 · 工作台<button type="button" aria-label="收起示意窗口" data-tray="hidden">×</button></div><img src="overview.png" loading="lazy" alt="已恢复的工作台示意"></div>' +
+    '<div class="tray-window" data-scene="window" hidden><div><img src="mark.svg" alt="">ChatContinue<button type="button" aria-label="收起示意窗口" data-tray="hidden">×</button></div><img src="overview.png" loading="lazy" alt="已恢复的工作台示意"></div>' +
     '<div class="tray-confirm" data-scene="confirm" hidden><strong>退出工作台？</strong><span>未保存的草稿会丢失。</span><div><button type="button" data-tray="window">取消</button><button type="button" data-tray="off">退出工作台</button></div></div>' +
-    '<div class="tray-end" data-scene="off" hidden><strong>工作台已退出</strong><span>系统托盘中已没有刻度图标</span><button type="button" data-tray="icons">再试一次</button></div>' +
+    '<div class="tray-end" data-scene="off" hidden><strong>工作台已退出</strong><span>系统托盘中已没有 ChatContinue 图标</span><button type="button" data-tray="icons">再试一次</button></div>' +
     "</div>" +
     '<div class="tray-strip"><button class="tray-more" type="button" data-tray="toggle" title="显示隐藏的图标" aria-label="显示隐藏的图标" aria-expanded="true">' +
     caret +
@@ -97,12 +97,12 @@ const trayPicture = () => {
     '</div><div class="tray-how" role="group" aria-label="选择要演示的操作">' +
     '<button type="button" data-tray="icons" aria-pressed="true">' +
     appIcon +
-    "<span><b>找到刻度</b>时钟旁没看到？点 <strong>∧</strong> 展开。</span>" +
+    "<span><b>找到 ChatContinue</b>时钟旁没看到？点 <strong>∧</strong> 展开。</span>" +
     arrow +
     "</button>" +
     '<button type="button" data-tray="window" aria-pressed="false">' +
     mouse(false) +
-    "<span><b>恢复窗口</b><strong>左键单击</strong>刻度图标。</span>" +
+    "<span><b>恢复窗口</b><strong>左键单击</strong> ChatContinue 图标。</span>" +
     arrow +
     "</button>" +
     '<button type="button" data-tray="menu" aria-pressed="false">' +
@@ -199,7 +199,7 @@ const warning = faq(
     ),
 );
 const missing = faq(
-  "KEDU.exe 消失了，或被报告为病毒",
+  "ChatContinue.exe 消失了，或被报告为病毒",
   actions(
     "先确认拿到的是以 <strong>Windows-x64.zip</strong> 结尾的压缩包，或已成功构建的文件夹。",
     "在<strong>「Windows 安全中心 → 保护历史记录」</strong>或杀毒软件隔离区，查看文件名和检测名称。",
@@ -209,7 +209,7 @@ const missing = faq(
     link(help, "查看还原和误报说明 ↗") +
     "</p>",
 );
-const packageName = (build) => "Kedu-8.9.0-rc.4-" + (build ? "Source" : "Windows-x64") + ".zip";
+const packageName = (build) => "ChatContinue-8.9.0-rc.5-" + (build ? "Source" : "Windows-x64") + ".zip";
 function steps(build) {
   const file = packageName(build);
   const mirror = build
@@ -230,7 +230,7 @@ function steps(build) {
         '" rel="sponsored noopener noreferrer" target="_blank">夸克网盘 ↗</a></div>' +
         '<p class="funding" id="funding">在夸克打开<strong>「' +
         folder +
-        '」</strong>，选择带 <strong>rc.4</strong> 的 ZIP。若网盘暂未同步，请用 GitHub。<br>通过夸克转存，我可能获得推广收益。<button type="button" data-support hidden>作者有话说</button></p>' +
+        '」</strong>，选择带 <strong>rc.5</strong> 的 ZIP。若网盘暂未同步，请用 GitHub。<br>通过夸克转存，我可能获得推广收益。<button type="button" data-support hidden>作者有话说</button></p>' +
         "<p>从" +
         link(release, "GitHub 发布页") +
         "手动找文件时，展开 <strong>Assets</strong>，认准 <strong>" +
@@ -238,7 +238,7 @@ function steps(build) {
           ? "Source.zip</strong> 结尾的附件。请跳过自动生成的「Source code」。"
           : "Windows-x64.zip</strong> 结尾的附件。") +
         "</p>" +
-        shot("release-assets.png", "GitHub 发布附件列表", "旧版发布页实拍 · 本次请选 rc.4") +
+        shot("release-assets.png", "官网下载选择", "左侧直接使用，右侧从源码构建，两种都已含插件") +
         warning,
     ],
     [
@@ -251,11 +251,11 @@ function steps(build) {
         (build ? "build" : "win") +
         '"></div>' +
         faq(
-          "查看核对结果示例",
+          "查看官网核对入口",
           shot(
             "release-check.png",
-            "Windows 包校验结果",
-            "旧版 Windows 包实测 · 核对时以当前版本为准",
+            "官网文件核对区",
+            "选原始 ZIP，无需解压，文件留在本机",
           ),
         ) +
         faq(
@@ -270,19 +270,19 @@ function steps(build) {
     build
       ? [
           "构建",
-          "双击 Build-KEDU.bat",
+          "双击 Build-ChatContinue.bat",
           actions(
-            "右键源码 ZIP，选<strong>「全部解压」</strong>，打开 <strong>kedu-desktop</strong> 文件夹。",
-            '核实并信任源码后，双击 <strong class="filename">Build-KEDU.bat</strong>。保留同目录的文件，首次构建需要联网。',
+            "右键源码 ZIP，选<strong>「全部解压」</strong>，打开含构建脚本的源码目录。",
+            '核实并信任源码后，双击 <strong class="filename">Build-ChatContinue.bat</strong>。保留同目录的文件，首次构建需要联网。',
             "等到显示 <strong>[6/6] 构建完成</strong>，进入自动打开的结果目录。",
           ) +
-            '<div class="build-route"><strong>手动找文件</strong><span>构建结果</span><i>›</i><span>本次生成的目录</span><i>›</i><span>KEDU</span><i>›</i><b>' +
+            '<div class="build-route"><strong>手动找文件</strong><span>构建结果</span><i>›</i><span>本次生成的目录</span><i>›</i><span>ChatContinue</span><i>›</i><b>' +
             appIcon +
-            " KEDU.exe</b></div>" +
+            " ChatContinue.exe</b></div>" +
             "<p>自己构建的 EXE 摘要可能和发布版不同。</p>" +
             faq(
               "查看构建过程的 6 步提示",
-              '<figure><pre class="logs">[1/6] Preparing a verified, private Python runtime...\n[2/6] 检查源码，准备 Node.js 24。首次构建需要联网。\n[3/6] 按锁定版本安装前端依赖。\n[4/6] 编译桌面工作台，生成图标。请保留系统自带的 Edge。\n[5/6] 打包并在空配置下自检。\n<em>[6/6] 构建完成。请打开 KEDU 文件夹，双击 KEDU.exe。</em></pre><figcaption>RC3 源码包实测日志节选 · 此次约 54 秒，耗时取决于网络和电脑</figcaption></figure>',
+              '<figure><pre class="logs">[1/6] Preparing a verified, private Python runtime...\n[2/6] 检查源码，准备 Node.js 24。首次构建需要联网。\n[3/6] 按锁定版本安装前端依赖。\n[4/6] 编译桌面工作台，生成图标。请保留系统自带的 Edge。\n[5/6] 打包并在空配置下自检。\n<em>[6/6] 构建完成。请打开 ChatContinue 文件夹，双击 ChatContinue.exe。</em></pre><figcaption>构建流程示意 · 以实际输出为准</figcaption></figure>',
             ) +
             faq(
               "构建没有完成",
@@ -296,34 +296,34 @@ function steps(build) {
           "先解压整个文件夹",
           actions(
             "右键 Windows ZIP，选<strong>「全部解压」</strong>。选择你能写入的本机目录。",
-            "打开解压后的 <strong>KEDU</strong> 文件夹。请保留所有子目录。",
+            "打开解压后的 <strong>ChatContinue</strong> 文件夹。请保留所有子目录。",
           ) +
             '<figure><div class="list">' +
             '<div class="item"><i class="folder"></i><b>Codex Bridge</b>工作台和后台</div>' +
             '<div class="item"><i class="folder"></i><b>runtime</b>运行库</div>' +
             '<div class="item"><i class="folder"></i><b>support</b>自检程序</div>' +
-            '<div class="item selected"><img src="mark.svg" alt=""><b>KEDU.exe</b>双击这个文件</div>' +
+            '<div class="item selected"><img src="mark.svg" alt=""><b>ChatContinue.exe</b>双击这个文件</div>' +
             '<div class="item"><b>README.md</b>快速入门</div></div><figcaption>免安装包目录示意 · 节选自真实文件清单</figcaption></figure>' +
-            '<p class="guide-tip"><strong>看不到 .exe？</strong> 如果系统隐藏了扩展名，找名称为 <strong>KEDU</strong>、类型为<strong>「应用程序」</strong>的文件。请勿在 ZIP 预览里运行。</p>' +
+            '<p class="guide-tip"><strong>看不到 .exe？</strong> 如果系统隐藏了扩展名，找名称为 <strong>ChatContinue</strong>、类型为<strong>「应用程序」</strong>的文件。请勿在 ZIP 预览里运行。</p>' +
             missing,
         ],
     [
       "打开",
-      "双击 KEDU.exe",
+      "双击 ChatContinue.exe",
       actions(
-        '先登录 <strong>Codex</strong>，再进入 <strong>KEDU</strong> 文件夹，双击 <strong class="filename">' +
+        '先登录 <strong>Codex</strong>，再进入 <strong>ChatContinue</strong> 文件夹，双击 <strong class="filename">' +
           appIcon +
-          " KEDU.exe</strong>。",
+          " ChatContinue.exe</strong>。",
         "首页是<strong>「续跑中心」</strong>。首次使用默认关闭，点<strong>「设置自动续跑」</strong>，选好要继续的主会话。",
       ) +
         '<div class="flow-jump"><a class="download" href="#resume-1">现在设置续跑 →</a><a href="#bridge-1">还要收发子代理消息？</a></div>' +
-        shot("resume.png", "刻度续跑中心", "已开启规则的示例 · 当前有一条任务等待核验", "tall") +
+        shot("resume.png", "ChatContinue 续跑中心", "已开启规则的示例 · 当前有一条任务等待核验", "tall") +
         "<p>还没准备好连接本机账号？" +
         link(website + "try.html", "用示例数据体验 ↗") +
         "</p>" +
         faq(
           "怎样添加桌面快捷方式？",
-          "<p><strong>右键 KEDU.exe</strong>，选<strong>「发送到 → 桌面快捷方式」</strong>。没有「发送到」时先点<strong>「显示更多选项」</strong>。保留原文件夹。</p>",
+          "<p><strong>右键 ChatContinue.exe</strong>，选<strong>「发送到 → 桌面快捷方式」</strong>。没有「发送到」时先点<strong>「显示更多选项」</strong>。保留原文件夹。</p>",
         ) +
         warning +
         missing +
@@ -337,18 +337,18 @@ function steps(build) {
     [
       "托盘",
       "收起窗口、恢复与退出",
-      "<p>点窗口右上角的 <strong>×</strong>，刻度会收进<strong>系统托盘</strong>，就在屏幕右下角的时钟旁。</p>" +
+      "<p>点窗口右上角的 <strong>×</strong>，ChatContinue 会收进<strong>系统托盘</strong>，就在屏幕右下角的时钟旁。</p>" +
         trayPicture() +
         '<p class="guide-tip"><strong>退出工作台后，排班仍会运行。</strong><br>请先保存草稿。要暂停投递，在<strong>「续跑中心」</strong>点<strong>「暂停排班」</strong>并确认。此操作对本机所有账号生效，已入队的消息不受影响。</p>' +
         faq(
-          "系统托盘里找不到刻度怎么办？",
+          "系统托盘里找不到 ChatContinue 怎么办？",
           "<p>系统托盘里有<strong>上箭头 ∧</strong> 时，点它展开隐藏图标。" +
             link(
               "https://support.microsoft.com/zh-cn/windows/experience/personalization/customize-the-taskbar-in-windows",
               "微软的系统托盘说明 ↗",
             ) +
             "</p>" +
-            "<p><strong>恢复窗口</strong>　再次打开桌面快捷方式或 <strong>KEDU.exe</strong>。</p><p><strong>从窗口退出</strong>　选<strong>「设置 → 窗口与托盘 → 退出工作台」</strong>。</p>",
+            "<p><strong>恢复窗口</strong>　再次打开桌面快捷方式或 <strong>ChatContinue.exe</strong>。</p><p><strong>从窗口退出</strong>　选<strong>「设置 → 窗口与托盘 → 退出工作台」</strong>。</p>",
         ) +
         faq(
           "退出时会看到什么？",
@@ -356,7 +356,7 @@ function steps(build) {
             shot("quit-confirm.png", "退出工作台确认框", "桌面版退出确认框 · 隔离环境实测"),
         ) +
         faq(
-          "旧版退出时提示「无法打开刻度」",
+          "旧版退出时误报无法打开工作台",
           "<p>新版已修复退出时的误报。检查<strong>桌面快捷方式</strong>是否仍指向旧目录。打开工作台时若遇到错误，请按启动提示排查。</p>",
         ),
     ],
@@ -368,8 +368,8 @@ function resumeSteps() {
       "准备", "只让选中的会话继续",
       "<p>例如今晚在剪片，担心额度半夜用完。可以只给这条主会话开续跑，其他会话保持原样。</p>" +
       actions(
-        "打开并登录 <strong>Codex</strong>，确认这条会话已存在。还没有刻度？先看<a href='#win-1'>下载安装</a>。",
-        "在刻度的<strong>「续跑中心」</strong>点<strong>「设置自动续跑」</strong>。也可到「自动续跑」打开快速设置。",
+        "打开并登录 <strong>Codex</strong>，确认这条会话已存在。还没有 ChatContinue？先看<a href='#win-1'>下载安装</a>。",
+        "在 ChatContinue 的<strong>「续跑中心」</strong>点<strong>「设置自动续跑」</strong>。也可到「自动续跑」打开快速设置。",
       ) +
       '<div class="flow-jump">' + link(website + "try.html#setup", "在空白示例里试一次 ↗", "download") + '</div>' +
       '<p class="guide-tip"><strong>只用自动续跑，无需另装插件。</strong>收发子代理消息，或想随 Codex 加载消息桥时，再看<a href="#bridge-1">插件指南</a>。</p>' +
@@ -401,7 +401,7 @@ function resumeSteps() {
       actions(
         "点<strong>「核对并保存」</strong>，查看保存后范围、消息、触发条件及受影响的任务。确认无误后点<strong>「确认保存」</strong>。",
         "回<strong>「续跑中心」</strong>，确认显示<strong>正在监听会话中断</strong>和预期范围。后台暂停或未运行时，先恢复排班或启动后台。",
-        "保持电脑唤醒、Codex 可用，刻度可以<a href='#win-5'>收进系统托盘</a>。自动续跑会提交新消息，可能消耗额度并执行工具。",
+        "保持电脑唤醒、Codex 可用，ChatContinue 可以<a href='#win-5'>收进系统托盘</a>。自动续跑会提交新消息，可能消耗额度并执行工具。",
       ) +
       '<p class="guide-tip"><strong>开规则前就中断了？</strong>在「自动续跑 → 已中断」选中原会话。若显示可接管，点<strong>「接管这一次中断」</strong>并确认。条件已满足时可能立即投递。</p>' +
       shot("resume.png", "续跑中心和运行状态", "示例 · 倒计时是下次核验时间", "tall"),
@@ -422,31 +422,31 @@ function bridgeSteps() {
   return [
     [
       "准备", "工作台提示未安装，要怎么选？",
-      "<p>只想<strong>自动续跑、定时留言、预测额度或给主会话发消息</strong>，可以点「暂不安装」。让 Codex 加载消息桥或让子代理收件时才需要 Bridge。</p>" +
+      "<p>只想<strong>自动续跑、定时留言、预测额度或给主会话发消息</strong>，可以点「暂不安装」。让 Codex 加载消息桥或让子代理收件时才需要 ChatContinue Bridge。</p>" +
       actions(
-        "先把工作台放到固定位置。文件名带 <strong>rc.4</strong> 的免安装版和源码构建结果都含插件。已有可用接入时无需重复安装。",
+        "先把工作台放到固定位置。文件名带 <strong>rc.5</strong> 的免安装版和源码构建结果都含插件。已有可用接入时无需重复安装。",
         "点<strong>「续跑中心 → 配置 Bridge 插件」</strong>。若显示「未安装」，选<strong>「自动准备插件」</strong>，核对工作台与 Codex 配置目录后确认。",
       ) + shot("bridge-guide.png", "工作台检测到插件未安装", "准备只添加本机插件源，下一步由你启用", "tall") +
       '<div class="flow-jump">' + link(website + "try.html#settings", "在线演练插件配置 ↗", "download") + '</div>' +
-      faq("我想手动安装", "<p>双击 <strong>codex-plugin → Bridge.cmd</strong>，选 <strong>1</strong> 准备插件，再到 Codex 手动安装。若使用单独下载的插件，先按提示选择同版 KEDU.exe。"+ link(project + "/releases", "查看历次发布 ↗") + "</p>"),
+      faq("我想手动安装", "<p>双击 <strong>codex-plugin → Bridge.cmd</strong>，选 <strong>1</strong> 准备插件，再到 Codex 手动安装。若使用单独下载的插件，先按提示选择同版 ChatContinue.exe。"+ link(base + "ChatContinue-8.9.0-rc.5-Bridge.zip", "下载 ChatContinue Bridge ↓") + "</p>"),
     ],
     [
       "启用", "任选一种方式手动启用",
-      '<p><strong>在 Codex 里</strong>　打开「插件」，在「刻度 KEDU · 本机」找到<strong>「刻度 · Codex Bridge」</strong>，选择安装。若已安装但停用，请在「已安装」中打开开关。</p>' +
-      '<p><strong>在刻度里</strong>　如果看不到本机插件源，点<strong>「手动安装并启用」</strong>，看清提示再确认。也可在 Bridge.cmd 里选 <strong>4</strong> 并输入 <strong>Y</strong>。</p>' +
+      '<p><strong>在 Codex 里</strong>　打开「插件」，在「ChatContinue · 本机」找到<strong>「ChatContinue Bridge」</strong>，选择安装。若已安装但停用，请在「已安装」中打开开关。</p>' +
+      '<p><strong>在 ChatContinue 里</strong>　如果看不到本机插件源，点<strong>「手动安装并启用」</strong>，看清提示再确认。也可在 Bridge.cmd 里选 <strong>4</strong> 并输入 <strong>Y</strong>。</p>' +
       shot("bridge-activate.png", "选择启用方式", "完成一种即可，不用两边都装", "tall") +
       '<p class="guide-tip">插件加载后，可能恢复已启用的排班和接入。暂不希望投递时，请先暂停排班、停用相关入口。</p>' +
-      faq("要随 Codex 启动工作台吗？", "<p>在刻度的<strong>「设置 → 窗口与托盘」</strong>开启「随 Bridge 插件启动」。下次 Codex 加载插件时，刻度会在系统托盘待命。不会设置 Windows 开机启动。</p>"),
+      faq("要随 Codex 启动工作台吗？", "<p>在 ChatContinue 的<strong>「设置 → 窗口与托盘」</strong>开启「随 Bridge 插件启动」。下次 Codex 加载插件时，ChatContinue 会在系统托盘待命。不会设置 Windows 开机启动。</p>"),
     ],
     [
       "检查", "确认消息桥可用",
       actions(
-        "回到刻度，点<strong>「重新检测」</strong>或<strong>「运行自检」</strong>。也可以在 Bridge.cmd 输入 <strong>2</strong>。自检使用空白配置，不发测试消息。",
+        "回到 ChatContinue，点<strong>「重新检测」</strong>或<strong>「运行自检」</strong>。也可以在 Bridge.cmd 输入 <strong>2</strong>。自检使用空白配置，不发测试消息。",
         "在 Codex 当前会话的工具列表中查看 <strong>bridge_status</strong>。若未加载，保存手头工作后重新打开 Codex。",
-        "在刻度的<strong>「子代理」</strong>选择已有主会话，再选直属子代理。消息进入信箱后，还需代理加载工具并主动领取。",
-      ) + shot("bridge-verified.png", "刻度自检通过", "已核对本机注册和 4 个工具。外部接入需单独授权", "tall") +
+        "在 ChatContinue 的<strong>「子代理」</strong>选择已有主会话，再选直属子代理。消息进入信箱后，还需代理加载工具并主动领取。",
+      ) + shot("bridge-verified.png", "ChatContinue 自检通过", "已核对本机注册和 4 个工具。外部接入需单独授权", "tall") +
       '<div class="flow-jump">' + link(website + "try.html#agents", "体验子代理信箱 ↗", "download") + link(project + "/blob/main/docs/bridge.md", "外部程序接入说明 ↗") + '</div>' +
-      faq("要换目录或卸载？", "<p>移动前在原目录运行本版 Bridge.cmd，输入 <strong>3</strong>，再输入 <strong>Y</strong>。保留工作台数据和排班。"+ link(project + "/tree/main/codex-plugin", "完整插件说明 ↗") + "</p>"),
+      faq("升级、换目录或卸载？", "<p>先用<strong>旧程序目录</strong>的 Bridge.cmd 选 <strong>3 → Y</strong>，保留原授权和排班。需要切换时，再回到新版准备、手动启用并自检。"+ link(project + "/tree/main/codex-plugin", "完整插件说明 ↗") + "</p>"),
     ],
   ];
 }
@@ -476,7 +476,7 @@ function show(event) {
     )
     .join("");
   page("counter").textContent =
-    ({win:"Windows 免安装包", build:"本机构建", resume:"自动续跑", bridge:"Bridge 插件"})[kind] +
+    ({win:"Windows 免安装包", build:"本机构建", resume:"自动续跑", bridge:"ChatContinue Bridge"})[kind] +
     "　/　" +
     (pos + 1) +
     " / " +
@@ -512,7 +512,7 @@ function show(event) {
   next.textContent = more ? "下一步 · " + stages[pos + 1][0] + " →" :
     installed ? "设置自动续跑 →" : kind === "resume" ? "试着配置 ↗" : "体验子代理 ↗";
   if (dlg.open) dlg.close();
-  document.title = stages[pos][1] + " · 刻度 Windows 指南";
+  document.title = stages[pos][1] + " · ChatContinue Windows 指南";
   if (parsed) page("title").focus({ preventScroll: true });
   // Keep the step switcher in view on phones without replaying the cover.
   if (event && pos > 0 && matchMedia("(max-width: 850px)").matches) {

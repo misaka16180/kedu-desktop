@@ -16,30 +16,30 @@
 | `tests/` | 隔离的业务测试和虚构示例 |
 | `tools/` | 构建、演示、测试与源码检查 |
 
-源码目录名为 `kedu-desktop`。界面统一使用「刻度 KEDU」。内部的 `Codex Bridge` 路径和 `bridge_*` 工具名沿用通信层约定。外部程序应按接口文档核验能力，不要依赖桌面按钮的文字或位置。
+源码目录名为 `kedu-desktop`。界面统一使用「ChatContinue」。内部的 `Codex Bridge` 路径和 `bridge_*` 工具名沿用通信层约定。外部程序应按接口文档核验能力，不要依赖桌面按钮的文字或位置。
 
 ## 验证顺序
 
 1. 在 Windows x64 的独立副本中运行 `npm ci --ignore-scripts --no-fund --no-audit`。用 `npm run build` 构建。脚本校验 WebView2 SDK 摘要后提取所需文件。若需离线重建，可将同一版本的原始 NuGet 包放入 `.build/`，包名与 SHA-256 见 [构建脚本](tools/build_desktop.py)。
 2. `npm test` 分进程运行 `tests/test_*.py`、随机等待用例和额度、估值等 JavaScript 测试。进程间隔离能防止模拟客户端相互污染。
 3. `npm run test:ui` 重新编译工作台，在 Edge 的临时上下文中使用本地虚构数据。可选择子集，如 `npm run test:ui -- publicUI periodUI87 bridgeUI`。额外截图写入 `.build/screens/`。
-4. `npm run test:native` 只检查隐藏窗口的启动、窗口归属和退出。不会连接桌面后端。`npm run demo -- --capture` 会用虚构数据重建三张说明图，更新后需目视检查。
+4. `npm run test:native` 只检查隐藏窗口的启动、窗口归属和退出。不会连接桌面后端。`npm run demo -- --capture` 会用虚构数据重建续跑中心、会话、规则和插件设置等说明图，更新后需目视检查。
 5. `npm run check:release` 对照 `package.json` 检查操作手册和 Windows 指南的版本，再核对源码清单，拒绝清单外文件、符号链接、可疑路径、凭据形态和不符合要求的打包内容。扫描属于辅助检查，无法证明不存在所有隐私问题。任何打算纳入的新增文件都应先人工检查，再更新 `tools/source-files.txt`。
-6. 在本地快照中运行 `python -I -B -X utf8 tools/check_source.py --zip ..\kedu-candidate.zip` 生成候选包。目标必须位于项目树外，脚本不覆盖已有文件。解压至新目录，重新检查并构建。不要直接打包整个工作目录或复制安装目录。
+6. 在本地快照中运行 `python -I -B -X utf8 tools/check_source.py --zip ..\ChatContinue-candidate.zip` 生成候选包。目标必须位于项目树外，脚本不覆盖已有文件。解压至新目录，重新检查并构建。不要直接打包整个工作目录或复制安装目录。
 
 ## 免安装包
 
-请在干净的源码副本中先完成上面的检查。运行 `npm run package:win -- ..\Kedu-windows-x64.zip`。构建器只读取审核过的源码、明确列出的新构建文件和校验过的第三方包，生成后解压到带中文和空格的目录自检。使用离线缓存时，可把 [Windows embeddable package (64-bit)](https://www.python.org/downloads/release/python-31411/) 放入 `.build\python-3.14.11-embed-amd64.zip`，摘要见 tools/portable.py。不要在产物中加入用户设置、授权或第三方订阅参考文件。
+请在干净的源码副本中先完成上面的检查。运行 `npm run package:win -- ..\ChatContinue-windows-x64.zip`。构建器只读取审核过的源码、明确列出的新构建文件和校验过的第三方包，生成后解压到带中文和空格的目录自检。使用离线缓存时，可把 [Windows embeddable package (64-bit)](https://www.python.org/downloads/release/python-31411/) 放入 `.build\python-3.14.11-embed-amd64.zip`，摘要见 tools/portable.py。不要在产物中加入用户设置、授权或第三方订阅参考文件。
 
 ## Codex 桥接插件
 
-插件与刻度共用 MCP 引擎。源码中仅提交三个经过检查的 JSON 模板，机器上的绝对路径只在安装时填入。请勿提交安装后生成的插件源或插件缓存。
+插件与 ChatContinue 共用 MCP 引擎。源码中仅提交三个经过检查的 JSON 模板，机器上的绝对路径只在安装时填入。请勿提交安装后生成的插件源或插件缓存。
 
 在源码树外创建一个空目录，将当前构建且已核对的 Windows ZIP 放入其中。以下示例使用相邻的 `release` 目录。插件 ZIP 包含清单、注册脚本、说明和 MIT 许可，归档时统一文本换行及顺序。
 
 ```powershell
 python -I -B -X utf8 tools/bridge_addon.py ..\release
-python -I -B -X utf8 tests/plugin_host.py ..\release\Kedu-8.9.0-rc.4-Windows-x64.zip ..\release\Kedu-8.9.0-rc.4-Codex-Bridge.zip --windows-sha256 <已核对的免安装包摘要>
+python -I -B -X utf8 tests/plugin_host.py ..\release\ChatContinue-8.9.0-rc.5-Windows-x64.zip ..\release\ChatContinue-8.9.0-rc.5-Bridge.zip --windows-sha256 <已核对的免安装包摘要>
 ```
 
 集成验证要求 Windows x64 和支持插件的本机 Codex CLI。在空白临时配置中测试安装、重复安装、App Server 发现工具、卸载与冲突保护。测试不会登录、启动会话或调用模型。请传 `--windows-sha256` 指定该 ZIP 的摘要。将三个 ZIP 的摘要列入 SHA256SUMS.txt，网站和发行包使用同一份清单。
@@ -53,7 +53,7 @@ python -I -B -X utf8 tests/plugin_host.py ..\release\Kedu-8.9.0-rc.4-Windows-x64
 | Windows 指南 | 下一步怎么做？ | 两条路线沿用相同的步骤条和核对界面。先展示动作，实拍、日志和排错按需展开。 |
 | 操作手册与版本说明 | 退出后还有什么在运行？ | 分清收起窗口、退出工作台、暂停排班。用真实图标和菜单名称定位操作。 |
 
-- **名称和图标**　首次写「刻度 KEDU」，后文用「刻度」。应用图标复用 `Codex Bridge/workbench/mark.svg`，与 Windows 图标共用源文件。用「系统托盘」说明位置，用「左键单击」「右键」说明动作。
+- **名称和图标**　软件名和字标统一用「ChatContinue」，「自动续跑」是功能名，插件叫「ChatContinue Bridge」。应用图标复用 `Codex Bridge/workbench/mark.svg`，与 Windows 图标共用源文件。用「系统托盘」说明位置，用「左键单击」「右键」说明动作。
 - **样式和阅读**　沿用 `site/appearance.css` 的颜色变量和系统字体。按钮名、文件名、关键结果优先加粗。每一步先给操作，再给判断依据。区分真实截图、交互示意和模拟数据。
 - **弹窗和偏好**　首次访问默认深色。首页、独立体验和指南共用配色，嵌入的体验不重复询问。作者留言只在下载相关的位置主动出现一次，可手动重开。保留两种渠道和推广收益披露，避免拦截或重定向原链接。
 - **核对和隐私**　首页与指南复用 `site/verify.js`。比对的是本版文件内容。匹配不代表文件一定安全。文件只在本机读取，不提交到服务器，不写入站点偏好。

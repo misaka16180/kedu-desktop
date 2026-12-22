@@ -4,20 +4,21 @@
 }
 :root {
   --paper: #fff;
-  --ink: #19263c;
-  --muted: #64738b;
-  --line: #e1e6ef;
-  --edge: #d3dce8;
-  --faint: #f6f8fc;
-  --bg: #f4f6fa;
-  --rail: #f5f7fb;
-  --hover: #edf1f7;
-  --active: #e6eeff;
-  --blue: #2658d8;
-  --primary: #2d60df;
+  --ink: #132826;
+  --muted: #516664;
+  --line: #cfdedb;
+  --edge: #b2c7c2;
+  --faint: #eef6f3;
+  --bg: #f8fbf9;
+  --rail: #f1f7f5;
+  --hover: #e8f5f1;
+  --active: #d7f3e9;
+  --blue: #056a55;
+  --primary: #056a55;
+  --btnText: white;
   --shadow: 0 2px 5px #1a386006, 0 1px 1px #15356204;
-  --positive: #11805f;
-  --greenbg: #e4f6ef;
+  --positive: #00765d;
+  --greenbg: #def5ed;
   --alert: #a8500c;
   --amberbg: #fff1df;
   --negative: #bb3544;
@@ -36,20 +37,21 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #161a20;
-  --ink: #e4eaf4;
-  --muted: #a0adc0;
-  --line: #2c333f;
-  --edge: #414d5d;
-  --faint: #202630;
-  --bg: #11151b;
-  --rail: #141921;
-  --hover: #252e3a;
-  --active: #20365d;
-  --blue: #8bb6ff;
-  --primary: #3565db;
-  --positive: #5cd6a9;
-  --greenbg: #193a32;
+  --paper: #181e20;
+  --ink: #f2f8f6;
+  --muted: #afbbb9;
+  --line: #293433;
+  --edge: #394846;
+  --faint: #161e1f;
+  --bg: #0e1415;
+  --rail: #141a1c;
+  --hover: #1c2928;
+  --active: #193830;
+  --blue: #66e5c3;
+  --primary: #61e6be;
+  --btnText: #092d26;
+  --positive: #61e6be;
+  --greenbg: #1c3c33;
   --alert: #f6b777;
   --amberbg: #442f20;
   --negative: #ff919e;
@@ -335,16 +337,17 @@ header,
 .btn.danger {
   background: var(--primary);
   border-color: transparent;
-  color: white;
+  color: var(--btnText);
   font-weight: 600;
   box-shadow: var(--shadow);
 }
 .btn.danger {
+  color: white;
   background: #bd3542;
 }
 .btn:is(.primary, .danger):hover:not(:disabled) {
   background: color-mix(in srgb, var(--primary) 90%, black);
-  box-shadow: 0 3px 7px #294c9d22;
+  box-shadow: 0 3px 7px #056a5522;
 }
 .btn.danger:hover:not(:disabled) {
   background: #a72534;
@@ -454,7 +457,7 @@ button:disabled {
 .blue {
   --color: var(--blue);
   --tint: var(--active);
-  --bar: #5582ef;
+  --bar: #309f89;
 }
 .ink {
   color: var(--color, var(--muted));
@@ -559,7 +562,7 @@ main > .error {
 .toggle i {
   width: 38px;
   height: 22px;
-  background: #9ea9ba;
+  background: #859d98;
   flex: none;
   padding: 3px;
   border-radius: 99px;
@@ -734,9 +737,9 @@ nav {
 .nr-plan button,
 .nr-plan button[aria-current="page"] {
   font-weight: 600;
-  color: white;
+  color: var(--btnText);
   background: var(--primary);
-  box-shadow: 0 2px 4px #2859bf20;
+  box-shadow: 0 2px 4px #056a5520;
 }
 .nr-plan button:hover {
   filter: brightness(1.07);

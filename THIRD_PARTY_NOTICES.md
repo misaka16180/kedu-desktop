@@ -1,6 +1,6 @@
 # 第三方声明
 
-以下许可分别适用于对应的作品和数据。它们不为刻度自身的代码授予许可。
+以下许可分别适用于对应的作品和数据。它们不为 ChatContinue 自身的代码授予许可。
 
 ## 软件和图标
 
@@ -32,4 +32,4 @@ Windows 包附带 [CPython 3.14.11 嵌入式包](https://www.python.org/download
 
 API 估值采用 [公开费率页面](https://developers.openai.com/api/docs/pricing/) 所对应的本地参考值，来源日期和计算方式可在 [pricelist.js](src/pricelist.js) 与 [valuation.js](src/valuation.js) 查看。报价、模型和套餐会变化，不提供实时价格保证。
 
-Codex、ChatGPT、OpenAI、CC Switch、Microsoft Edge、WebView2、ModelDial 等名称用于说明兼容性和数据来源。相关商标归各自权利人所有。项目图标与「刻度 KEDU」名称用于标识本项目，公开发布前应另行核对命名。
+Codex、ChatGPT、OpenAI、CC Switch、Microsoft Edge、WebView2、ModelDial 等名称用于说明兼容性和数据来源。相关商标归各自权利人所有。项目图标与「ChatContinue」名称用于标识本项目，公开发布前应另行核对命名。

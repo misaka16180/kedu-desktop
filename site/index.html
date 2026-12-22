@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#111516">
-  <meta name="description" content="Codex 因额度或网络中断后，刻度会核对已保存的规则，条件满足时向原会话发送「继续」。支持额度预测、定时留言和子代理收件。Windows 开源桌面应用。">
-  <meta property="og:title" content="刻度 KEDU · Codex 自动续跑与会话助手">
-  <meta property="og:description" content="限额或断网后，按规则让原会话接着跑。在网页里试一次自动续跑。">
+  <meta name="theme-color" content="#0e1415">
+  <meta name="description" content="Codex Codex 因限额或断网停下，ChatContinue 会在条件满足时向原会话发送「继续」，确认是否已开始。支持额度预测、定时留言和子代理收件。Windows 开源桌面应用。">
+  <meta property="og:title" content="ChatContinue · 让中断的 Codex 任务在原会话继续">
+  <meta property="og:description" content="你先休息，这句「继续」我来发。恢复后，按规则给原会话发消息，确认是否已开始。">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://misaka16180.github.io/kedu-desktop/resume.png">
   <meta property="og:url" content="https://misaka16180.github.io/kedu-desktop/">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
-  <title>刻度 KEDU · Codex 自动续跑与会话助手</title>
+  <title>ChatContinue · 让中断的 Codex 任务在原会话继续</title>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://misaka16180.github.io/kedu-desktop/">
   <script src="appearance.js"></script>
@@ -45,12 +45,12 @@
   <a href="#main" class="skip">跳到主要内容</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="刻度 KEDU 首页"><img src="mark.svg" width="32" height="32" alt="">刻度 <span>KEDU</span></a>
+      <a class="brand" href="#top" aria-label="ChatContinue 首页"><img src="mark.svg" width="32" height="32" alt=""><b>Chat<span>Continue</span></b></a>
       <nav id="navigation" aria-label="主导航">
         <a href="#try">在线体验</a><a href="guide.html#resume-1">续跑指南</a><a href="#download">下载</a><a href="guide.html">安装与配置</a>
       </nav>
       <div class="site-tools">
-        <a class="repo" href="https://github.com/misaka16180/kedu-desktop" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+        <a class="repo" aria-label="GitHub 仓库" href="https://github.com/misaka16180/kedu-desktop" target="_blank" rel="noopener">GitHub <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
         <button data-palette type="button" aria-label="配色"></button>
         <button type="button" id="nav-toggle" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
@@ -61,9 +61,9 @@
     <section class="hero">
       <div class="wrap intro">
         <div class="copy">
-          <div class="kicker"><i></i> Codex 自动续跑与会话助手 <span>Windows x64</span></div>
-          <h1>Codex 中断了，<br>让原会话<em>接着跑。</em></h1>
-          <p><span class="phrase">遇到限额或断网，</span><span class="phrase">恢复后按规则给原会话发「继续」。</span><br class="copy-break"><span class="phrase">还能预测额度能用多久，</span><span class="phrase">给会话和子代理发消息。</span></p>
+          <div class="kicker"><i></i> Codex 自动续跑 <span>Windows x64</span></div>
+          <h1>你先休息，<br>这句<em>「继续」</em>我来发。</h1>
+          <p><span class="phrase">Codex 因限额或断网停下，</span><span class="phrase">你不用守着。</span><br class="copy-break"><span class="phrase">恢复后，按规则给原会话发消息，</span><span class="phrase">确认是否已开始。</span></p>
           <div class="actions">
             <a class="btn primary" href="try.html">在线体验 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
             <a class="btn outline" href="#download">下载桌面版 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -100,7 +100,7 @@
       <div class="heading">
         <div>
           <h2 id="demo-title">试一次自动续跑</h2>
-          <p>打开等待中的任务，查看它何时会继续。示例仅在本页运行，不连接账号。</p>
+          <p>查看等待中的任务，也能试试额度预测、定时留言和子代理收信。演示使用模拟数据，不连接账号。</p>
         </div>
         <a href="try.html" class="text-link open-demo">独立打开 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
@@ -120,7 +120,7 @@
           <div class="demo-tools"><button id="restart">重置示例</button><button id="expand" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg><span>展开体验</span></button></div>
         </div>
         <div id="screen">
-          <iframe title="刻度互动工作台，模拟数据" src="try.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          <iframe title="ChatContinue 互动工作台，模拟数据" src="try.html" loading="lazy" referrerpolicy="no-referrer"></iframe>
         </div>
       </div>
       <div class="demo-foot"><span>示例回复由脚本生成，刷新后重置。请勿输入真实密钥或隐私信息。</span><a class="text-link open-demo" href="try.html">单独体验这一页 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></div>
@@ -166,12 +166,12 @@
     <section id="download" class="download-block section">
       <div class="wrap">
         <div class="heading">
-          <div><h2>下载刻度</h2>
-          <p>8.9 RC4 预发布版 · <span class="phrase">Windows 10 / 11 x64</span><span class="requires">需要本机 Codex 和 WebView2</span></p></div>
-          <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.4">查看更新记录 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <div><h2>下载 ChatContinue</h2>
+          <p>8.9 RC5 预发布版 · <span class="phrase">Windows 10 / 11 x64</span><span class="requires">需要本机 Codex 和 WebView2</span></p></div>
+          <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/tag/v8.9.0-rc.5">查看更新记录 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
         <div class="support" id="disclosure">
-          <p>网盘请选 <b>rc.4</b>，若仅有旧版请用 GitHub。<span class="phrase">通过夸克转存，我可能获得推广收益。</span></p>
+          <p>网盘请选 <b>rc.5</b>，若仅有旧版请用 GitHub。<span class="phrase">通过夸克转存，我可能获得推广收益。</span></p>
           <button type="button" data-support hidden>作者有话说</button>
         </div>
         <div class="choices">
@@ -179,11 +179,11 @@
             <div class="choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-win"/></svg></div>
             <div class="choice-body">
               <h3>Windows 免安装版 <small>推荐</small></h3>
-              <p>已含 Bridge 插件。请全部解压。<br>打开 <code>KEDU</code> 文件夹，<span class="phrase">双击 <code>KEDU.exe</code>。</span></p>
+              <p>全部解压后打开 <code>ChatContinue</code> 文件夹，<span class="phrase">双击 <code>ChatContinue.exe</code>。</span></p>
               <div class="file">Windows-x64.zip <span>含插件</span></div>
               <div class="choice-actions">
-                <a class="btn primary" aria-label="GitHub 下载 Windows 免安装版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Windows-x64.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
-                <a class="btn outline pan" href="https://pan.quark.cn/s/438b7b6ae429" aria-label="夸克网盘下载 Windows 免安装版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a class="btn primary" aria-label="GitHub 下载 ChatContinue Windows 免安装版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-Windows-x64.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
+                <a class="btn outline pan" href="https://pan.quark.cn/s/438b7b6ae429" aria-label="夸克网盘下载 ChatContinue Windows 免安装版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
               </div>
               <a class="text-link" href="guide.html#win-1">图文安装指南 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
@@ -192,11 +192,11 @@
             <div class="choice-icon"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></div>
             <div class="choice-body">
               <h3>源码版</h3>
-              <p>解压源码，<span class="phrase">双击 <code>Build-KEDU.bat</code>。</span><br>生成含插件的桌面版，首次构建需联网。</p>
+              <p>解压源码，<span class="phrase">双击 <code>Build-ChatContinue.bat</code>。</span><br>生成含插件的桌面版，首次构建需联网。</p>
               <div class="file">Source.zip <span>含构建脚本</span></div>
               <div class="choice-actions">
-                <a class="btn primary" aria-label="GitHub 下载源码版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Source.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
-                <a class="btn outline pan" href="https://pan.quark.cn/s/a70eed7bc798" aria-label="夸克网盘下载源码版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
+                <a class="btn primary" aria-label="GitHub 下载 ChatContinue 源码版" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-Source.zip"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>GitHub 下载</a>
+                <a class="btn outline pan" href="https://pan.quark.cn/s/a70eed7bc798" aria-label="夸克网盘下载 ChatContinue 源码版" aria-describedby="disclosure" target="_blank" rel="sponsored noopener noreferrer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>夸克网盘 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
               </div>
               <a class="text-link" href="guide.html#build-1">一键构建指南 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
@@ -204,12 +204,12 @@
         </div>
         <div class="plugin-row">
           <div>
-            <strong>Bridge 插件已随两种版本提供</strong>
-            <div>自动续跑直接在刻度中设置。让子代理收信或随 Codex 加载消息桥时，<span class="phrase">打开「续跑中心 → 配置 Bridge 插件」。</span></div>
+            <strong>两种版本均含 ChatContinue Bridge</strong>
+            <div>在 ChatContinue 中就能设置自动续跑。让子代理收信或随 Codex 加载消息桥时，<span class="phrase">打开「续跑中心 → 配置 Bridge 插件」。</span></div>
           </div>
           <div class="plugin-links">
             <a class="text-link" href="guide.html#bridge-1">配置插件 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
-            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Codex-Bridge.zip">单独下载插件 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-Bridge.zip">单独下载 ChatContinue Bridge <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
         </div>
         <div class="notice"><svg class="ic" aria-hidden="true"><use href="#i-verify"/></svg><span>本版暂未做发布者数字签名。下载后建议先<a href="#verify">核对文件</a>。遇到拦截或找不到 EXE，请看<a href="#help">分情况处理说明</a>。</span></div>
@@ -217,7 +217,7 @@
           <div>
             <h3 id="verify-title">核对下载文件</h3>
             <p>推荐直接选择<strong>下载的 ZIP</strong>，不必先解压。支持桌面版、源码版和桥接插件。</p>
-            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/SHA256SUMS.txt">全部 ZIP 校验清单 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/SHA256SUMS.txt">全部 ZIP 校验清单 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
             <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/bridge.md#codex-桥接插件">插件说明与源码 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
           </div>
           <div class="check-box" data-verify="home">
@@ -229,18 +229,18 @@
     <section class="help wrap section" id="help" aria-labelledby="help-title">
       <div>
         <h2 id="help-title">常见问题</h2>
-        <a class="text-link" href="guide.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>第一次使用刻度 <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="text-link" href="guide.html"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>第一次使用 ChatContinue <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="text-link" href="https://github.com/misaka16180/kedu-desktop/blob/main/docs/windows.md">Windows 故障处理 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a>
       </div>
       <div class="solutions">
           <details>
             <summary>只想在额度恢复后继续，要安装插件吗？</summary>
-            <p><strong>不用。</strong>在刻度打开<strong>「续跑中心 → 设置自动续跑」</strong>，选择会话和中断条件，核对并保存。已有中断需到「已中断」里核对并单独接管。<a href="guide.html#resume-1">看配置步骤 ↗</a></p>
+            <p><strong>不用。</strong>在 ChatContinue 中打开<strong>「续跑中心 → 设置自动续跑」</strong>，选择会话和中断条件，核对并保存。已有中断需到「已中断」里核对并单独接管。<a href="guide.html#resume-1">看配置步骤 ↗</a></p>
           </details>
           <details>
             <summary>已经入队了，为什么还没开始？</summary>
             <p>先在<strong>「任务记录」</strong>查原回执。若消息还在排队，可以打开原会话，不必重复发送。全局规则可选择<strong>排队 20 秒仍未启动时打开</strong>，这可能会让 Codex 切到前台。</p>
-            <p>用户取消、正常结束、等待审批或缺少授权时，刻度不会靠不断发送消息来重试。<a href="guide.html#resume-5">查看如何判断结果 ↗</a></p>
+            <p>用户取消、正常结束、等待审批或缺少授权时，ChatContinue 不会靠不断发送消息来重试。<a href="guide.html#resume-5">查看如何判断结果 ↗</a></p>
           </details>
           <details>
             <summary>只提示「不常下载」或「未知发布者」</summary>
@@ -249,26 +249,26 @@
             <p>想自己生成 EXE？可以跟着<a href="guide.html#build-1">源码构建图解</a>操作。</p>
           </details>
           <details>
-            <summary>解压后找不到 KEDU.exe，或杀毒软件报毒</summary>
-            <p><strong>先检查解压目录。</strong> 右键 Windows x64 包，点<strong>「全部解压」</strong>。进入 KEDU 文件夹，找类型为「应用程序」的 KEDU。</p>
+            <summary>解压后找不到 ChatContinue.exe，或杀毒软件报毒</summary>
+            <p><strong>先检查解压目录。</strong> 右键 Windows x64 包，点<strong>「全部解压」</strong>。进入 ChatContinue 文件夹，找类型为「应用程序」的 ChatContinue。</p>
             <p><strong>仍然没有？</strong> 在<strong>「Windows 安全中心 → 保护历史记录」</strong>或杀毒软件隔离区，查看文件名和检测名称。</p>
             <p><strong>尚未确认</strong>时保留隔离，<a href="https://www.microsoft.com/en-us/wdsi/filesubmission">提交给微软复核</a>或先用<a href="try.html">网页演示</a>。经厂商或管理员<strong>确认误报后</strong>，可对该文件选择「在设备上允许」或单文件信任。已删除的文件需重新解压。</p>
           </details>
           <details>
             <summary>想自己生成 EXE，不会写代码</summary>
-            <p>下载带版本号的 <a href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-Source.zip">源码 ZIP</a>，<strong>全部解压</strong>。确认并信任源码后，在 kedu-desktop 文件夹中双击 <strong>Build-KEDU.bat</strong>。首次构建需要联网。</p>
-            <p>等到显示<strong>「6/6」</strong>，在结果目录进入 <strong>KEDU</strong>，双击 <strong>KEDU.exe</strong>。本机生成的文件摘要可能和发布版不同。<a href="guide.html#build-3">查看构建步骤 ↗</a></p>
+            <p>下载带版本号的 <a href="https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-Source.zip">源码 ZIP</a>，<strong>全部解压</strong>。确认并信任源码后，在源码根目录中双击 <strong>Build-ChatContinue.bat</strong>。首次构建需要联网。</p>
+            <p>等到显示<strong>「6/6」</strong>，在结果目录进入 <strong>ChatContinue</strong>，双击 <strong>ChatContinue.exe</strong>。本机生成的文件摘要可能和发布版不同。<a href="guide.html#build-3">查看构建步骤 ↗</a></p>
           </details>
           <details>
             <summary>校验不一致，或者系统不提供继续按钮</summary>
-            <p><strong>校验不一致</strong>，先核对版本，使用<a href="#download">本页 8.9 RC4 原始附件</a>重试。仍不一致就不要运行。</p>
+            <p><strong>校验不一致</strong>，先核对版本，使用<a href="#download">本页 8.9 RC5 原始附件</a>重试。仍不一致就不要运行。</p>
             <p><strong>智能应用控制或单位策略阻止</strong>，请交由管理员处理或先用<a href="try.html">网页演示</a>，无需关闭防护。</p>
           </details>
           <details>
             <summary>关闭窗口后，如何从系统托盘恢复或退出？</summary>
-            <p>点 <strong>×</strong> 会收起窗口。在时钟旁的<strong>系统托盘</strong>找<span class="app-name"><img src="mark.svg" width="18" height="18" alt="">刻度</span>。没看到时，点<strong>上箭头 ∧</strong> 展开。</p>
-            <p><strong>恢复窗口</strong>　左键单击刻度图标，或再次打开快捷方式。</p>
-            <p><strong>退出工作台</strong>　保存草稿，右键单击刻度图标，选<strong>「退出工作台…」</strong>并确认。<a href="guide.html#win-5">试试托盘操作 ↗</a></p>
+            <p>点 <strong>×</strong> 会收起窗口。在时钟旁的<strong>系统托盘</strong>找<span class="app-name"><img src="mark.svg" width="18" height="18" alt="">ChatContinue</span>。没看到时，点<strong>上箭头 ∧</strong> 展开。</p>
+            <p><strong>恢复窗口</strong>　左键单击 ChatContinue 图标，或再次打开快捷方式。</p>
+            <p><strong>退出工作台</strong>　保存草稿，右键单击 ChatContinue 图标，选<strong>「退出工作台…」</strong>并确认。<a href="guide.html#win-5">试试托盘操作 ↗</a></p>
             <p><strong>暂停投递</strong>　退出后独立排班仍会运行。请先在<strong>「续跑中心 → 暂停排班」</strong>确认暂停。已经入队的消息不受影响。</p>
           </details>
         </div>
@@ -276,7 +276,7 @@
   </main>
   <footer>
     <div class="wrap foot">
-      <div><a class="brand" href="#top"><img src="mark.svg" width="27" height="27" alt="">刻度 <span>KEDU</span></a><p>独立开源项目，与 OpenAI 无隶属关系。</p></div>
+      <div><a class="brand" href="#top" aria-label="ChatContinue 首页"><img src="mark.svg" width="27" height="27" alt=""><b>Chat<span>Continue</span></b></a><p>独立开源项目，与 OpenAI 无隶属关系。</p></div>
       <nav aria-label="页脚"><a href="https://github.com/misaka16180/kedu-desktop">GitHub <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/misaka16180/kedu-desktop/issues">反馈问题 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/misaka16180/kedu-desktop/blob/main/LICENSE">MIT 许可 <svg class="ic" aria-hidden="true"><use href="#i-out"/></svg></a></nav>
     </div>
   </footer>

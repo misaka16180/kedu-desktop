@@ -49,7 +49,7 @@ def config(**kw):
     p.update(confirmed=True,**kw);store.configure('A',p,{i:row(i) for i in turns})
     with store.tx() as db:return store.policy(db,'A')
 def job(i):return next(j for j in store.jobs('A') if j['target']['turn']==turns[i]['id'])
-with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as tmp, patch.object(s,'now',return_value=1000) as clock:
+with tempfile.TemporaryDirectory(prefix="chatcontinue-policy-") as tmp, patch.object(s,'now',return_value=1000) as clock:
     store=s.Store(Path(tmp)/'planner');assert not store.rules('A')['enabled']
     o={first:dict(quota=False,network=None,text=''),second:dict(network=True,quota=None,text='只做一次')}
     p=config(enabled=True,quota=True,overrides=o)

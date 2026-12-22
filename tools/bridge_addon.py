@@ -1,4 +1,4 @@
-"""Build a reproducible, source-only registration kit for existing KEDU installs."""
+"""Build a reproducible, source-only registration kit for existing ChatContinue installs."""
 from pathlib import Path
 from hashlib import sha256
 from zipfile import ZipFile, ZipInfo, ZIP_STORED
@@ -41,7 +41,7 @@ def main():
     gate.require(dest.is_dir() and not dest.is_relative_to(gate.ROOT), "Use an external directory")
     files = gate.source()
     version = json.loads(files["package.json"])["version"]
-    path = dest / ("Kedu-" + version + "-Codex-Bridge.zip")
+    path = dest / ("ChatContinue-" + version + "-Bridge.zip")
     data = build(files)
     with path.open("xb") as f:
         f.write(data)

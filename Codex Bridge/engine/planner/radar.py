@@ -10,7 +10,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self,*args):return None
 
 def public(path):
-    req=urllib.request.Request(BASE+path,headers={'User-Agent':'Kedu-Desktop/8.9 (local ModelDial comparison)','Accept':'application/json'})
+    req=urllib.request.Request(BASE+path,headers={'User-Agent':'ChatContinue-Desktop/8.9 (local ModelDial comparison)','Accept':'application/json'})
     with urllib.request.build_opener(NoRedirect()).open(req,timeout=8) as response:
         raw=response.read(4_000_001)
     if len(raw)>4_000_000:raise ValueError('oversize')

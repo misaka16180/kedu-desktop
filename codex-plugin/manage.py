@@ -1,4 +1,4 @@
-"""Optional Windows Codex plugin for KEDU. Registration uses only the Codex CLI."""
+"""Optional Windows Codex plugin for ChatContinue. Registration uses only the Codex CLI."""
 from __future__ import annotations
 
 import argparse
@@ -94,7 +94,7 @@ class Registration:
         check(entry.is_file() and (self.engine.parent / "Bridge.pyw").is_file()
               and (self.engine.parent / "desktop" / "BridgeDesk.exe").is_file()
               and self.python.with_name("pythonw.exe").is_file(),
-              "找不到完整的刻度工作台。请将 codex-plugin 文件夹放在 KEDU.exe 旁，源码版请先构建。")
+              "找不到完整的 ChatContinue 工作台。请将 codex-plugin 文件夹放在 ChatContinue.exe 旁，源码版请先构建。")
         catalog, manifest, config = (read(HERE / n) for n in ("marketplace.json", "plugin.json", "stdio.json"))
         check(catalog["name"] == MARKET and manifest["name"] + "@" + MARKET == PLUGIN
               and catalog["plugins"][0]["source"] == {"source": "local", "path": "./bridge"}
@@ -170,7 +170,7 @@ class Registration:
             return "prepared"
         version = read(HERE / "plugin.json")["version"]
         check(len(version) < 60 and all(c in "0123456789.-rc" for c in version)
-              and version[0].isdigit() and version[-1].isdigit(), "插件版本异常，请重新解压刻度。")
+              and version[0].isdigit() and version[-1].isdigit(), "插件版本异常，请重新解压 ChatContinue。")
         cache = self.home / "plugins" / "cache" / MARKET / "codex-bridge" / version
         for name in (MANIFEST, STDIO, LOGO):
             path = cache / Path(name).relative_to("bridge")
@@ -210,7 +210,7 @@ class Registration:
                 old["args"][-1] = str(engine / "mcp.py")
                 data = encode(previous)
             check(actual == data,
-                  "本机插件文件与此目录不匹配。若工作台已移动，请先选「卸载」再安装。")
+                  "插件与当前工作台不匹配。升级时请先用旧版 codex-plugin 中的 Bridge.cmd 选 3 卸载原插件，再回到新版准备并启用。绑定和排班会保留。")
 
     def stage(self, files):
         if self.market.exists():
@@ -250,12 +250,12 @@ class Registration:
         with tempfile.TemporaryDirectory(prefix="kedu-check-") as temp:
             r = subprocess.run([spec["command"], *spec["args"]], cwd=self.engine, env=clean_env(temp),
                                input=data, capture_output=True, timeout=20, creationflags=subprocess.CREATE_NO_WINDOW)
-        check(r.returncode == 0, "插件自检未通过。请核对刻度目录和运行环境。")
+        check(r.returncode == 0, "插件自检未通过。请核对 ChatContinue 目录和运行环境。")
         reply = {obj["id"]: obj.get("result") for obj in map(json.loads, r.stdout.splitlines())}
         check(reply[1]["serverInfo"]["name"] == "codex-bridge" and
               reply[1]["serverInfo"]["version"] == read(HERE / "plugin.json")["version"]
               and {item["name"] for item in reply[2]["tools"]} == TOOLS and reply[3] == {},
-              "工具列表或版本不匹配。请使用对应版本的刻度和插件。")
+              "工具列表或版本不匹配。请使用对应版本的 ChatContinue 和插件。")
 
     def status(self):
         cfg, registered, installed = self.state()
@@ -265,7 +265,7 @@ class Registration:
             return False
         self.verify_folder(self.files())
         if not installed:
-            print("插件已准备，尚未启用。请在 Codex → 插件中选择「刻度 · Codex Bridge」安装，或在脚本中选 4 并确认。")
+            print("插件已准备，尚未启用。请在 Codex → 插件中选择「ChatContinue Bridge」安装，或在脚本中选 4 并确认。")
             return False
         check(registered, "插件源缺失，请先在 Codex 里核对安装状态。")
         check(cfg["plugins"][PLUGIN].get("enabled") is True,
@@ -273,7 +273,7 @@ class Registration:
         check(ready, "插件已登记，Codex 尚未识别对应服务。请检查 CLI 和插件设置。")
         self.check_engine()
         print("Codex 已登记并启用插件。独立自检通过，4 个工具可用。")
-        print("本次检查使用空白配置。现有会话的加载情况和外部接入状态请分别在 Codex、刻度中确认。")
+        print("本次检查使用空白配置。现有会话的加载情况和外部接入状态请分别在 Codex、ChatContinue 中确认。")
         return True
 
     def install(self, *, source_only=False):
@@ -295,7 +295,7 @@ class Registration:
             if source_only:
                 self.verify_available()
                 check(self.snapshot() == "prepared", "安装状态已变化，请重新检查。")
-                print("插件已准备好，自检通过。请在 Codex → 插件 → 刻度 KEDU · 本机中手动安装并启用。")
+                print("插件已准备好，自检通过。请在 Codex → 插件 → ChatContinue · 本机中手动安装并启用。")
                 print("若找不到插件，可再次打开此脚本，选 4 并确认安装和启用。")
                 return
             result = self.call("plugin", "add", PLUGIN)
@@ -329,8 +329,8 @@ class Registration:
             self.call("plugin", "marketplace", "remove", MARKET)
         check(not any(self.state()[1:]), "插件源仍在，请重新检查。")
         self.clear(files, removing=True)
-        print("已移除刻度插件和本机插件源。绑定、密钥和排班均保留。")
-        print("已运行的会话可能仍在使用插件。停止投递请在刻度中暂停排班并停用外部接入。")
+        print("已移除 ChatContinue 插件和本机插件源。绑定、密钥和排班均保留。")
+        print("已运行的会话可能仍在使用插件。停止投递请在 ChatContinue 中暂停排班并停用外部接入。")
 
 
 def desktop(action, home):
@@ -370,14 +370,14 @@ def desktop(action, home):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", nargs="?", choices=["prepare", "install", "status", "remove"])
-    parser.add_argument("--app", type=Path, default=HERE.parent, help="Folder containing KEDU.exe")
+    parser.add_argument("--app", type=Path, default=HERE.parent, help="Folder containing ChatContinue.exe")
     args = parser.parse_args()
     action = args.action
     raw = os.getenv("CODEX_HOME")
     home = Path(raw) if raw else Path.home() / ".codex"
     check(home.is_absolute() and home.is_dir(), "请先启动 Codex 完成初始化，并检查 CODEX_HOME。")
     tool = Registration(args.app, home, codex_exe())
-    print("\n刻度 KEDU  ·  Codex 桥接插件\n")
+    print("\nChatContinue Bridge · Codex 桥接插件\n")
     print("工作台    ", tool.app)
     print("Codex 配置", tool.home)
     if not action:

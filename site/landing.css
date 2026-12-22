@@ -11,7 +11,7 @@
   background: var(--kd-base);
   color: var(--kd-fg);
   --warn: #9c440c;
-  --light: #fbfdf9;
+  --light: #fcfefd;
   --display:
     "Segoe UI Variable Display", "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
   --mono: Consolas, "Cascadia Mono", monospace;
@@ -21,7 +21,7 @@
 }
 :root[data-theme="dark"] {
   --warn: #ffbf79;
-  --light: #131b19;
+  --light: #121919;
 }
 body,
 h1,
@@ -129,17 +129,17 @@ button:disabled {
 }
 .brand {
   gap: 10px;
-  font-size: 21px;
+  font-size: 24px;
   line-height: 1;
   white-space: nowrap;
-  font-weight: 750;
-  letter-spacing: 0.01em;
+  letter-spacing: -.045em;
+}
+.brand b {
+  font-weight: 700;
+  color: var(--kd-fg);
 }
 .brand span {
-  font: 600 12px/1 var(--mono);
-  letter-spacing: 0.13em;
-  color: var(--kd-sub);
-  margin: 4px 0 0 1px;
+  color: var(--kd-mint);
 }
 .bar nav {
   gap: clamp(20px, 2.3vw, 32px);
@@ -192,6 +192,7 @@ button:disabled {
   padding-block: clamp(46px, 5vw, 84px);
 }
 .copy {
+  container-type: inline-size;
   min-width: 0;
 }
 .kicker {
@@ -223,10 +224,13 @@ h3 {
   font-weight: 670;
 }
 h1 {
-  font-size: clamp(40px, 4.42vw, 74px);
+  font-size: min(4.1vw, 66px);
   line-height: 1.21;
   letter-spacing: -0.04em;
   margin: 20px 0;
+}
+@supports (font-size: 1cqi) {
+  .copy h1 { font-size: min(10cqi, 66px); }
 }
 h1 em {
   color: var(--kd-accent);
@@ -261,7 +265,7 @@ h1 em {
 .primary {
   color: var(--kd-on);
   background: var(--kd-button);
-  border-color: color-mix(in srgb, var(--kd-button) 90%, #20470a);
+  border-color: color-mix(in srgb, var(--kd-button) 90%, #0a2821);
 }
 .primary:hover {
   background: var(--kd-bright);
@@ -284,15 +288,11 @@ h1 em {
 }
 .preview {
   min-width: 0;
-  border: 1px solid #d3e1d8;
+  border: 1px solid var(--kd-line);
   border-radius: 20px;
   padding: clamp(23px, 2.1vw, 36px);
-  background: linear-gradient(128deg, #f6fbf3, #fff 88%);
+  background: linear-gradient(128deg, var(--kd-quiet), var(--kd-panel) 88%);
   font-variant-numeric: tabular-nums;
-}
-[data-theme="dark"] .preview {
-  background: linear-gradient(128deg, #1b2523, #171e1f 90%);
-  border-color: #374440;
 }
 .preview figcaption,
 .legend,
@@ -969,9 +969,6 @@ footer {
     width: 31px;
     height: 31px;
   }
-  .brand span {
-    font-size: 13px;
-  }
   .site-tools {
     gap: 7px;
   }
@@ -1100,9 +1097,6 @@ footer {
   .brand {
     gap: 7px;
   }
-  .brand span {
-    font-size: 12px;
-  }
   .bar nav {
     display: none;
   }
@@ -1154,7 +1148,7 @@ footer {
     line-height: 1.77;
   }
   h1 {
-    font-size: clamp(34px, 10.2vw, 49px);
+    font-size: min(8.9vw, 49px);
     margin-block: 18px;
   }
   .actions {
@@ -1307,10 +1301,19 @@ footer {
     gap: 17px;
   }
 }
-@media (max-width: 380px) {
-  .brand span {
-    display: none;
+@media (max-width: 410px) {
+  .site-tools .repo svg { display: none; }
+  .site-tools .repo {
+    font-size: 12px;
+    padding: 6px;
   }
+}
+@media (max-width: 350px) {
+  .mast .brand { font-size: 16px; }
+  .mast .brand img { width: 24px; height: 24px; }
+  .site-tools { gap: 1px; }
+}
+@media (max-width: 380px) {
   .site-tools .repo {
     padding-right: 7px;
   }
@@ -1326,7 +1329,7 @@ footer {
     padding-inline: 13px;
   }
   h1 {
-    font-size: clamp(34px, 10.5vw, 40px);
+    font-size: 8.9vw;
   }
   .preview {
     padding: 16px;
@@ -1432,7 +1435,7 @@ footer {
 
 @media (min-width: 731px) and (max-width: 860px) {
   h1 {
-    font-size: 39px;
+    font-size: 4.1vw;
   }
   .big strong {
     font-size: 33px;
@@ -1440,7 +1443,8 @@ footer {
 }
 
 .choice-body code {
-  white-space: nowrap;
+  white-space: normal;
+  word-break: normal;
 }
 @media (max-width: 930px) {
   .copy-break {

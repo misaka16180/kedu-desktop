@@ -63,6 +63,43 @@ window.exampleStep = (delta, op, data = {}) => {
     await page.locator(".bridgeGuide details[open]").waitFor();
     await button("打开插件文件夹").click();
     assert.equal((await calls("bridgeFolder")).length,1);
+    // Reproduce a WebView gaining focus between pointerdown and pointerup.
+    // Hold its passive read until after explicit confirmation. The read must
+    // neither consume the click nor race the confirmed operation.
+    const slow = path.join(work, "pending.html");
+    fs.writeFileSync(slow, fs.readFileSync(html,"utf8").replace(tag, tag + `
+    if (op === "bridgeInfo" && window.holdInfo) {
+      window.releaseInfo = () => {
+        window.holdInfo = false;
+        listener({ data:{ id, value:structuredClone(respond(ns, op, data || {})) } });
+      };
+      return;
+    }`));
+    await page.goto(pathToFileURL(slow).href + "#settings");
+    const prepare = button("自动准备插件");
+    await prepare.waitFor();
+    await page.evaluate(() => {
+      window.addEventListener("pointerdown", () => {
+        const now = Date.now;
+        Date.now = () => now() + 2000;
+        window.holdInfo = true;
+        window.dispatchEvent(new Event("focus"));
+        Date.now = now;
+      }, { capture:true, once:true });
+    });
+    const box = await prepare.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForFunction(() => typeof window.releaseInfo === "function");
+    assert(await prepare.isEnabled(), "A passive check must not swallow the first click");
+    await page.mouse.up();
+    await button("确认准备").click();
+    assert.equal((await calls("bridgePrepare")).length, 0);
+    await page.evaluate(() => window.releaseInfo());
+    await button("手动安装并启用").waitFor();
+    assert.deepEqual(await calls("bridgePrepare"), [{confirmed:true}]);
+    assert.equal((await calls("bridgeEnable")).length, 0);
+    console.log("PASS first click during focus refresh and one serialized action");
     for (const width of [1224, 390]) {
       await page.setViewportSize({width, height:800});
       await page.goto(pathToFileURL(html).href + "?plugin=" + width + "#settings");

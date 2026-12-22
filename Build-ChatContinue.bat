@@ -1,14 +1,14 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-title KEDU - Build Windows x64
+title ChatContinue - Build Windows x64
 chcp 65001 >nul
 pushd "%~dp0" || exit /b 1
 set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
 set "PSModulePath=%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules"
-set "KEDU_TEST="
-if /i "%~1"=="--test" set "KEDU_TEST=1"
+set "CHATCONTINUE_TEST="
+if /i "%~1"=="--test" set "CHATCONTINUE_TEST=1"
 echo.
-echo   K E D U    /    Windows x64
+echo   ChatContinue    /    Windows x64
 echo   [1/6] Preparing a verified, private Python runtime...
 echo.
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command ^
@@ -22,5 +22,5 @@ echo.
 set "result=%errorlevel%"
 if not "%result%"=="0" echo Build stopped. See docs/windows.md for help. No system changes are required.
 popd
-if not defined KEDU_TEST pause
+if not defined CHATCONTINUE_TEST pause
 exit /b %result%

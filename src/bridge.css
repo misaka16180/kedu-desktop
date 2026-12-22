@@ -26,6 +26,8 @@
 .bridgePaths code + small { margin-top: 7px; }
 .bridgePaths code { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
 .bridgeGuide { overflow-wrap: anywhere; }
+.bridgeGuide h2, .bridgePrompt strong { overflow-wrap: normal; text-wrap: balance; }
+.bridgeGuide .bridgeSteps b { color: var(--ink); }
 .bridgeGuide ol.bridgeStepsBar {
   display: flex;
   justify-content: space-between;
@@ -54,7 +56,7 @@
 }
 .bridgeStepsBar i svg { width: 14px; }
 .bridgeGuide .bridgeStepsBar li[aria-current] { color: var(--blue); font-weight: 600; }
-.bridgeStepsBar li[aria-current] i { color: var(--paper); background: var(--blue); }
+.bridgeStepsBar li[aria-current] i { color: var(--btnText); background: var(--primary); }
 .bridgeGuide .bridgeStepsBar li.done { color: var(--positive); }
 .bridgeStepsBar .done i { background: var(--greenbg); }
 .bridgeSteps p > svg { color: var(--positive); vertical-align: middle; width: 16px; }

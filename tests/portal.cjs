@@ -8,7 +8,7 @@ const base = "https://kedu.invalid/kedu-desktop/";
 const mirrors = ["https://pan.quark.cn/s/438b7b6ae429", "https://pan.quark.cn/s/a70eed7bc798"];
 const files = ["Windows-x64.zip", "Source.zip"];
 const origin =
-  "https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.4/Kedu-8.9.0-rc.4-";
+  "https://github.com/misaka16180/kedu-desktop/releases/download/v8.9.0-rc.5/ChatContinue-8.9.0-rc.5-";
 const errors = [];
 function watch(p) {
   p.setDefaultTimeout(7000);
@@ -258,7 +258,10 @@ async function fileCheck(browser, assets) {
     assert(!(await next.isVisible()));
     if (assets) {
       const sums = await p.evaluate(() => window.KEDU_SUMS);
-      const addon = Object.keys(sums).find((name) => name.endsWith("-Codex-Bridge.zip"));
+      const addon = Object.keys(sums).find((name) => name.endsWith("-Bridge.zip"));
+      assert.deepEqual(Object.keys(sums).sort(), ["Bridge.zip", "Source.zip", "Windows-x64.zip"].map((n) => origin.split("/").pop() + n));
+      assert.equal(await input.getAttribute("accept"), ".zip,.exe,.bat");
+      assert.deepEqual(await p.evaluate(() => Object.keys(window.KEDU_PARTS).sort()), ["BridgeDesk.exe", "Build-ChatContinue.bat", "ChatContinue.exe"]);
       const kit = path.resolve(assets, addon);
       const instructions = "https://github.com/misaka16180/kedu-desktop/tree/main/codex-plugin";
       await select(kit, "match");
@@ -267,7 +270,7 @@ async function fileCheck(browser, assets) {
       assert.equal(await p.locator("[data-verify] code").textContent(), sums[addon]);
       await p.goto(base + "guide.html#win-2");
       await select(kit, "warn");
-      assert.match(await status.innerText(), /桥接插件/);
+      assert.match(await status.innerText(), /ChatContinue Bridge 插件/);
       assert.equal(await next.getAttribute("href"), instructions);
       assert(!(await p.locator("#next").isVisible()));
       const paths = files.map((ext) =>
@@ -414,7 +417,7 @@ async function desktop(browser) {
     assert.equal(await p.locator("#download article").count(), 2);
     const plugin = p.locator("#download .plugin-links a");
     assert.equal(await plugin.first().getAttribute("href"), "guide.html#bridge-1");
-    assert.equal(await plugin.last().getAttribute("href"), origin + "Codex-Bridge.zip");
+    assert.equal(await plugin.last().getAttribute("href"), origin + "Bridge.zip");
     for (const [i, reference] of mirrors.entries()) {
       const card = p.locator("#download article").nth(i);
       assert.equal(await card.locator("a.primary").getAttribute("href"), origin + files[i]);

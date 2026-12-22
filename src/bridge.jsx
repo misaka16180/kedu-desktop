@@ -16,9 +16,9 @@ const labels = {
 
 const explain = {
   pending: "正在核对本机插件登记…",
-  missing: "需要子代理收件或让刻度随 Codex 启动时再安装。只用自动续跑可以跳过。",
+  missing: "需要子代理收件或让工作台随 Codex 启动时再安装。只用自动续跑可以跳过。",
   prepared: "已添加本机插件源。还差一步，请选择下方任一方式。",
-  disabled: "在 Codex 的「插件 → 已安装」中找到「刻度 · Codex Bridge」，打开开关后回到这里。",
+  disabled: "在 Codex 的「插件 → 已安装」中找到「ChatContinue Bridge」，打开开关后回到这里。",
   enabled: "已在 Codex 中启用。旧会话可能还没加载工具，回到 Codex 查看可用工具。",
   incomplete: "请完整解压 Windows 免安装包，保留 codex-plugin 文件夹。",
   unavailable: "请核对 Codex 与工作台的安装位置，再重新检测。",
@@ -40,17 +40,28 @@ export function useBridgeStatus(page, hidden) {
   const [info, setInfo] = useState({ state: "pending" });
   const [working, setWorking] = useState("");
   const live = useRef(null);
+  const reading = useRef(null);
   const last = useRef(0);
   async function refresh(op = "bridgeInfo") {
-    if (live.current) {
-      if (op !== "bridgeInfo") throw Error("正在核对插件，稍后再试。");
+    const passive = op === "bridgeInfo";
+    if (live.current || (passive && reading.current)) {
+      if (!passive) throw Error("正在核对插件，稍后再试。");
       return;
     }
-    live.current = op;
-    setWorking(op);
+    // A pointer press can focus the WebView before click. Keep the current
+    // controls enabled during passive reads or the click will be lost.
+    if (!passive) {
+      live.current = op;
+      setWorking(op);
+    }
     try {
+      // The native manager serializes requests. Reserve a confirmed action
+      // immediately, then let any earlier read finish before contacting it.
+      if (!passive && reading.current) await reading.current.catch(() => {});
       const write = op === "bridgePrepare" || op === "bridgeEnable";
-      const result = await desk(op, write ? { confirmed: true } : {});
+      const pending = desk(op, write ? { confirmed: true } : {});
+      if (passive) reading.current = pending;
+      const result = await pending;
       if (!Object.hasOwn(labels, result?.state)) throw Error("当前工作台不支持插件检测。");
       setInfo(result);
       last.current = Date.now();
@@ -68,8 +79,11 @@ export function useBridgeStatus(page, hidden) {
       }
       setInfo({ state: "unavailable" });
     } finally {
-      live.current = null;
-      setWorking("");
+      if (passive) reading.current = null;
+      else {
+        live.current = null;
+        setWorking("");
+      }
     }
   }
   useEffect(() => {
@@ -98,9 +112,9 @@ export function BridgePrompt({ compact = false }) {
     <section className="bridgePrompt" aria-label="插件提示">
       <Cable />
       <div className="grow">
-        <strong>Bridge 插件{label}</strong>
+        <strong>ChatContinue Bridge · {label}</strong>
         <small>{info.state === "missing" && a.overview?.follow
-          ? "已设置随插件启动，重开 Codex 后需要启用插件才能自动打开刻度。主会话续跑仍由排班后台处理。"
+          ? "已选择随插件启动。安装并启用插件后，工作台才能随 Codex 启动。主会话续跑不受影响。"
           : description}</small>
       </div>
       <div className="row wrap">
@@ -125,8 +139,8 @@ export function BridgeGuide() {
       <>
         {info.simulated && <p className="notice blue">模拟体验 · 不会改动电脑或 Codex。</p>}
         <p>{enable
-          ? "Codex 将安装并启用「刻度 · Codex Bridge」。加载后可恢复你已开启的本机接入和排班。"
-          : "刻度会在本机准备插件文件，并向 Codex 添加「刻度 KEDU · 本机」插件源。启用前还需要你手动确认。"}
+          ? "Codex 将安装并启用「ChatContinue Bridge」。加载后可恢复你已开启的本机接入和排班。"
+          : "工作台会准备插件文件，并在 Codex 添加「ChatContinue · 本机」插件源。是否启用由你确认。"}
         </p>
         <div className="bridgePaths">
           <small>工作台 · 请保留在固定位置</small><code>{info.app}</code>
@@ -149,7 +163,7 @@ export function BridgeGuide() {
     <section className="paper stack bridgeGuide" aria-label="Bridge 插件设置">
       <div className="row spread wrap">
         <div className="row wrap">
-          <h2>Codex Bridge</h2>
+          <h2>ChatContinue Bridge</h2>
           <Badge tone={tone} dot>{label}</Badge>
           {info.simulated && <small>仅模拟</small>}
         </div>
@@ -170,13 +184,13 @@ export function BridgeGuide() {
           </ol>
           {state === "missing" ? (
             <div className="bridgeAction">
-              <p>已随刻度附带，无需再次下载。把工作台放到固定位置，再添加本机插件源。</p>
+              <p>工作台已附带插件。先把工作台放到固定位置，再添加本机插件源。</p>
               <Button disabled={!canWrite || pending} variant="primary" icon={Cable}
                 onClick={() => confirm(false)}>自动准备插件</Button>
             </div>
           ) : state === "prepared" ? (
             <>
-              <p>打开 <b>Codex → 插件</b>，在 <b>刻度 KEDU · 本机</b> 找到 <b>刻度 · Codex Bridge</b>，选择安装，确认已启用。</p>
+              <p>在 <b>Codex → 插件</b> 中选择 <b>ChatContinue · 本机</b>，安装并启用 <b>ChatContinue Bridge</b>。</p>
               <div className="bridgeAction">
                 <small>找不到本机插件源？也可以在这里完成。</small>
                 <Button disabled={!canWrite || pending} variant="primary" icon={ArrowRight}

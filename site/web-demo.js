@@ -13,8 +13,8 @@
   const brand = document.createElement("a");
   brand.href = "./";
   brand.className = "site-back";
-  brand.innerText = "刻度";
-  brand.title = "返回刻度官网";
+  brand.innerHTML = "Chat<span>Continue</span>";
+  brand.title = "返回 ChatContinue 官网";
   if (!embedded) tour.prepend(brand);
   const downloads = tour.querySelector(".download");
   downloads.href = "./#download";

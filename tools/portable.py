@@ -70,9 +70,9 @@ def compile_launcher(temp):
     compiler = Path(os.environ["SystemRoot"])/"Microsoft.NET"/"Framework64"/"v4.0.30319"/"csc.exe"
     args = [str(compiler), "/nologo", "/target:winexe", "/platform:x64", "/optimize+",
             "/codepage:65001", "/win32icon:" + str(desktop.DESK/"Bridge.ico"),
-            "/out:KEDU.exe", "/r:System.Windows.Forms.dll", str(ROOT/"tools"/"Portable.cs")]
+            "/out:ChatContinue.exe", "/r:System.Windows.Forms.dll", str(ROOT/"tools"/"Portable.cs")]
     subprocess.run(args, cwd=temp, check=True)
-    return (temp/"KEDU.exe").read_bytes()
+    return (temp/"ChatContinue.exe").read_bytes()
 
 
 def include(source):
@@ -105,21 +105,21 @@ def include(source):
 def write_zip(files, archive):
     with ZipFile(archive, "x", compression=ZIP_DEFLATED) as z:
         for name, data in sorted(files.items()):
-            item = ZipInfo("KEDU/" + name, date_time=(2026,1,1,0,0,0))
+            item = ZipInfo("ChatContinue/" + name, date_time=(2026,1,1,0,0,0))
             item.create_system = 3
             item.external_attr = 0o100644 << 16
             z.writestr(item, data, compress_type=ZIP_DEFLATED, compresslevel=8)
     with ZipFile(archive) as z:
         gate.require(z.testzip() is None and len(z.namelist()) == len(files), "Broken portable zip")
         for name, data in files.items():
-            gate.require(z.read("KEDU/"+name) == data, "Portable content mismatch")
+            gate.require(z.read("ChatContinue/"+name) == data, "Portable content mismatch")
 
 
 def exercise(archive, temp):
     folder = temp/"检查 空白配置"
     with ZipFile(archive) as z:
         z.extractall(folder)
-    root = folder/"KEDU"
+    root = folder/"ChatContinue"
     empty = folder/"profile"
     empty.mkdir()
     env = dict(os.environ, CODEX_HOME=str(empty), PATH=str(Path(os.environ["SystemRoot"])/"System32"))
@@ -129,7 +129,7 @@ def exercise(archive, temp):
     common = dict(cwd=temp, env=env, timeout=150, creationflags=subprocess.CREATE_NO_WINDOW, check=True)
     subprocess.run([str(root/"runtime"/"python.exe"), "-I", "-B", "-X", "utf8",
                     str(root/"support"/"check.py")], **common)
-    subprocess.run([str(root/"KEDU.exe"), "--self-check"], **common)
+    subprocess.run([str(root/"ChatContinue.exe"), "--self-check"], **common)
     gate.require(not list(empty.iterdir()), "Unexpected profile write")
     print("PASS embedded Python, native launcher, WebView2 handshake, no profile writes.", flush=True)
 
@@ -146,7 +146,7 @@ def main():
     files.update(runtime_files(download()))
     with tempfile.TemporaryDirectory(prefix="kedu-portable-", dir=target.parent, ignore_cleanup_errors=True) as tmp:
         temp = Path(tmp)
-        files["KEDU.exe"] = compile_launcher(temp)
+        files["ChatContinue.exe"] = compile_launcher(temp)
         print("Bundled MIT source archive:")
         gate.pack(data, temp/"Source.zip")
         files["Source.zip"] = (temp/"Source.zip").read_bytes()

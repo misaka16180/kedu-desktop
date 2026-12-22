@@ -56,6 +56,24 @@ class PluginManager(unittest.TestCase):
                 self.tool.guard({}, False)
         self.assertFalse(self.tool.market.exists())
 
+    def test_previous_release_gets_upgrade_instructions_without_changes(self):
+        files = self.tool.files()
+        self.tool.stage(files)
+        old = json.loads(files[plugin.MANIFEST])
+        old["version"] = "0.0.1"
+        (self.tool.market / plugin.MANIFEST).write_bytes(plugin.encode(old))
+        self.cfg.write_text("[marketplaces.kedu-local]\nsource_type='local'\nsource="
+                            + json.dumps(str(self.tool.market)) + "\n", "utf8")
+        before = {n: (self.tool.market / n).read_bytes() for n in files}
+        config = self.cfg.read_bytes()
+        with patch.object(self.tool, "call") as cli:
+            for op in (self.tool.snapshot, self.tool.remove, lambda: self.tool.stage(files)):
+                with self.assertRaisesRegex(plugin.Problem, r"旧版.+Bridge[.]cmd.+3"):
+                    op()
+            cli.assert_not_called()
+        self.assertEqual(self.cfg.read_bytes(), config)
+        self.assertEqual(before, {n: (self.tool.market / n).read_bytes() for n in files})
+
     def test_never_overwrites_changed_files(self):
         files = self.tool.files()
         self.tool.stage(files)

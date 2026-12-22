@@ -149,7 +149,7 @@ function logout(){stopSync();clearRail();qa('dialog[open]').forEach(n=>n.close()
 $('auth').onsubmit=async e=>{e.preventDefault();if($('connect').disabled)return;alias=$('alias').value.trim();secret=$('secret').value.trim();$('error').textContent='';if(!/^[a-z][a-z0-9_-]{0,31}$/.test(alias)||!/^[-_a-zA-Z0-9]{43}$/.test(secret)){$('error').textContent='请核对会话别名与密钥。';return}$('connect').disabled=true;try{const data=await api('history');$('secret').value='';$('login').hidden=true;$('workspace').hidden=false;await openThread(data.thread,data)}catch(e){secret='';$('error').textContent=e.message}finally{$('connect').disabled=false}};
 if(native){
  $('connections').after(button('额度与排班','Clock3',()=>rpc('planner')));
- $('localFoot').textContent='KEDU · Bridge 8.9';
+ $('localFoot').textContent='ChatContinue · Bridge 8.9';
  for(const file of ['agents','center']){const ext=el('script');ext.src='/'+file+'.js';ext.async=false;document.head.append(ext)}
  $('workspace').hidden=false;show('overview');
  state().then(()=>{rail();drawRows()});
