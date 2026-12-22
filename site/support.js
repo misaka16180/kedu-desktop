@@ -11,14 +11,14 @@
   dialog.id = "kd-support";
   dialog.className = "kd-float kd-note";
   dialog.setAttribute("aria-labelledby", "kd-letter");
-  dialog.setAttribute("aria-describedby", "kd-intro kd-reward kd-signoff");
+  dialog.setAttribute("aria-describedby", "kd-intro kd-signoff kd-reward");
   dialog.innerHTML =
     '<div class="kd-heading">' +
     heart +
     '<strong tabindex="-1" autofocus id="kd-letter">作者有话说</strong></div>' +
-    '<p id="kd-intro">最初做刻度，是想睡个好觉，不用半夜爬起来给 Codex 发<span>「继续」</span>。为此，我改了一版又一版。</p>' +
-    '<p id="kd-reward">如果你也用夸克，欢迎转存后下载。每位用户的有效转存，可能为我带来<strong>约 0.3 元</strong>推广收益。</p>' +
-    '<p id="kd-signoff">你的支持，是我持续更新刻度的最大动力。</p>' +
+    '<p id="kd-intro">我把半夜那句<span>「继续」</span>交给了刻度。<br>把它开源，是想让你也能睡个好觉。</p>' +
+    '<p id="kd-signoff">你的支持，是我持续更新的最大动力。</p>' +
+    '<p id="kd-reward">夸克转存可能为我带来<strong>约 0.3 元</strong>推广收益。</p>' +
     '<div class="kd-links" role="group" aria-label="任选一个渠道下载"></div>' +
     '<button type="button" class="kd-dismiss" aria-label="关闭作者留言" title="关闭，不再自动提醒"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
   document.body.append(dialog);
